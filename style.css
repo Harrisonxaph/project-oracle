@@ -1178,3 +1178,59 @@ table {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.stations {
+  flex-wrap: wrap;
+}
+.stations button {
+  padding: 8px 11px;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.timeline > div {
+  background: #101a30;
+  border-radius: 10px;
+  padding: 12px;
+  color: #99eafa;
+}
+.timeline > div:nth-child(2) {
+  color: #c4acff;
+}
+.timeline > div:last-child {
+  color: #f7ce87;
+}
+.bars {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: end;
+  gap: 4px;
+  height: 120px;
+}
+.bars span {
+  background: #27324b;
+  color: #fff;
+  text-align: center;
+  border-radius: 5px 5px 0 0;
+  font: 14px/22px monospace;
+}
+.bars .used {
+  background: #63ddec;
+  color: #061328;
+}
+.bars .targetDay {
+  outline: 2px solid #c09aff;
+}
+@media (max-width: 850px) {
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+  .bars {
+    height: 60px;
+  }
+  .bars span {
+    max-height: 100%;
+    height: calc(var(--bar) * 0.5 + 12px) !important;
+  }
+}

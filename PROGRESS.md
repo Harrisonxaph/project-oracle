@@ -26,3 +26,6 @@ Lessons 34–42 now cover date parsing, DataFrames, indexing, daily gaps, confir
 
 ## M7 · Seasons
 Implemented lessons 43–50 and Energy Grid practice. Verified four CPython recordings, reconstruction, aligned MAE, missing slots, v6 migration, ticket integrity and offline browser journeys. Corrected a recording offset at the M6 boundary and added a generator assertion. See TESTING for device limits. M8 Forecast Testing remains next.
+
+## M8 · Forecast testing
+Prediction Laboratory and lessons 51–57 delivered with ordered splits, two histories, three horizons, playback, frozen final selection, replay and export. Three recorded CPython examples cover a safe slice, target indexing and rolling mean. Browser and numerical checks passed as recorded in TESTING. Next is M9 Machine Learning.

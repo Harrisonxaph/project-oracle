@@ -23,3 +23,6 @@ First count missing calendar days and align labels with values. Next inspect a d
 
 ## Lessons 43–50
 Begin with breakfast demand. Count six-hour blocks before converting to hourly lags. Rebuild a meter reading, calculate a fresh residual, then inspect the grid. Explain how missing history differs from zero. Repair an index, independently write a weekly rule and adapt it to daily stadium attendance.
+
+## Lessons 51–57
+Hide one day, then increase delivery lead time. Trace a two-day rolling mean before moving a four-day window through the depot. Compare the same two rules on matching days. Diagnose a slice leaking one future order count, reconstruct the rolling slice and transfer target indexing to a rover. The invalid leakage example is isolated explanatory text.

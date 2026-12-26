@@ -291,4 +291,15 @@ if __name__ == "__main__":
     traces.extend(time_traces())
     traces.extend(season_traces())
     assert [i for i in range(38,len(traces)) if traces[i]] == [42,43,44,46]
+    split = record(["orders = [4, 6, 8]", "stop = 2", "past = orders[:stop]",
+                    "prediction = past[-1]", "print(prediction)"])
+    horizon = record(["orders = [4, 6, 8, 5]", "stop = 2", "horizon = 2",
+                      "target = stop + horizon - 1", "prediction = orders[:stop][-1]",
+                      "miss = abs(orders[target] - prediction)", "print(miss)"])
+    rolling = record(["orders = [2, 4, 6, 8]", "stop = 4", "width = 2",
+                      "past = orders[stop - width:stop]", "prediction = sum(past) / len(past)",
+                      "print(prediction)"])
+    assert [t[-1]["output"] for t in (split,horizon,rolling)] == ["6","1","7.0"]
+    traces.extend([None]*3+[split,horizon,rolling])
+    assert len(traces)==53
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")
