@@ -10,3 +10,7 @@ First redistribute the five readings without changing their sum. Calculate a thr
 
 ## M3 · Three short sessions
 First slice a list, count backwards, redistribute votes and compare response to recent change. Next replay three evenings. Predict the next slice, inspect reassignment and compare the latest prediction to the last printed output. Finally remove and restore the colon, recreate the loop with four-space indentation and change both the data and width for football. Use two items and an open stop to remediate a single-index mistake.
+
+## M4 · Two short sessions
+First count signed steps on a thermometer. Compare continuing a rise with repeating the newest observation. Change only the example outcome, then ask what the rule assumed. Trace the Boolean decision and predict what happens at zero.
+Next distinguish a parameter from an argument. Follow the caller into the function and back. Predict the first moment when output appears. Repair the sign, recreate the rule and transfer it to falling rover charge. Ask why projecting past zero would be unrealistic.

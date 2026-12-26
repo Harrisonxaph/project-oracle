@@ -14,3 +14,6 @@ Implemented lessons 7–11, the historical mean competitor, v1 migration and v2 
 
 ## M3 · Moving windows
 Lessons 12–18, two new scored rules, configurable practice and v3 migration complete. Reviewed slice and loop semantics, weighted arithmetic, historical boundaries, mobile controls and trace accuracy. Corrected the chart origin during replay, dimmed later days and added forecast marks. Reused the existing trace controls without a new runtime dependency. The code review accepts the requested four-line structure only. Physical device and assistive technology checks remain outstanding. M4 Trend Laboratory is next.
+
+## M4 · Trend laboratory
+Lessons 19–25, the sixth competitor, controlled reversal experiment, function call replay and v4 migration are implemented. Reviewed signed arithmetic, fair scoring, return versus display, responsive labels and saved evidence. Corrected legend colours and added practice for the first incorrect calculation. Structural review supports only the requested exercise forms. No publication or paid CI. M5 Prediction Errors is next.

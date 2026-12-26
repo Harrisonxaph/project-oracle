@@ -9,3 +9,6 @@ Keep the same history boundary for both rules and preserve old results as a dist
 
 ## M3
 Compare five entrants at identical forecast origins. Fix competition weights to avoid tuning after seeing outcomes. Keep votes attached to days when resizing practice windows. Preserve the last valid controls on a rejected change. Use recorded execution for repeated Python lines and a restricted structural rubric for reconstruction. No interpreter is shipped to the browser.
+
+## M4
+Use the last observed change to teach extrapolation. This keeps the arithmetic reproducible by hand. Distinguish missing change from a measured zero. Compare reversal and continuation under controlled conditions. Keep the one-day fallback outside scored rounds.

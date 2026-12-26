@@ -1,7 +1,7 @@
 # Verification
 Use Python 3.12 and Node 24 from the project root. No CI or deployment is needed.
 
-1. Run `python record.py` then `git diff --exit-code traces.js`. Eight trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
+1. Run `python record.py` then `git diff --exit-code traces.js`. Eleven trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
 2. Run `node test.mjs`. Checks five-value ordering, bad inputs, baseline isolation, reproducible reveals across 100 rounds, scoring, import integrity and structural review.
 3. For development only install Playwright for Python (tested 1.62.0) with Chromium and WebKit and their platform dependencies. Run `python browser_test.py` on Linux. It launches temporary loopback HTTP servers, prefers system Chromium, saves screenshots under /tmp, closes each server and reloads through the service worker.
 
@@ -18,3 +18,7 @@ Passed Python reference regeneration, Node model and review checks, and Chromium
 Regenerated trusted examples with Python 3.12. Confirmed the selected windows, intermediate total 54, count 3, quotient 18.0, rolling outputs 14.0, 16.0 and 18.0 and weighted result 112 / 6. Node checks cover invalid sizes and votes, equal inputs to both rules, prefix changes outside the window, tampering, v1/v2 pending ticket migration and first-line feedback.
 
 Chromium and WebKit passed the expanded browser suite including all existing widths, selected cells, five-day layout, zero vote rejection, change feedback, replay across reload, earlier origins, backward stepping, weighted output, repair, loop and transfer checks, JSON restore and server-offline draft recovery. Reviewed desktop competition, tablet loop and phone lab screenshots. No real-device or screen-reader run.
+
+## M4 run
+CPython assertions check the signed change forecast, skipped branch, call order, bound arguments and returned 22. Node checks cover rising, falling, flat, negative and single readings, rejected inputs, unclipped extrapolation, v3 ticket migration, tampering, function scope and targeted feedback.
+Chromium and WebKit passed the expanded suite including the previous viewport matrix, correct and incorrect manual arithmetic, reversal and continuation, one-day fallback, Boolean replay, reload at return, repair, reconstruction, rover transfer, export/import and offline resume. Inspected phone, tablet and desktop renders. Physical iOS and assistive technology remain unverified.

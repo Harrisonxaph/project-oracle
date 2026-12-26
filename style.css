@@ -762,3 +762,81 @@ table {
 #solution {
   font-size: 16px;
 }
+.trend,
+.legend .trend {
+  color: #64e6c6;
+}
+.legend .outcome {
+  color: #ffc270;
+}
+.trendplot {
+  width: 100%;
+  display: block;
+  max-height: 350px;
+  background: #0a1324;
+  border-radius: 12px;
+  margin: 12px auto;
+  font: 600 11px system-ui;
+  text-anchor: middle;
+  fill: #d7e3fc;
+}
+.presets {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.presets button {
+  flex: auto;
+  padding: 8px;
+}
+.presets [aria-pressed="true"],
+.chosen {
+  color: #e8ddff;
+  background: #352b58;
+}
+.diffs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.diffs div,
+.callpath div {
+  background: #0b1425;
+  padding: 10px 4px;
+  border-radius: 9px;
+  text-align: center;
+}
+.diffs small,
+.diffs strong {
+  display: block;
+}
+.diffs small {
+  font-size: 11px;
+}
+.diffs strong {
+  color: var(--cyan);
+}
+.callpath {
+  display: grid;
+  gap: 8px;
+}
+.callpath .chosen {
+  background: #362d59;
+  border: 1px solid #a68ae8;
+}
+.row label select {
+  display: block;
+  min-width: 100px;
+}
+.legend span.trend {
+  color: #64e6c6;
+}
+.legend span.outcome {
+  color: #ffc270;
+}
+.trial label {
+  min-width: 0;
+}
+.trial input {
+  display: block;
+  width: 100%;
+}
