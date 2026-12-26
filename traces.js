@@ -5230,5 +5230,484 @@ export default [
       },
       "output": "0.25"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "number": 1,
+      "line": "promo = 1",
+      "values": {
+        "promo": 1
+      },
+      "types": {
+        "promo": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "",
+      "source": [
+        "promo = 1",
+        "if promo <= 0.5:",
+        "    prediction = 4",
+        "else:",
+        "    prediction = 8",
+        "print(prediction)"
+      ]
+    },
+    {
+      "number": 2,
+      "line": "if promo <= 0.5:",
+      "values": {
+        "promo": 1
+      },
+      "types": {
+        "promo": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 5,
+      "line": "    prediction = 8",
+      "values": {
+        "promo": 1,
+        "prediction": 8
+      },
+      "types": {
+        "promo": "int",
+        "prediction": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 6,
+      "line": "print(prediction)",
+      "values": {
+        "promo": 1,
+        "prediction": 8
+      },
+      "types": {
+        "promo": "int",
+        "prediction": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "8"
+    }
+  ],
+  [
+    {
+      "line": "trees = [4, 6, 8]",
+      "values": {
+        "trees": [
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "trees": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "total = sum(trees)",
+      "values": {
+        "trees": [
+          4,
+          6,
+          8
+        ],
+        "total": 18
+      },
+      "types": {
+        "trees": "list",
+        "total": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "count = len(trees)",
+      "values": {
+        "trees": [
+          4,
+          6,
+          8
+        ],
+        "total": 18,
+        "count": 3
+      },
+      "types": {
+        "trees": "list",
+        "total": "int",
+        "count": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = total / count",
+      "values": {
+        "trees": [
+          4,
+          6,
+          8
+        ],
+        "total": 18,
+        "count": 3,
+        "prediction": 6.0
+      },
+      "types": {
+        "trees": "list",
+        "total": "int",
+        "count": "int",
+        "prediction": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "trees": [
+          4,
+          6,
+          8
+        ],
+        "total": 18,
+        "count": 3,
+        "prediction": 6.0
+      },
+      "types": {
+        "trees": "list",
+        "total": "int",
+        "count": "int",
+        "prediction": "float"
+      },
+      "output": "6.0"
+    }
+  ],
+  [
+    {
+      "line": "prediction = 6",
+      "values": {
+        "prediction": 6
+      },
+      "types": {
+        "prediction": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "actual = 10",
+      "values": {
+        "prediction": 6,
+        "actual": 10
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "miss = actual - prediction",
+      "values": {
+        "prediction": 6,
+        "actual": 10,
+        "miss": 4
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int",
+        "miss": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "rate = 0.5",
+      "values": {
+        "prediction": 6,
+        "actual": 10,
+        "miss": 4,
+        "rate": 0.5
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int",
+        "miss": "int",
+        "rate": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = prediction + rate * miss",
+      "values": {
+        "prediction": 8.0,
+        "actual": 10,
+        "miss": 4,
+        "rate": 0.5
+      },
+      "types": {
+        "prediction": "float",
+        "actual": "int",
+        "miss": "int",
+        "rate": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "prediction": 8.0,
+        "actual": 10,
+        "miss": 4,
+        "rate": 0.5
+      },
+      "types": {
+        "prediction": "float",
+        "actual": "int",
+        "miss": "int",
+        "rate": "float"
+      },
+      "output": "8.0"
+    }
+  ],
+  [
+    {
+      "line": "from sklearn.tree import DecisionTreeRegressor",
+      "values": {
+        "DecisionTreeRegressor": "DecisionTreeRegressor"
+      },
+      "types": {
+        "DecisionTreeRegressor": "ABCMeta"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "X = [[0], [0], [1], [1]]",
+      "values": {
+        "DecisionTreeRegressor": "DecisionTreeRegressor",
+        "X": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "types": {
+        "DecisionTreeRegressor": "ABCMeta",
+        "X": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "orders = [3, 5, 7, 9]",
+      "values": {
+        "DecisionTreeRegressor": "DecisionTreeRegressor",
+        "X": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "orders": [
+          3,
+          5,
+          7,
+          9
+        ]
+      },
+      "types": {
+        "DecisionTreeRegressor": "ABCMeta",
+        "X": "list",
+        "orders": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "tree = DecisionTreeRegressor(max_depth=1, random_state=42)",
+      "values": {
+        "DecisionTreeRegressor": "DecisionTreeRegressor",
+        "X": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "orders": [
+          3,
+          5,
+          7,
+          9
+        ],
+        "tree": "unfitted"
+      },
+      "types": {
+        "DecisionTreeRegressor": "ABCMeta",
+        "X": "list",
+        "orders": "list",
+        "tree": "DecisionTreeRegressor"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "tree.fit(X, orders)",
+      "values": {
+        "DecisionTreeRegressor": "DecisionTreeRegressor",
+        "X": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "orders": [
+          3,
+          5,
+          7,
+          9
+        ],
+        "tree": {
+          "threshold": 0.5,
+          "leaves": 2
+        }
+      },
+      "types": {
+        "DecisionTreeRegressor": "ABCMeta",
+        "X": "list",
+        "orders": "list",
+        "tree": "DecisionTreeRegressor"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "forecast = tree.predict([[1]])",
+      "values": {
+        "DecisionTreeRegressor": "DecisionTreeRegressor",
+        "X": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "orders": [
+          3,
+          5,
+          7,
+          9
+        ],
+        "tree": {
+          "threshold": 0.5,
+          "leaves": 2
+        },
+        "forecast": [
+          8.0
+        ]
+      },
+      "types": {
+        "DecisionTreeRegressor": "ABCMeta",
+        "X": "list",
+        "orders": "list",
+        "tree": "DecisionTreeRegressor",
+        "forecast": "ndarray"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "print(forecast)",
+      "values": {
+        "DecisionTreeRegressor": "DecisionTreeRegressor",
+        "X": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "orders": [
+          3,
+          5,
+          7,
+          9
+        ],
+        "tree": {
+          "threshold": 0.5,
+          "leaves": 2
+        },
+        "forecast": [
+          8.0
+        ]
+      },
+      "types": {
+        "DecisionTreeRegressor": "ABCMeta",
+        "X": "list",
+        "orders": "list",
+        "tree": "DecisionTreeRegressor",
+        "forecast": "ndarray"
+      },
+      "output": "[8.]",
+      "sklearn": "1.8.0"
+    }
   ]
 ]

@@ -1,4 +1,4 @@
-const cache = "oracle-shell-v10";
+const cache = "oracle-shell-v11";
 self.oninstall = (e) =>
   e.waitUntil(
     caches
@@ -21,6 +21,8 @@ self.oninstall = (e) =>
           "testing.js",
           "football.js",
           "mission.js",
+          "competition.js",
+          "supply-data.js",
           "telemetry.js",
           "seasons.js",
           "traces.js",

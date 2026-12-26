@@ -28,3 +28,5 @@ M8 counts three structural checks separately from guided replay. Check whether a
 M9 records guided replays and separate drafts for repair, independent prediction and robotics transfer. Structural matches cannot establish independent implementation. Ask the learner to explain why an extra bracket is needed and what would leak if goals were also supplied as inputs.
 
 M10 records three draft histories for cutoff repair, independent row construction and traffic transfer. Ask learners to explain why a future calendar flag is safe while a measured future total is unsafe. Keep forecasting success separate from coding evidence.
+
+M11 records three code tasks separately from validation depth history. A winning model or recognised code structure alone does not demonstrate independent coding. Ask learners to explain why an outcome can train a correction on an earlier day but cannot correct a live forecast for that same day.
