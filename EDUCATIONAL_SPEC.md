@@ -20,3 +20,6 @@ First compare equal opposite misses by hand and use the two scalar recordings to
 
 ## M6 · Suggested sessions
 First count missing calendar days and align labels with values. Next inspect a duplicate, a missing date and a legitimate zero. Explain why filling can make a table look complete without adding measurements. Group the readings in pairs manually before resampling. Finally move the cutoff, perturb a later report, repair a frequency string and transfer the rule to a new unit of time. Ask when each group becomes usable.
+
+## Lessons 43–50
+Begin with breakfast demand. Count six-hour blocks before converting to hourly lags. Rebuild a meter reading, calculate a fresh residual, then inspect the grid. Explain how missing history differs from zero. Repair an index, independently write a weekly rule and adapt it to daily stadium attendance.

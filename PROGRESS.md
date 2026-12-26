@@ -23,3 +23,6 @@ Lessons 26–33 connect manual calculations, scalar Python, controlled compariso
 
 ## M6 · Time laboratory
 Lessons 34–42 now cover date parsing, DataFrames, indexing, daily gaps, confirmed repeats and two-day resampling. Added a six-day cutoff experiment, arithmetic practice and three writing prompts. Reviewed calendar assumptions, measured versus estimated labels, prefix invariance, recorded state and mobile rendering. Collapsed intermediate tables after phone review. V6 retains legacy forecasts and drafts. No public deployment or paid CI. M7 Seasons is next.
+
+## M7 · Seasons
+Implemented lessons 43–50 and Energy Grid practice. Verified four CPython recordings, reconstruction, aligned MAE, missing slots, v6 migration, ticket integrity and offline browser journeys. Corrected a recording offset at the M6 boundary and added a generator assertion. See TESTING for device limits. M8 Forecast Testing remains next.

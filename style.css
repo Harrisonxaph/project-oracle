@@ -1100,3 +1100,81 @@ table {
   font-size: 13px;
   border-radius: 8px;
 }
+.stations {
+  width: fit-content;
+  margin: 0 0 16px;
+}
+.gridBanner {
+  background:
+    linear-gradient(100deg, #111c36 34%, #152445bf),
+    repeating-linear-gradient(45deg, #58dfff44 0 2px, transparent 2px 24px),
+    #182c52;
+}
+.gridBanner button {
+  color: var(--cyan);
+}
+.loadPlot {
+  display: block;
+  width: 100%;
+  fill: #afbdd7;
+  font: 11px system-ui;
+}
+.legend span.prior {
+  color: var(--violet);
+}
+.parts,
+.blocks,
+.weekstrip,
+.gridControls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.parts div,
+.blocks div,
+.weekstrip span {
+  background: #0b1425;
+  border-radius: 9px;
+  padding: 12px 2px;
+  text-align: center;
+}
+.parts strong,
+.blocks strong {
+  display: block;
+  color: var(--cyan);
+}
+.parts small,
+.blocks small {
+  color: var(--muted);
+}
+.blocks .chosen,
+.weekstrip .chosen {
+  background: #382951;
+  color: white;
+  box-shadow: inset 0 0 0 1px var(--violet);
+}
+.weekstrip {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  font-size: 13px;
+  gap: 4px;
+}
+.gridControls {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gridControls select {
+  width: 100%;
+  display: block;
+}
+@media (max-width: 980px) {
+  .parts small,
+  .blocks small {
+    font-size: 12px;
+  }
+  .parts strong {
+    font-size: 14px;
+  }
+  .gridControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

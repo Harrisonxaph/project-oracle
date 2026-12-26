@@ -112,7 +112,7 @@ def trace_trend(lines):
     try:
         with contextlib.redirect_stdout(output):
             sys.settrace(trace)
-            exec(program, {"__builtins__": {"print": print}}, {})
+            exec(program, {"__builtins__": {"print": print, "len": len}}, {})
     finally:
         sys.settrace(previous)
     frames[0]["source"] = lines
@@ -254,6 +254,24 @@ def time_traces():
     return [None, None, None, dates, table, ordered, clean, paired]
 
 
+def season_traces():
+    daily = record(["demand = [4, 8, 6, 5, 5, 9, 7, 6]",
+                    "period = 4", "prediction = demand[-period]", "print(prediction)"])
+    weekly = record(["days = 7", "hours = 24", "period = days * hours",
+                     "target = 336", "source = target - period", "print(source)"])
+    parts = record(["trend = 10", "daily = 3", "weekly = -2", "actual = 12",
+                    "expected = trend + daily + weekly",
+                    "residual = actual - expected",
+                    "rebuilt = expected + residual", "print(rebuilt)"])
+    missing = trace_trend(["demand = [4, 8, 6]", "period = 4",
+                           "if len(demand) >= period:", "    prediction = demand[-period]",
+                           "else:", "    prediction = None", "print(prediction)"])
+    assert [t[-1]["output"] for t in (daily, weekly, parts, missing)] == ["5","168","12","None"]
+    assert parts[5]["values"]["residual"] == 1
+    assert [f["number"] for f in missing] == [1,2,3,6,7]
+    return [None, None, None, None, daily, weekly, parts, None, missing]
+
+
 if __name__ == "__main__":
     examples = [
         ["today = 20", "guess = 21.5", "print(guess)"],
@@ -271,4 +289,6 @@ if __name__ == "__main__":
     traces.extend(trend_traces())
     traces.extend(error_traces())
     traces.extend(time_traces())
+    traces.extend(season_traces())
+    assert [i for i in range(38,len(traces)) if traces[i]] == [42,43,44,46]
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

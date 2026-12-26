@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 6);
+assert.equal(upgraded.version, 7);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 6);
+assert.equal(v3.version, 7);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 6);
+assert.equal(migrated.version, 7);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 6);
+assert.equal(fifth.version, 7);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,8 +302,76 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 6);
+assert.equal(sixth.version, 7);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
-console.log("M1–M6 checks passed");
+import {
+  defaults as gridDefaults,
+  history as gridHistory,
+  reading as gridReading,
+  seasonal,
+  compare as gridCompare,
+  forecasts as gridForecasts,
+  decompose,
+} from "./grid.js";
+import { reviewSeason } from "./seasons.js";
+{
+  const g = gridDefaults(),
+    h = gridHistory(g);
+  assert.equal(h.length, 336);
+  assert.deepEqual(h, gridHistory(gridDefaults()));
+  assert.notDeepEqual(h, gridHistory({ ...g, seed: 43 }));
+  assert.equal(gridReading(g, 336), 107);
+  assert.deepEqual(gridForecasts(h), [h[335], h[312], h[168]]);
+  assert.equal(seasonal([0, 5], 2), 0);
+  assert.equal(seasonal([1], 2), null);
+  assert.equal(seasonal([null, 1], 2), null);
+  for (const p of [0, -1, 1.5, "24"]) assert.throws(() => seasonal(h, p));
+  const clean = gridHistory({ ...g, noise: 0 });
+  clean.forEach((value, i) => {
+    const parts = decompose(clean, i);
+    assert.equal(parts.trend, 100 + Math.floor(i / 24));
+    assert.equal(parts.residual, 0);
+    assert.equal(
+      Object.values(parts).reduce((a, b) => a + b),
+      value,
+    );
+    assert.equal(gridReading({ ...g, trend: 2 }, i) - h[i], Math.floor(i / 24));
+  });
+  assert.equal(gridCompare(clean).mae[2], 7);
+  const repeat = { ...g, noise: 0, trend: 0 };
+  assert.equal(gridCompare(gridHistory(repeat)).mae[2], 0);
+  assert.equal(gridCompare(gridHistory({ ...repeat, weekly: 0 })).mae[1], 0);
+  assert.deepEqual(
+    gridCompare(gridHistory({ ...repeat, weekly: 0, daily: 0 })),
+    { count: 168, mae: [0, 0, 0] },
+  );
+  assert.deepEqual(gridCompare([...Array(168).fill(1), 5]), {
+    count: 1,
+    mae: [4, 4, 4],
+  });
+  const missing = gridHistory({ ...g, gap: true });
+  assert.equal(gridCompare(missing).count, 165);
+  assert.equal(decompose(missing, 168), null);
+  assert.equal(gridForecasts(missing)[2], null);
+  const old = start();
+  old.version = 6;
+  delete old.station;
+  delete old.grid;
+  const migrated = restore(JSON.stringify(old));
+  assert.deepEqual(migrated.grid, g);
+  Object.assign(migrated.grid, { guess: 105, ticket: gridForecasts(h) });
+  assert.deepEqual(restore(JSON.stringify(migrated)), migrated);
+  migrated.grid.ticket[1]++;
+  assert.throws(() => restore(JSON.stringify(migrated)));
+  assert.match(
+    reviewSeason("period = 7\nprediction = demand[-period]", 1),
+    /^Line 1/,
+  );
+  assert.match(
+    reviewSeason("period = 7\nprediction = visitors[period]", 2),
+    /^Line 2/,
+  );
+}
+console.log("Oracle M1–M7 checks passed");

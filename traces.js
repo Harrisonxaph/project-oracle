@@ -3048,5 +3048,437 @@ export default [
       },
       "output": "temp\nday             \n2025-01-01   2.0\n2025-01-03   6.0"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "demand = [4, 8, 6, 5, 5, 9, 7, 6]",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6,
+          5,
+          5,
+          9,
+          7,
+          6
+        ]
+      },
+      "types": {
+        "demand": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "period = 4",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6,
+          5,
+          5,
+          9,
+          7,
+          6
+        ],
+        "period": 4
+      },
+      "types": {
+        "demand": "list",
+        "period": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = demand[-period]",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6,
+          5,
+          5,
+          9,
+          7,
+          6
+        ],
+        "period": 4,
+        "prediction": 5
+      },
+      "types": {
+        "demand": "list",
+        "period": "int",
+        "prediction": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6,
+          5,
+          5,
+          9,
+          7,
+          6
+        ],
+        "period": 4,
+        "prediction": 5
+      },
+      "types": {
+        "demand": "list",
+        "period": "int",
+        "prediction": "int"
+      },
+      "output": "5"
+    }
+  ],
+  [
+    {
+      "line": "days = 7",
+      "values": {
+        "days": 7
+      },
+      "types": {
+        "days": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "hours = 24",
+      "values": {
+        "days": 7,
+        "hours": 24
+      },
+      "types": {
+        "days": "int",
+        "hours": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "period = days * hours",
+      "values": {
+        "days": 7,
+        "hours": 24,
+        "period": 168
+      },
+      "types": {
+        "days": "int",
+        "hours": "int",
+        "period": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "target = 336",
+      "values": {
+        "days": 7,
+        "hours": 24,
+        "period": 168,
+        "target": 336
+      },
+      "types": {
+        "days": "int",
+        "hours": "int",
+        "period": "int",
+        "target": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "source = target - period",
+      "values": {
+        "days": 7,
+        "hours": 24,
+        "period": 168,
+        "target": 336,
+        "source": 168
+      },
+      "types": {
+        "days": "int",
+        "hours": "int",
+        "period": "int",
+        "target": "int",
+        "source": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(source)",
+      "values": {
+        "days": 7,
+        "hours": 24,
+        "period": 168,
+        "target": 336,
+        "source": 168
+      },
+      "types": {
+        "days": "int",
+        "hours": "int",
+        "period": "int",
+        "target": "int",
+        "source": "int"
+      },
+      "output": "168"
+    }
+  ],
+  [
+    {
+      "line": "trend = 10",
+      "values": {
+        "trend": 10
+      },
+      "types": {
+        "trend": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "daily = 3",
+      "values": {
+        "trend": 10,
+        "daily": 3
+      },
+      "types": {
+        "trend": "int",
+        "daily": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "weekly = -2",
+      "values": {
+        "trend": 10,
+        "daily": 3,
+        "weekly": -2
+      },
+      "types": {
+        "trend": "int",
+        "daily": "int",
+        "weekly": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "actual = 12",
+      "values": {
+        "trend": 10,
+        "daily": 3,
+        "weekly": -2,
+        "actual": 12
+      },
+      "types": {
+        "trend": "int",
+        "daily": "int",
+        "weekly": "int",
+        "actual": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "expected = trend + daily + weekly",
+      "values": {
+        "trend": 10,
+        "daily": 3,
+        "weekly": -2,
+        "actual": 12,
+        "expected": 11
+      },
+      "types": {
+        "trend": "int",
+        "daily": "int",
+        "weekly": "int",
+        "actual": "int",
+        "expected": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "residual = actual - expected",
+      "values": {
+        "trend": 10,
+        "daily": 3,
+        "weekly": -2,
+        "actual": 12,
+        "expected": 11,
+        "residual": 1
+      },
+      "types": {
+        "trend": "int",
+        "daily": "int",
+        "weekly": "int",
+        "actual": "int",
+        "expected": "int",
+        "residual": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "rebuilt = expected + residual",
+      "values": {
+        "trend": 10,
+        "daily": 3,
+        "weekly": -2,
+        "actual": 12,
+        "expected": 11,
+        "residual": 1,
+        "rebuilt": 12
+      },
+      "types": {
+        "trend": "int",
+        "daily": "int",
+        "weekly": "int",
+        "actual": "int",
+        "expected": "int",
+        "residual": "int",
+        "rebuilt": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(rebuilt)",
+      "values": {
+        "trend": 10,
+        "daily": 3,
+        "weekly": -2,
+        "actual": 12,
+        "expected": 11,
+        "residual": 1,
+        "rebuilt": 12
+      },
+      "types": {
+        "trend": "int",
+        "daily": "int",
+        "weekly": "int",
+        "actual": "int",
+        "expected": "int",
+        "residual": "int",
+        "rebuilt": "int"
+      },
+      "output": "12"
+    }
+  ],
+  null,
+  [
+    {
+      "number": 1,
+      "line": "demand = [4, 8, 6]",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6
+        ]
+      },
+      "types": {
+        "demand": "list"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "",
+      "source": [
+        "demand = [4, 8, 6]",
+        "period = 4",
+        "if len(demand) >= period:",
+        "    prediction = demand[-period]",
+        "else:",
+        "    prediction = None",
+        "print(prediction)"
+      ]
+    },
+    {
+      "number": 2,
+      "line": "period = 4",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6
+        ],
+        "period": 4
+      },
+      "types": {
+        "demand": "list",
+        "period": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 3,
+      "line": "if len(demand) >= period:",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6
+        ],
+        "period": 4
+      },
+      "types": {
+        "demand": "list",
+        "period": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 6,
+      "line": "    prediction = None",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6
+        ],
+        "period": 4,
+        "prediction": null
+      },
+      "types": {
+        "demand": "list",
+        "period": "int",
+        "prediction": "NoneType"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 7,
+      "line": "print(prediction)",
+      "values": {
+        "demand": [
+          4,
+          8,
+          6
+        ],
+        "period": 4,
+        "prediction": null
+      },
+      "types": {
+        "demand": "list",
+        "period": "int",
+        "prediction": "NoneType"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "None"
+    }
   ]
 ]

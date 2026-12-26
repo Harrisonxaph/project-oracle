@@ -13,3 +13,6 @@ Two 20°C observations and forecasts of 18 and 22 yield errors +2 and −2. The 
 Fictional January 2025 calendar dates represent one daily report each. The four packets for the first recording arrive in day order 4, 1, 2, 4 with temperatures 8, 0, 4, 8°C. Day 4 is an exact confirmed retransmission. Distinct dates with equal values must remain separate. Day 3 has no report. The live lab adds day 5 at 10°C and day 6 at 14°C, editable to 0 or 30°C. Report date is the availability date in this simplified fixture. A real feed with delayed reporting would need separate arrival timestamps.
 
 Use ISO calendar dates with no local timezone conversions. Compare a daily grid and disjoint two-day intervals anchored on January 1. This small fixture has no daylight-saving transitions, partial-day measurements or multiple stations.
+
+## Energy Grid
+Index 0 starts Monday at midnight. Each of 336 consecutive slots represents one hour of energy in MWh. Fixed intervals omit clock changes. The hidden target is slot 336. Start at 100, add growth times completed days, then scaled zero-mean hour and weekday profiles. Integer mixing of slot and seed yields a reproducible noise term from −3 to 3 before scaling. Seed 42 is the default. Optional outage replaces slot 168 with null without shifting timestamps.

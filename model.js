@@ -1,8 +1,11 @@
+import { defaults, validateGrid } from "./grid.js";
 import traces from "./traces.js";
 export const history0 = [12, 14, 16, 18, 20];
 export const valid = (x) => Number.isFinite(x) && Math.abs(x) <= 100;
 export const start = () => ({
-  version: 6,
+  version: 7,
+  station: 0,
+  grid: defaults(),
   time: {
     cut: 4,
     fill: true,
@@ -195,6 +198,14 @@ export function restore(raw) {
     s.version = 6;
     s.time = start().time;
   }
+  if (s.version === 6) {
+    if (s.lesson >= 42 || s.attempts.some((a) => a.task >= 42)) throw Error();
+    s.version = 7;
+    s.station = 0;
+    s.grid = defaults();
+  }
+  if (!inRange(s.station, 2)) throw Error();
+  validateGrid(s.grid);
   const metrics = s.errors;
   const strings = (a, n) =>
     Array.isArray(a) && a.length === n && a.every((v) => typeof v === "string");
@@ -247,13 +258,13 @@ export function restore(raw) {
   if (
     !Array.isArray(s.practice) ||
     !s.practice.slice(2, 4).every((x) => /^(?:[0-9]|[12][0-9]|30)$/.test(x)) ||
-    s.version !== 6 ||
+    s.version !== 7 ||
     s.practice.length !== 6 ||
     !s.practice.every((x) => typeof x === "string") ||
     typeof s.shown !== "boolean" ||
     (s.shown && (!s.rounds.length || s.locked)) ||
     !inRange(s.tab, 3) ||
-    !inRange(s.lesson, 42) ||
+    !inRange(s.lesson, 50) ||
     !inRange(s.step, (traces[s.lesson]?.length ?? 0) + 1) ||
     !inRange(s.mode, 2)
   )
@@ -271,7 +282,7 @@ export function restore(raw) {
     !s.drafts.every((x) => typeof x === "string") ||
     !s.attempts.every(
       (a) =>
-        inRange(a.task, 42) &&
+        inRange(a.task, 50) &&
         typeof a.source === "string" &&
         typeof a.note === "string",
     )

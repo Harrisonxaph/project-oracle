@@ -20,3 +20,5 @@ Record manual attempts in bias, MAE, MSE and RMSE order with feedback on the fir
 
 ## M6
 Store the two-bin arithmetic attempt separately from frequency repair, daily reconstruction and transfer. Identify the first incorrect group or structural step. Calendar changes and guided pandas replays are exploration evidence only. Independent implementation requires additional unaided evidence.
+
+M7 stores residual attempts separately from repair, independent and transfer drafts. A recognised code structure gives formative feedback only. Ask the learner to justify the units and explain why deleting a missing slot shifts the match before crediting transfer.
