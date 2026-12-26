@@ -1,0 +1,6 @@
+# Protocol
+At day t the input is exactly t−4 through t. The horizon is one day. The human and rule share this list. lock copies it, records the guess and reads the final item. Reveal alone creates the next measurement for a new scored round. Saved completed rounds are verified by replay during import. Client-side concealment is educational. Source inspection and replays can reveal the sequence. Never treat replay as unseen evaluation.
+
+Rank by mean absolute distance over identical completed rounds, including ties. No classification or training occurs. Keep forecasts separate from measurements. Do not rank Explore or mix archived sessions. Display rounding can obscure very small differences.
+
+Later use contiguous train, validation and protected final segments. At each origin fit all transforms, imputation and models only on available training rows. Select settings on earlier validation, freeze before final testing. Compare expanding and rolling histories at matching origins and horizons. No shuffled evaluation, future features or backfilled targets. Test prefix invariance. Label leakage demonstrations and isolate them. Report uncertainty coverage on unseen data. Patterns change, correlation cannot establish causation and complex fits can overfit noise.

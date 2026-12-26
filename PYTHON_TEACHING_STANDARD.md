@@ -1,0 +1,4 @@
+# From values to a forecast
+Use AGENTS.md for every addition. Show a variable as a name for a stored value. Explain right-side evaluation before assignment. Distinguish int, float and list. Read a list left to right, explicitly contrasting creation brackets and selection brackets. Count jumps from zero and backwards from −1. Show that print displays a value without updating the forecast. Compare a fixed fourth index with the final item after adding a sixth value.
+
+Use a CPython trace with previous and current state and output. Explain each new token at first use, including later punctuation, indentation and library calls. Ask what would break if a line disappeared. For review, distinguish syntax, name, range and logic issues. Offer a retry without revealing the entire line. Accept alternative solutions through human review when outside the exercise grammar.

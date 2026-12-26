@@ -1,0 +1,443 @@
+import {
+  start,
+  restore,
+  past,
+  lock,
+  reveal,
+  miss,
+  score,
+  review,
+  explore,
+  history0,
+} from "./model.js";
+import { landscape } from "./sky.js";
+import traces from "./traces.js";
+const $ = (q) => document.querySelector(q),
+  app = $("#app");
+const key = "oracle.1",
+  tabs = ["Forecast lab", "Python studio", "Progress"];
+const icons = {
+  chart: "M3 19V5M3 19H21M6 14L10 10L14 12L21 5",
+  code: "M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21",
+  stats: "M4 20V14M11 20V4M18 20V9",
+  target: "M21 12A9 9 0 1 1 12 3M17 12A5 5 0 1 1 12 7M12 12L21 3M17 3H21V7",
+  lock: "M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10",
+  cloud: "M6 18A5 5 0 1 1 7 8A7 7 0 0 1 20 12A3 3 0 0 1 19 18Z",
+  book: "M12 6Q6 3 2 5V19Q6 17 12 20Q18 17 22 19V5Q18 3 12 6V20",
+  reset: "M4 11A8 8 0 1 1 6 18M4 4V11H11",
+};
+const icon = (k) =>
+  '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+  icons[k] +
+  '"/></svg>';
+const btn = (id, label, c = "", attrs = "") =>
+  `<button data-id="${id}" class="${c}" ${attrs}>${label}</button>`;
+const esc = (t) =>
+  String(t)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+const num = (x) => +x.toFixed(2);
+let s = start(),
+  selected = 4,
+  timer,
+  speed = 1300,
+  feedback = "",
+  storageIssue = false;
+try {
+  const saved = localStorage.getItem(key);
+  if (saved) s = restore(saved);
+} catch {
+  storageIssue = true;
+}
+function save() {
+  try {
+    if (storageIssue) throw Error();
+    localStorage.setItem(key, JSON.stringify(s));
+    $("#save").textContent = "Saved on this device";
+  } catch {
+    $("#save").textContent = "Storage unavailable · export progress";
+  }
+}
+function chart(h, ticket, result, offset = 0) {
+  const small = s.tab === 1 || innerWidth < 600,
+    W = small ? 310 : 700,
+    x = (i) => 34 + ((W - 66) * i) / 5;
+  const all = [...h, ticket?.human, result?.actual].filter(Number.isFinite);
+  const gap = Math.max(1, Math.ceil((Math.max(...all) - Math.min(...all)) / 4));
+  const bottom = Math.floor(Math.min(...all)) - gap;
+  const y = (v) => 248 - ((v - bottom) * 35) / gap;
+  const path = h.map((v, i) => [x(i), y(v)].join(",")).join(" ");
+  const label = (a, b, t, color = "#a3afca") =>
+    `<text x="${a}" y="${b}" fill="${color}" text-anchor="middle">${t}</text>`;
+  const cyan = "#56e3fa",
+    purple = "#b29aff",
+    gold = "#ffc069",
+    green = "#62e7ab";
+  const proj = (v, color, dy, shape) =>
+    `<path d="M${x(4)} ${y(h[4])}L${x(5) + dy} ${y(v)}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(${x(5) + dy} ${y(v)})" fill="${color}">${shape}</g>`;
+  return `<div class="plot ${small ? "compact" : ""}"><svg aria-hidden="true" viewBox="0 0 ${W} 292">
+ <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#35d8ff" stop-opacity=".28"/><stop offset="1" stop-color="#35d8ff" stop-opacity="0"/></linearGradient></defs>
+ <rect x="${x(4)}" y="34" width="${W - x(4)}" height="214" fill="#9380ff" opacity=".055"/>
+ ${Array.from({ length: 7 }, (_, i) => label(12, 252 - i * 35, num(bottom + i * gap) + "°") + `<path d="M30 ${248 - i * 35}H${W}" stroke="#29344c" stroke-dasharray="4 5"/>`).join("")}
+ <path d="M${x(4)} 30V249" stroke="#828fae" stroke-dasharray="4 4"/>
+ ${label(x(4), 17, "NOW", cyan)}
+ <polygon points="${x(0)},248 ${path} ${x(4)},248" fill="url(#wash)"/>
+ <polyline points="${path}" fill="none" stroke="${cyan}" stroke-width="3"/>
+ ${h.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === selected ? 13 : 0}" fill="#55e4ff33"/><circle cx="${x(i)}" cy="${y(v)}" r="5" stroke="${cyan}" stroke-width="3" fill="#101b2c"/>` + label(x(i), y(v) - 17, num(v) + "°", cyan)).join("")}
+ ${ticket ? proj(ticket.baseline, purple, -12, '<rect x="-5" y="-5" width="10" height="10"/>') + proj(ticket.human, gold, 12, '<path d="M0 -7L7 0L0 7L-7 0Z"/>') : `<circle cx="${x(5)}" cy="142" r="16" stroke="${purple}" stroke-dasharray="4 3" fill="#292448"/>` + label(x(5), 147, "?", purple)}
+ ${result ? proj(result.actual, green, 0, '<circle r="6"/>') : ""}
+ ${[0, 1, 2, 3, 4, 5].map((i) => label(x(i), 277, i === 5 ? "Next" : "Day " + (i + 1 + offset), i === 5 ? purple : undefined)).join("")}</svg>
+ ${h.map((v, i) => btn("pt" + i, "", "point", `style="left:${(100 * x(i)) / W}%;top:${(100 * y(v)) / 292}%" aria-label="Day ${i + 1 + offset}, ${v} degrees, index ${i}" aria-pressed="${selected === i}"`)).join("")}</div>`;
+}
+function lab() {
+  const free = s.mode,
+    rs = s.rounds,
+    n = rs.length,
+    r = free ? s.play : !s.locked && s.shown ? rs.at(-1) : null;
+  const t = r || (!free && s.locked),
+    h = t ? t.history : past(s),
+    offset = free ? 0 : n - (r ? 1 : 0);
+  const mode = free ? "Explore" : "Competition";
+  return `<section class="hero"><canvas width="1600" height="320" aria-hidden="true"></canvas><div><b class="eyebrow">${icon("cloud")} ENVIRONMENT 01</b><h1>Weather Station</h1><p>Use five days of fictional readings to predict tomorrow’s temperature.</p></div></section>
+ <div class="toolbar"><div class="switch">${["Competition", "Explore"].map((m, i) => btn("mode" + i, m, i === free ? "active" : "", `aria-pressed="${i === free}"`)).join("")}</div>
+ <div class="row"><strong>${free ? "Unscored" : "Round " + String(offset + 1).padStart(2, "0")}</strong>${btn("reset", icon("reset"), "quiet", 'aria-label="Reset experiment" title="Reset experiment"')}</div></div>
+ <div class="grid"><section><div class="row spread"><h2>Temperature history</h2><span class="badge">°C</span></div>
+ <div class="legend"><span>● Observed</span><span>◆ You</span><span>■ Baseline</span>${r ? "<span>✓ Actual</span>" : ""}</div>
+ ${chart(h, t, r, offset)}
+ <div class="readout" aria-live="polite">Day ${selected + 1 + offset} &nbsp; · &nbsp; ${num(h[selected])}°C <code>[${selected}] or [${selected - 5}]</code></div>
+ ${free ? `<p>Change any day to start a new trial. Values run from −100 to 100°C.</p><div class="days">${h.map((v, i) => `<label>Day ${i + 1}<input type="number" step="any" value="${v}" id="d${i}"></label>`).join("")}</div>${btn("edit", "Apply readings")}` : ""}</section>
+ <section class="panel"><h2>${icon("target")} ${r ? "Round results" : t ? "Forecast locked" : "Your forecast"}</h2>
+ ${
+   r
+     ? `<p>Observed on day ${offset + 6}</p><div class="big">${num(r.actual)}°C</div>
+ ${["human", "baseline"]
+   .sort((a, b) => miss(r, a) - miss(r, b))
+   .map(
+     (k) =>
+       `<p>${k === "human" ? "◆ You" : "■ Baseline"} · ${num(r[k])}°C<br>Off by <strong>${num(miss(r, k))}°C</strong></p>`,
+   )
+   .join("")}
+ <p>Distance ignores direction. Closest wins. One result can be luck.</p>${btn("next", free ? "Try again" : "Next round →", "primary")}`
+     : t
+       ? `<p>◆ Your prediction</p><div class="big">${t.human}°C</div><p>■ Baseline · ${t.baseline}°C</p><p>Both guesses are saved. Reveal what the station actually measured.</p>${btn("reveal", "Reveal outcome →", "primary")}`
+       : `<p>What temperature do you expect on day ${offset + 6}?</p>
+ <div class="stepper">${btn("minus", "−", "", 'aria-label="Decrease temperature"')}<label><input id="guess" type="number" min="-100" max="100" step="any" aria-label="Your prediction in Celsius" value="${h[4]}">°C</label>${btn("plus", "+", "", 'aria-label="Increase temperature"')}</div>
+ ${btn("submit", free ? "Try forecast →" : icon("lock") + " Lock prediction", "primary")}
+ <p class="hint">${free ? "Explore without changing your score." : "Lock your guess before the reveal."}</p>`
+ }
+ <div class="rule"><strong>■ &nbsp;Last-value baseline</strong><p>A simple rule repeats the latest reading (${num(h[4])}°C). No model is trained.</p></div><div role="alert"></div></section></div>
+ <section class="lesson row spread"><div class="row">${icon("book")}<div><b class="eyebrow">PYTHON LESSON ${s.lesson + 1} / 6</b><h2>${names[s.lesson]}</h2></div></div>${btn("resume", s.step || s.lesson ? "Resume lesson →" : "Start lesson →")}</section>
+ <details><summary>How to play · ${mode}</summary><p>A forecast is a guess about a future measurement. Live browser calculation with fictional data. Read left to right, oldest to newest. Tap a dot to see its list positions. In competition, you and the rule see the same five days. The question mark conceals tomorrow. Reset replays the same fictional weather, so remembered answers give you an advantage. Explore uses a separate, fixed cooling example.</p></details>
+ ${!free && n ? results(rs) : ""}`;
+}
+function results(rs) {
+  const a = score(rs, "human"),
+    b = score(rs, "baseline");
+  return `<details open><summary>${a === b ? "Tie" : a < b ? "You lead" : "Baseline leads"} · ${rs.length} scored</summary><p>Average distance in °C (lower wins). Add each miss and divide by rounds. You ${num(a)} · Baseline ${num(b)}. Scores use unrounded values.</p><table><tr><th>Round</th><th>You</th><th>Rule</th><th>Actual</th></tr>${rs.map((r, i) => `<tr><td>${i + 1}</td><td>${num(r.human)}</td><td>${num(r.baseline)}</td><td>${num(r.actual)}</td></tr>`).join("")}</table></details>`;
+}
+const names = [
+  "From observations to predictions",
+  "Read a Python list",
+  "Find the latest reading",
+  "Repair an index",
+  "Write your own forecast",
+  "Transfer to robotics",
+];
+const lessons = [
+  [
+    "Today the station measured 20°C. You think tomorrow might be 21.5°C. How can we keep these numbers separate?",
+    "Python starts at the top. = stores the value on the right under the name on the left. today is a variable, a name for a value. 20 is a whole number (int).",
+    "guess holds a decimal number (float). Changing this guess leaves today alone. Remove this line and Python won’t know guess.",
+    "print is a function. Parentheses call it with guess as its input. It displays 21.5 without changing the observation. Remove this call and nothing prints.",
+  ],
+  [
+    "Keep five days together in time order. Day 1 is the oldest. Tap each dot to compare its day with its position.",
+    "Square brackets around several values create a list. Commas separate readings. temperatures names the whole list. Reversing it swaps oldest and newest.",
+    "Brackets after a name select one item. The index counts jumps from the start. Day 1 takes zero jumps, so [0] gives 12. [1] would give 14.",
+    "print displays first, the selected number. Printing temperatures instead would show all five numbers. Try finding day 3 with two jumps.",
+  ],
+  [
+    "A baseline is a simple forecast for comparison. Suppose tomorrow stays like today. Count one place back from the end of the list.",
+    "The same five observations become one list. The most recent is on the right. No future reading appears here.",
+    "The minus sign in −1 means count from the end. [-1] picks 20, just like [4] here. [-2] picks 18. = saves the selected value as prediction.",
+    "print shows the forecast, 20°C. If tomorrow is 23°C, the gap is 23 − 20 = 3°C. Repeating today is a rule. No learning took place.",
+  ],
+];
+function studio() {
+  const l = s.lesson,
+    i = s.step,
+    f = traces[l],
+    a = f?.[i - 1],
+    prev = f?.[i - 2],
+    j = l - 3;
+  const cells = (frame) =>
+    Object.entries(frame?.values || {})
+      .map(
+        ([k, v]) =>
+          `<div>${k} · ${frame.types[k]} <code>${JSON.stringify(v)}</code></div>`,
+      )
+      .join("") || "Empty";
+  return `<h1>Python studio</h1><label>Choose a lesson <select id="lessons">${names.map((n, k) => `<option value="${k}" ${k === l ? "selected" : ""}>${k + 1}. ${n}</option>`).join("")}</select></label>
+ ${
+   f
+     ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12 · STEP ${i} / 3</b><p>${lessons[l][0]}</p>
+ <div class="program">${f.map((u, k) => `<code class="${i === k + 1 ? "on" : ""}">${k + 1}  ${u.line}</code>`).join("")}</div>
+ <div class="row controls">${btn("restart", icon("reset"), "", 'aria-label="Restart"')}${btn("back", "Back", "", i ? "" : "disabled")}${btn("play", timer ? "Pause" : "Play")}${btn("step", "Step →", "primary", i === 3 ? "disabled" : "")}<select id="speed" aria-label="Playback speed">${[2600, 1300, 650].map((v) => `<option value="${v}" ${speed === v ? "selected" : ""}>${1300 / v}×</option>`).join("")}</select></div>
+ <p aria-live="polite">${i ? lessons[l][i] : "Predict what line 1 will store, then press Step."}</p>
+ <h3>Variables now</h3>${cells(a)}<p>Output · ${a?.output || "Nothing printed"}</p><details><summary>Previous variables & history</summary>${cells(prev)}${f
+   .slice(0, i)
+   .map((u) => "<p>" + u.line + " → " + cells(u) + u.output + "</p>")
+   .join("")}</details></section>
+ <section><h2>Reference weather</h2>${chart(history0)}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p></section></div>`
+     : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
+ <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
+ <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
+ ${btn("check", "Check structure", "primary")}<p role="status">${esc(feedback)}</p><p>Static review only. No Python runs here. Other valid styles may fall outside this exercise.</p></section>`
+ }
+ <div class="row spread">${btn("earlier", "← Previous", "", l ? "" : "disabled")}${btn("later", l === 5 ? "View progress" : "Next lesson →")}</div>`;
+}
+function progress() {
+  return `<h1>Progress</h1><section><h2>Learning record</h2><p>Resume lesson ${s.lesson + 1} · ${names[s.lesson]}</p>${btn("resume", "Resume Python →", "primary")}
+ <p>Python · ${s.attempts.filter((a) => a.task >= 3 && a.note !== "Viewed").length} code checks<br>Maths · No assessed calculations yet<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
+ <p>All three competency levels remain 0 (unassessed here). Scores and structural checks alone cannot prove independent skill.</p>
+ <details><summary>Activity & attempts (${s.attempts.length})</summary>${s.attempts
+   .slice()
+   .reverse()
+   .map(
+     (a) =>
+       `<p>${names[a.task]} · ${esc(a.note)}<br><code>${esc(a.source)}</code></p>`,
+   )
+   .join("")}</details>
+ ${s.archive.map((rs, i) => "Experiment " + (i + 1) + results(rs)).join("")}
+ <p>Progress and drafts stay in this browser. Export before clearing website data. Import replaces this device’s record.</p>
+ ${btn("export", "Export JSON")} <label>Import JSON <input type="file" id="import" accept=".json"></label><p role="alert"></p></section>`;
+}
+function render() {
+  const old = document.activeElement.dataset.id;
+  $("nav").innerHTML = tabs
+    .map((n, i) =>
+      btn(
+        "tab" + i,
+        icon(["chart", "code", "stats"][i]) + n,
+        i === s.tab ? "current" : "",
+        i === s.tab ? 'aria-current="page"' : "",
+      ),
+    )
+    .join("");
+  app.innerHTML = [lab, studio, progress][s.tab]();
+  if ($("canvas")) landscape($("canvas"));
+  if (old)
+    document
+      .querySelector('[data-id="' + old + '"]')
+      ?.focus({ preventScroll: true });
+  save();
+}
+function pause() {
+  clearInterval(timer);
+  timer = null;
+}
+function advance(i) {
+  s.step = i;
+  selected = s.lesson === 1 && i >= 2 ? 0 : 4;
+  if (i === 3) {
+    pause();
+    s.attempts.push({
+      task: s.lesson,
+      source: "",
+      note: "Guided replay finished",
+    });
+  }
+  render();
+}
+function lesson(n) {
+  s.lesson = n;
+  s.step = 0;
+  selected = 4;
+  s.attempts.push({ task: n, source: "", note: "Viewed" });
+}
+function read(q) {
+  const v = $(q).valueAsNumber;
+  if (!Number.isFinite(v) || Math.abs(v) > 100)
+    throw Error("Enter a temperature between −100 and 100.");
+  return v;
+}
+document.addEventListener("click", (e) => {
+  const id = e.target.closest("button")?.dataset.id;
+  if (!id) return;
+  const n = Number(id.at(-1));
+  const playing = timer;
+  pause();
+  try {
+    if (id.startsWith("pt")) {
+      selected = n;
+      refreshChart();
+      return;
+    }
+    feedback = "";
+    if (id === "resume") {
+      s.tab = 1;
+      selected = s.lesson === 1 && s.step >= 2 ? 0 : 4;
+      window.scrollTo(0, 0);
+      s.attempts.push({ task: s.lesson, source: "", note: "Viewed" });
+    }
+    if (id.startsWith("tab")) {
+      s.tab = n;
+      selected = s.lesson === 1 && s.step >= 2 && n === 1 ? 0 : 4;
+      if (n === 1)
+        s.attempts.push({ task: s.lesson, source: "", note: "Viewed" });
+      window.scrollTo(0, 0);
+    }
+    if (id.startsWith("mode")) {
+      s.mode = n;
+      selected = 4;
+    }
+    switch (id) {
+      case "plus":
+      case "minus":
+        $("#guess").value = num(
+          Math.min(
+            100,
+            Math.max(-100, read("#guess") + (id === "plus" ? 1 : -1)),
+          ),
+        );
+        return;
+      case "edit":
+        s.sandbox = history0.map((_, i) => read("#d" + i));
+        s.play = null;
+        break;
+      case "submit": {
+        const t = lock(past(s), read("#guess"));
+        if (s.mode) s.play = explore(t);
+        else s.locked = t;
+        break;
+      }
+      case "reveal":
+        s.rounds.push(reveal(s.locked, s.rounds.length));
+        s.locked = null;
+        s.shown = true;
+        break;
+      case "next":
+        if (!s.mode) s.shown = false;
+        s.play = null;
+        selected = 4;
+        break;
+      case "reset":
+        if (
+          !confirm(
+            "Restart this experiment? Completed scores stay in Progress.",
+          )
+        )
+          return;
+        if (s.mode) {
+          s.sandbox = [...history0];
+          s.play = null;
+        } else {
+          if (s.rounds.length) s.archive.push(s.rounds);
+          s.rounds = [];
+          s.shown = false;
+          s.locked = null;
+        }
+        selected = 4;
+        break;
+      case "step":
+        return advance(s.step + 1);
+      case "restart":
+        return advance(0);
+      case "back":
+        return advance(s.step - 1);
+      case "play":
+        if (!playing) {
+          if (s.step === 3) advance(0);
+          timer = setInterval(() => advance(s.step + 1), speed);
+        }
+        break;
+      case "later":
+      case "earlier":
+        if (s.lesson === 5 && id === "later") s.tab = 2;
+        else lesson(s.lesson + (id === "later" ? 1 : -1));
+        window.scrollTo(0, 0);
+        break;
+      case "check": {
+        const source = s.drafts[s.lesson - 3];
+        feedback =
+          review(source, s.lesson - 3) ||
+          "Correct structure. The final item is " +
+            [20, 3, 5][s.lesson - 3] +
+            ". Explain why the index still works after a new observation.";
+        s.attempts.push({ source, task: s.lesson, note: feedback });
+        break;
+      }
+      case "export": {
+        const link = document.createElement("a");
+        link.download = "oracle-v1.json";
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(s)], { type: "application/json" }),
+        );
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+        return;
+      }
+    }
+    render();
+    if (id === "submit" || id === "reveal" || id === "next")
+      $(".panel .primary").focus();
+  } catch (err) {
+    $("[role=alert]").textContent = err.message;
+  }
+});
+app.oninput = (e) => {
+  if (e.target.matches("textarea")) {
+    s.drafts[s.lesson - 3] = e.target.value;
+    $("[role=status]").textContent = "";
+    save();
+  }
+};
+app.onchange = async (e) => {
+  const el = e.target;
+  if (el.id === "lessons") {
+    pause();
+    feedback = "";
+    lesson(+el.value);
+    render();
+    $("#lessons").focus();
+  }
+  if (el.id === "speed") {
+    pause();
+    speed = +el.value;
+    render();
+    $("#speed").focus();
+  }
+  if (el.id === "import" && el.files.length) {
+    try {
+      const copy = restore(await el.files[0].text());
+      if (confirm("Replace local progress?")) {
+        s = copy;
+        storageIssue = false;
+        feedback = "";
+        render();
+      }
+    } catch {
+      $("[role=alert]").textContent =
+        "Cannot read this Oracle v1 file. Progress unchanged.";
+    }
+  }
+};
+function refreshChart() {
+  const drafts = [...app.querySelectorAll("input[type=number]")].map((el) => [
+    el.id,
+    el.value,
+  ]);
+  render();
+  for (const [id, value] of drafts) $("#" + id).value = value;
+}
+let small = innerWidth < 600;
+window.onresize = () => {
+  if (small !== innerWidth < 600) {
+    small = !small;
+    if (s.tab === 0) refreshChart();
+  }
+};
+render();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");

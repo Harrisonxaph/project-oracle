@@ -1,0 +1,9 @@
+# Static, local-first architecture
+index.html loads app.js as a module. Native controls, CSS breakpoints, SVG coordinates with separate accessible buttons and decorative sky.js canvas avoid a UI framework. model.js owns tickets, history, deterministic reveals, review and v1 decoding. app.js owns rendering, focus, replay timers and persistence. record.py writes immutable traces.js from trusted literals. No backend. A small synchronous JSON snapshot in localStorage fits M1. Export regularly because device storage can be evicted. One active tab is assumed. Use IndexedDB transactions before growing datasets or concurrent editing.
+
+sw.js precaches the complete same-origin runtime on install. Keep URLs relative. Change cache name for releases, close old clients and retest offline. HTTPS or loopback required. Old caches may need clearing. No remote fonts or dynamic dependencies.
+
+## Extension seams
+New stations supply ordered values, units, labels and a separate outcome generator. Feed methods only a prefix and an explicit horizon. Extend trace frames with loop counters, selected slices, inputs and returns when taught. Move expensive fitting off the main thread. Consider TypeScript and components when shared schemas and views grow. Version and validate migrations before writing records.
+
+Optional Pyodide was evaluated at design level. Loading a large Python runtime on iOS for three immutable examples is costly. Before permitting code, prototype a separate network-denied origin, disposable worker, time and output caps, cancellation by termination, offline version pinning and memory pressure tests. A worker alone provides no reliable hard memory or network boundary. Keep recorded fallback.
