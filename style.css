@@ -1275,3 +1275,55 @@ table {
   max-width: 100%;
   display: block;
 }
+.cap {
+  overflow-wrap: anywhere;
+}
+.cap label {
+  display: block;
+  min-width: 0;
+  margin: 12px 0;
+}
+.cap select,
+.cap input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 16px;
+}
+.cap textarea {
+  margin: 8px 0 16px;
+}
+.cap summary {
+  min-height: 44px;
+  padding: 8px 0;
+}
+.cap [role="alert"]:not(:empty) {
+  border: 1px solid #ffbd92;
+  padding: 14px;
+  color: #ffdfca;
+}
+.cap h3 {
+  text-transform: capitalize;
+}
+.comparisonKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.comparisonKey span:first-child {
+  color: #5ce9ee;
+}
+.comparisonKey span:nth-child(2) {
+  color: #c1a4ff;
+}
+.comparisonKey span:last-child {
+  color: #ffc16a;
+}
+.cap .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 740px) {
+  .cap .grid {
+    grid-template-columns: 1fr;
+  }
+}

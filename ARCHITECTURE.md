@@ -53,3 +53,6 @@ neural.py records bounded CPU training in neural-data.js. record.py imports its 
 
 ## M14
 uncertainty.js implements synthetic data, frozen calibration, quantiles, descriptive statistics, one-day scoring and simulation. market.js renders accessible SVG charts, exact timeline values, references and exercises. Progress v14 migrates v13 and stores the seed, drift setting, target, reveal count and drafts. The v14 offline shell includes both modules. No network source or new dependency.
+
+## M15
+engineer.js owns daily input validation, project state constraints, rolling predictions and report generation. capstone.js renders the five stages. Keep forecasts derived from observations and locked settings so a restored project can reproduce its results. model.js validates saved state including older versions. Local storage is origin-specific and finite. Export progress before clearing browser data or moving devices.

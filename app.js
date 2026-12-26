@@ -1,4 +1,18 @@
 import {
+  workLab,
+  finalNames,
+  finalNotes,
+  finalRef,
+  finalTask,
+} from "./capstone.js";
+import {
+  project,
+  parseSeries,
+  advanceProject,
+  markReplays,
+  reportProject,
+} from "./engineer.js";
+import {
   riskLab,
   riskNames,
   riskNotes,
@@ -247,27 +261,43 @@ function chart(h, ticket, result, offset = 0, live, exampleTrend = null) {
  ${[0, 1, 2, 3, 4, 5].map((i) => label(x(i), 277, i === 5 ? "Next" : "Day " + (i + 1 + offset), i === 5 ? purple : undefined)).join("")}</svg>
  ${h.map((v, i) => btn("pt" + i, "", "point", `style="left:${(100 * x(i)) / W}%;top:${(100 * y(v)) / 292}%" aria-label="Day ${i + 1 + offset}, ${v} degrees, index ${i}" aria-pressed="${selected === i}"`)).join("")}</div>`;
 }
+function currentProject() {
+  return s.work.projects[s.work.active];
+}
+function workFocus() {
+  render();
+  const heading = $("#workStage") || $("main h1");
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: "start" });
+}
+function createProject(source, rows) {
+  s.work.active = s.work.projects.push(project(source, rows)) - 1;
+  markReplays(s.work);
+  workFocus();
+}
 function lab() {
-  const choose = `<div class="switch stations" aria-label="Environment">${["Weather Station", "Energy Grid", "Prediction Laboratory", "Football Analyst", "Mission Control", "Supply Chain", "Temperature Patterns", "Rover Energy", "Market Simulator"].map((label, i) => btn("station" + i, label, s.station === i ? "active" : "", `aria-pressed="${s.station === i}"`)).join("")}</div>`;
+  const choose = `<div class="switch stations" aria-label="Environment">${["Weather Station", "Energy Grid", "Prediction Laboratory", "Football Analyst", "Mission Control", "Supply Chain", "Temperature Patterns", "Rover Energy", "Market Simulator", "Independent Project"].map((label, i) => btn("station" + i, label, s.station === i ? "active" : "", `aria-pressed="${s.station === i}"`)).join("")}</div>`;
   return (
     choose +
-    (s.station === 8
-      ? riskLab(s.risk, btn)
-      : s.station === 7
-        ? neuralLab(s.net, btn, !!timer)
-        : s.station === 6
-          ? statsLab(s.stats, btn)
-          : s.station === 5
-            ? cupLab(s.cup, btn)
-            : s.station === 4
-              ? missionLab(s.mission, btn)
-              : s.station === 3
-                ? football(s.ball, btn)
-                : s.station === 2
-                  ? testing(s.test, btn, !!timer)
-                  : s.station
-                    ? gridLab(s, btn, feedback)
-                    : weatherLab())
+    (s.station === 9
+      ? workLab(s.work, btn, esc)
+      : s.station === 8
+        ? riskLab(s.risk, btn)
+        : s.station === 7
+          ? neuralLab(s.net, btn, !!timer)
+          : s.station === 6
+            ? statsLab(s.stats, btn)
+            : s.station === 5
+              ? cupLab(s.cup, btn)
+              : s.station === 4
+                ? missionLab(s.mission, btn)
+                : s.station === 3
+                  ? football(s.ball, btn)
+                  : s.station === 2
+                    ? testing(s.test, btn, !!timer)
+                    : s.station
+                      ? gridLab(s, btn, feedback)
+                      : weatherLab())
   );
 }
 function weatherLab() {
@@ -376,6 +406,7 @@ const names = [
   ...statsNames,
   ...netNames,
   ...riskNames,
+  ...finalNames,
 ];
 const lessons = [
   [
@@ -413,6 +444,7 @@ Object.assign(
   statsNotes,
   netNotes,
   riskNotes,
+  finalNotes,
 );
 function studio() {
   const l = s.lesson,
@@ -452,50 +484,52 @@ function studio() {
        "</code></div>",
    )
    .join("")}</details></section>
- <section>${l >= 97 ? riskRef(l, i) : l >= 88 ? netRef(l, i) : l >= 80 ? statsRef(l, i) : l >= 72 ? cupRef(l, i) : l >= 64 ? missionRef(l, i) : l >= 57 ? ballRef(l, i) : l >= 50 ? testRef(l, i) : l >= 42 ? seasonRef(l, i, s, btn) : l >= 33 ? timeRef(l, a, i, s, btn) : l >= 25 ? errorReference(l, i) : l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
-     : l >= 97
-       ? riskTask(s.risk, l, btn, esc, feedback)
-       : l >= 88
-         ? netTask(s.net, l, btn, esc, feedback)
-         : l >= 80
-           ? statsTask(s.stats, l, btn, esc, feedback)
-           : l >= 72
-             ? cupTask(s.cup, l, btn, esc, feedback)
-             : l >= 64
-               ? missionTask(s.mission, l, btn, esc, feedback)
-               : l >= 57
-                 ? ballTask(s.ball, l, btn, esc, feedback)
-                 : l >= 50
-                   ? testExercise(s.test, l, btn, esc, feedback)
-                   : l >= 42
-                     ? seasonTask(s, btn, esc, feedback)
-                     : l === 38
-                       ? timeLab(s, btn)
-                       : l >= 39
-                         ? timeExercise(s, btn, esc, feedback)
-                         : l === 25
-                           ? manual(s, btn)
-                           : l === 28
-                             ? experiment(s, btn)
-                             : l >= 30
-                               ? errorChallenge(s, btn, esc, feedback)
-                               : l === 19
-                                 ? trendLab(s, btn)
-                                 : l >= 22
-                                   ? trendChallenge(s, btn, esc, feedback)
-                                   : l === 12
-                                     ? windowLab(
-                                         s,
-                                         chart,
-                                         btn,
-                                         feedback,
-                                         selected,
-                                       )
-                                     : l >= 15
-                                       ? challenge(s, btn, esc, feedback)
-                                       : l >= 6
-                                         ? activity(s, btn, esc, feedback)
-                                         : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <section>${l === 106 ? finalRef(i) : l >= 97 ? riskRef(l, i) : l >= 88 ? netRef(l, i) : l >= 80 ? statsRef(l, i) : l >= 72 ? cupRef(l, i) : l >= 64 ? missionRef(l, i) : l >= 57 ? ballRef(l, i) : l >= 50 ? testRef(l, i) : l >= 42 ? seasonRef(l, i, s, btn) : l >= 33 ? timeRef(l, a, i, s, btn) : l >= 25 ? errorReference(l, i) : l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
+     : l === 107
+       ? finalTask(btn)
+       : l >= 97
+         ? riskTask(s.risk, l, btn, esc, feedback)
+         : l >= 88
+           ? netTask(s.net, l, btn, esc, feedback)
+           : l >= 80
+             ? statsTask(s.stats, l, btn, esc, feedback)
+             : l >= 72
+               ? cupTask(s.cup, l, btn, esc, feedback)
+               : l >= 64
+                 ? missionTask(s.mission, l, btn, esc, feedback)
+                 : l >= 57
+                   ? ballTask(s.ball, l, btn, esc, feedback)
+                   : l >= 50
+                     ? testExercise(s.test, l, btn, esc, feedback)
+                     : l >= 42
+                       ? seasonTask(s, btn, esc, feedback)
+                       : l === 38
+                         ? timeLab(s, btn)
+                         : l >= 39
+                           ? timeExercise(s, btn, esc, feedback)
+                           : l === 25
+                             ? manual(s, btn)
+                             : l === 28
+                               ? experiment(s, btn)
+                               : l >= 30
+                                 ? errorChallenge(s, btn, esc, feedback)
+                                 : l === 19
+                                   ? trendLab(s, btn)
+                                   : l >= 22
+                                     ? trendChallenge(s, btn, esc, feedback)
+                                     : l === 12
+                                       ? windowLab(
+                                           s,
+                                           chart,
+                                           btn,
+                                           feedback,
+                                           selected,
+                                         )
+                                       : l >= 15
+                                         ? challenge(s, btn, esc, feedback)
+                                         : l >= 6
+                                           ? activity(s, btn, esc, feedback)
+                                           : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
  <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
  <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
  <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
@@ -516,7 +550,7 @@ function progress() {
    )
    .join("")}</details>
  ${s.archive.map((rs, i) => "Experiment " + (i + 1) + results(rs)).join("")}
- <p>Progress and drafts stay in this browser. Export before clearing website data. Import replaces this device’s record.</p>
+ <p>Independent projects · ${s.work.projects.length} saved · ${s.work.projects.filter((p) => p.stage === 4).length} reports completed</p>${btn("openEngineer", "Open independent project")}<p>Backups include local CSV observations and learner code. Progress and drafts stay in this browser. Export before clearing website data. Import replaces this device’s record.</p>
  ${btn("export", "Export JSON")} <label>Import JSON <input type="file" id="import" accept=".json"></label><p role="alert"></p></section>`;
 }
 function render() {
@@ -782,7 +816,37 @@ document.addEventListener("click", (e) => {
         s.risk.shift = !s.risk.shift;
         s.risk.step = 0;
         break;
+      case "auditLesson":
+        s.tab = 1;
+        lesson(106);
+        window.scrollTo(0, 0);
+        break;
+      case "openEngineer":
+        s.station = 9;
+        s.tab = 0;
+        window.scrollTo(0, 0);
+        break;
+      case "newHarbour":
+        return createProject(0);
+      case "newRidge":
+        return createProject(1);
+      case "advanceWork":
+        advanceProject(currentProject());
+        if (currentProject().stage === 3) markReplays(s.work);
+        return workFocus();
+      case "removeWork":
+        if (
+          confirm(
+            "Delete this project including its data and drafts from this browser?",
+          )
+        ) {
+          s.work.projects.splice(s.work.active, 1);
+          s.work.active = Math.max(0, s.work.active - 1);
+          workFocus();
+        }
+        return;
       case "station0":
+      case "station9":
       case "station8":
       case "station7":
       case "station6":
@@ -1121,25 +1185,30 @@ document.addEventListener("click", (e) => {
         s.attempts.push({ source, task: s.lesson, note: feedback });
         break;
       }
+      case "workReport":
       case "cupExport":
       case "report":
       case "export": {
         const link = document.createElement("a");
         link.download =
-          id === "cupExport"
-            ? "oracle-supply.json"
-            : id === "report"
-              ? "oracle-experiment.json"
-              : "oracle-v14.json";
+          id === "workReport"
+            ? "oracle-project.json"
+            : id === "cupExport"
+              ? "oracle-supply.json"
+              : id === "report"
+                ? "oracle-experiment.json"
+                : "oracle-v15.json";
         link.href = URL.createObjectURL(
           new Blob(
             [
               JSON.stringify(
-                id === "cupExport"
-                  ? cupReport(s.cup)
-                  : id === "report"
-                    ? report(s.test)
-                    : s,
+                id === "workReport"
+                  ? reportProject(currentProject())
+                  : id === "cupExport"
+                    ? cupReport(s.cup)
+                    : id === "report"
+                      ? report(s.test)
+                      : s,
               ),
             ],
             {
@@ -1156,10 +1225,19 @@ document.addEventListener("click", (e) => {
     if (id === "submit" || id === "reveal" || id === "next")
       $(".panel .primary").focus();
   } catch (err) {
-    $("[role=alert]").textContent = err.message;
+    const alert = $("[role=alert]");
+    if (!alert) throw err;
+    alert.textContent = err.message;
+    if (s.station === 9) alert.focus();
   }
 });
 app.oninput = (e) => {
+  if (e.target.dataset.writing) {
+    currentProject()[e.target.dataset.writing] = e.target.value;
+    save();
+    return;
+  }
+
   if (e.target.id === "hourPick") {
     s.grid.cursor = Number(e.target.value);
     updateReading(s.grid);
@@ -1256,6 +1334,35 @@ app.oninput = (e) => {
 };
 app.onchange = async (e) => {
   const el = e.target;
+  if (el.dataset.option) {
+    const k = el.dataset.option;
+    if (k === "active") {
+      s.work.active = +el.value;
+      return workFocus();
+    }
+    const p = currentProject();
+    p[k] = +el.value + (k === "horizon" ? 1 : 0);
+    if (k === "first" && p.first === p.second) p.second = (p.first + 1) % 4;
+    render();
+    $("#" + el.id).focus({ preventScroll: true });
+    return;
+  }
+  if (el.id === "engCSV" && el.files.length) {
+    const file = el.files[0];
+    try {
+      if (file.size > 32768) throw Error("CSV exceeds 32 KB.");
+      const rows = parseSeries(await file.text());
+      if (el.isConnected) createProject(2, rows);
+    } catch (err) {
+      if (el.isConnected) {
+        el.value = "";
+        const alert = $("[role=alert]");
+        alert.textContent = err.message;
+        alert.focus();
+      }
+    }
+    return;
+  }
   if (["testH", "testW", "testRule"].includes(el.id) && !s.test.final) {
     pause();
     if (el.id === "testRule") s.test.rule = el.selectedIndex;
@@ -1386,7 +1493,8 @@ app.onchange = async (e) => {
   if (el.id === "import" && el.files.length) {
     try {
       const copy = restore(await el.files[0].text());
-      if (confirm("Replace local progress?")) {
+      if (confirm("Replace local progress including all projects?")) {
+        localStorage.setItem(key, JSON.stringify(copy));
         s = copy;
         storageIssue = false;
         feedback = "";
@@ -1394,7 +1502,7 @@ app.onchange = async (e) => {
       }
     } catch {
       $("[role=alert]").textContent =
-        "Cannot read this Oracle v1 through v14 file. Progress unchanged.";
+        "Cannot read this Oracle v1 through v15 file. Progress unchanged.";
     }
   }
 };

@@ -34,3 +34,6 @@ M12 uses a single ARIMA order to expose its arithmetic without a parameter searc
 Keep large PyTorch binaries off learner devices. Use a cancellable ten-step scalar exercise for immediate feedback and fixed 40-update CPU runs for comparison. The development trainer checks a cancellation callback at each iteration and writes the artifact only after both runs. The chart slider inspects saved losses without choosing an epoch on test data.
 
 Compare two fixed empirical constructions at a common horizon. Keep calibration separate from evaluation so drift exposes a limitation instead of being silently incorporated into the historical distribution. Use the same path draws when changing nominal coverage.
+
+## M15
+Constrain CSV input to regular daily observations so that seven positions always represent a week. Preserve the full project for reproducibility. Use a separate progress backup for restoration. Avoid arbitrary code execution and new runtime dependencies.
