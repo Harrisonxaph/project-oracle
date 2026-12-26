@@ -8,3 +8,6 @@ M0 foundation and M1 weather experience implemented. M2–M15 remain acceptance 
 - Performance and maintainability. No runtime package downloads. Static assets and small local snapshots suit short sessions. Large histories need storage migration and profiling. CPython replay, browser arithmetic and exercise review are distinct.
 
 See TESTING for run details. Next work is M2 Average Laboratory after review.
+
+## M2 · Average laboratory
+Implemented lessons 7–11, the historical mean competitor, v1 migration and v2 export. Manually reviewed small-number examples, diagram labels, CPython float representation, failure feedback and matched scoring. Moved labels clear of the mean line and preserved decimal notation in variable history. Both engines passed after corrections. M3 Moving Windows is the next planned milestone. No later forecasting methods implemented.

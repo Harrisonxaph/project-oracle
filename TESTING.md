@@ -1,7 +1,7 @@
 # Verification
 Use Python 3.12 and Node 24 from the project root. No CI or deployment is needed.
 
-1. Run `python record.py` then `git diff --exit-code traces.js`. Three trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12 and 20.
+1. Run `python record.py` then `git diff --exit-code traces.js`. Five trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3.
 2. Run `node test.mjs`. Checks five-value ordering, bad inputs, baseline isolation, reproducible reveals across 100 rounds, scoring, import integrity and structural review.
 3. For development only install Playwright for Python (tested 1.62.0) with Chromium and WebKit and their platform dependencies. Run `python browser_test.py` on Linux. It launches temporary loopback HTTP servers, prefers system Chromium, saves screenshots under /tmp, closes each server and reloads through the service worker.
 
@@ -10,3 +10,6 @@ Passed Python reference generation, Node checks and Chromium and WebKit browser 
 
 ## Manual follow-up
 Run VoiceOver with Safari on real iPhone and iPad, large text, split view and both orientations. Check focus across rerenders, chart button order, announcements, decimal keyboard and storage eviction. Confirm motion settings visually. Exercise quota errors and long histories before expanding scope. Browser viewport emulation and keyboard smoke checks do not certify accessibility, physical performance or iOS behaviour.
+
+## M2 run
+Passed Python reference regeneration, Node model and review checks, and Chromium and WebKit at the same widths. Node covers empty inputs, signed values, precision, mean tampering and v1 migration with a completed and a pending round. Browser checks include the locked mean, sharing bars, manual feedback, five-step replay, float display, slider keyboard adjustment, repair, transfer, backup import and offline draft resume. Inspected phone and tablet screenshots. No physical devices or assistive technology sessions.

@@ -1,5 +1,5 @@
 # Acceptance gates
-Only M0 and M1 ship here. Each later gate requires the earlier safeguards, a worked example, an inspected Python equivalent, a deliberate failure, independent practice, mobile review and updated regression evidence.
+M0 through M2 ship here. Each later gate requires the earlier safeguards, a worked example, an inspected Python equivalent, a deliberate failure, independent practice, mobile review and updated regression evidence.
 
 ## M0 · Foundation
 - A clean static root starts without a build, subscription or remote runtime. Cache the complete core and reload after origin shutdown.

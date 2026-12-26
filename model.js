@@ -1,7 +1,7 @@
 export const history0 = [12, 14, 16, 18, 20];
 export const valid = (x) => Number.isFinite(x) && Math.abs(x) <= 100;
 export const start = () => ({
-  version: 1,
+  version: 2,
   shown: false,
   mode: 0,
   tab: 0,
@@ -11,6 +11,7 @@ export const start = () => ({
   archive: [],
   attempts: [],
   drafts: ["prediction = temperatures[5]", "", ""],
+  practice: ["", "", "21", "18", "prediction = total", ""],
   sandbox: [...history0],
   play: null,
   locked: null,
@@ -20,10 +21,19 @@ export function past(s) {
     ? s.sandbox
     : [...history0, ...s.rounds.map((r) => r.actual)].slice(-5);
 }
+export function mean(values) {
+  if (
+    !Array.isArray(values) ||
+    !values.length ||
+    !Array.from(values).every(valid)
+  )
+    throw Error("Supply at least one valid reading.");
+  return values.reduce((total, x) => total + x, 0) / values.length;
+}
 export function lock(h, human) {
   if (!valid(human) || h.length !== 5 || !h.every(valid))
     throw Error("Use five readings and a forecast from −100 to 100.");
-  return { history: [...h], human, baseline: h.at(-1) };
+  return { history: [...h], human, baseline: h.at(-1), mean: mean(h) };
 }
 // Called only at reveal. Neither competitor receives the generator.
 export function reveal(ticket, n) {
@@ -78,30 +88,48 @@ export function restore(raw) {
   const s = JSON.parse(raw),
     inRange = (i, n) => Number.isInteger(i) && i >= 0 && i < n;
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // Never backfill an M1 ticket with a forecast after its outcome was known.
+  function original(t, h) {
+    const expected = lock(h, t.human);
+    if (!Object.hasOwn(t, "mean")) delete expected.mean;
+    return expected;
+  }
+  if (s.version === 1) {
+    if (s.lesson >= 6 || s.attempts.some((a) => a.task >= 6)) throw Error();
+    s.version = 2;
+    s.practice = start().practice;
+  }
   function check(rs) {
     let h = history0;
     for (const [i, r] of rs.entries()) {
-      if (!same(r, reveal(lock(h, r.human), i))) throw Error();
+      if (!same(r, reveal(original(r, h), i))) throw Error();
       h = [...h.slice(1), r.actual];
     }
     return h;
   }
   if (
-    s.version !== 1 ||
+    !Array.isArray(s.practice) ||
+    !s.practice.slice(2, 4).every((x) => /^(?:[0-9]|[12][0-9]|30)$/.test(x)) ||
+    s.version !== 2 ||
+    s.practice.length !== 6 ||
+    !s.practice.every((x) => typeof x === "string") ||
     typeof s.shown !== "boolean" ||
     (s.shown && (!s.rounds.length || s.locked)) ||
     !inRange(s.tab, 3) ||
-    !inRange(s.lesson, 6) ||
-    !inRange(s.step, 4) ||
+    !inRange(s.lesson, 11) ||
+    !inRange(
+      s.step,
+      s.lesson === 7 ? 6 : s.lesson === 8 ? 5 : s.lesson < 3 ? 4 : 1,
+    ) ||
     !inRange(s.mode, 2)
   )
     throw Error();
   s.archive.forEach(check);
   const h = check(s.rounds);
-  if (s.locked !== null && !same(s.locked, lock(h, s.locked.human)))
+  if (s.locked !== null && !same(s.locked, original(s.locked, h)))
     throw Error();
   lock(s.sandbox, 0);
-  if (s.play !== null && !same(s.play, explore(lock(s.sandbox, s.play.human))))
+  if (s.play !== null && !same(s.play, explore(original(s.play, s.sandbox))))
     throw Error();
   if (
     !Array.isArray(s.drafts) ||
@@ -109,7 +137,7 @@ export function restore(raw) {
     !s.drafts.every((x) => typeof x === "string") ||
     !s.attempts.every(
       (a) =>
-        inRange(a.task, 6) &&
+        inRange(a.task, 11) &&
         typeof a.source === "string" &&
         typeof a.note === "string",
     )

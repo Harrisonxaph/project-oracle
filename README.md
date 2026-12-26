@@ -1,7 +1,7 @@
 # Project Oracle
 Interactive AI Forecasting and Prediction Laboratory · AI Engineering Academy · Build 06 · Catalogue 12
 
-Predict tomorrow at a fictional weather station. Compare your forecast with a rule that repeats today. Step through the Python that selects the last item and try writing it yourself.
+Predict tomorrow at a fictional weather station. Compare your forecast with the latest reading and the five-day historical mean. Step through the Python that selects the last item and try writing it yourself.
 
 ![Forecast lab](evidence/desktop.jpg)
 [Phone](evidence/phone.jpg) · [Python studio](evidence/studio.jpg)
@@ -15,3 +15,8 @@ Serve this folder with `python -m http.server 8050 --bind 127.0.0.1` and visit h
 3. Try lesson 4, check the broken position, repair it and check again. Save a backup under Progress. Return for lessons 5 and 6 from memory.
 
 Explore changes a separate set of readings. Reset archives completed competition rounds. Scores are practice only. This static app runs browser arithmetic and replays recorded CPython examples. Assignment checks are limited structural feedback. See TESTING.md for verification and ROADMAP.md for boundaries.
+
+## M2 · Average laboratory
+Choose **Average laboratory** in the forecast panel or lesson 7 in Python studio. Share the five temperatures equally, then try three smaller numbers. Step through the recorded sum, count and division. In lesson 9 move the actual and predicted values independently. Try to make the error change sign without changing its distance. Finish by repairing a division and writing a robot speed forecast.
+
+[Manual exercise](evidence/average.jpg) · [Calculation trace](evidence/mean.jpg) · [Live error](evidence/error.jpg)

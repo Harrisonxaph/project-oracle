@@ -4,3 +4,6 @@ Ask what tomorrow might feel like. Start with measured numbers, then the learner
 Spend 10 minutes on lessons 1–3. Predict a line, step, read the variables and compare print output. Spend a second short session repairing, reconstructing and transferring the selection. If stuck, use two readings [8, 6]. Zero jumps gives 8. One place from the end gives 6. Revisit the chart before trying again. All lessons remain selectable.
 
 Academy README review informed this flow. Newton previews steps, Refinery starts with a question, Babel separates replay and writing, Anomaly identifies hand-built rules and Probability uses a short mobile experiment. Oracle adds linked positions and a separate unscored experiment.
+
+## M2 · Two short sessions
+First redistribute the five readings without changing their sum. Calculate a three-day example, then pause before the quotient in the Python replay. Predict its type and check the variables. Next time, swap the direction of a miss, repair the missing division and transfer the rule to speeds measured over equal durations. Explain when a mean might lag a warming trend. Different durations would require a different calculation.

@@ -623,3 +623,87 @@ table {
 .compact svg {
   font-size: 11px;
 }
+.columns {
+  display: flex;
+  align-items: end;
+  gap: 4%;
+  position: relative;
+  height: 170px;
+  background: #090f1d;
+  padding: 0 6%;
+  border-radius: 12px;
+}
+.columns span {
+  flex: 1;
+  background: linear-gradient(#52d9ef, #196098);
+  color: #071524;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 6px 6px 0 0;
+  display: grid;
+  align-items: end;
+  padding-bottom: 10px;
+  color: white;
+  transition: height 0.4s;
+}
+.columns.equal span {
+  height: 64% !important;
+}
+.columns + button {
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .columns span {
+    transition: none;
+  }
+}
+.columns:after {
+  content: "";
+  position: absolute;
+  bottom: 64%;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed white;
+}
+.exercise .row label {
+  min-width: 0;
+}
+.exercise input,
+#thermo input {
+  width: 100%;
+  display: block;
+}
+#thermo input {
+  padding: 0;
+  accent-color: var(--cyan);
+}
+#thermo #p3 {
+  accent-color: #ffc270;
+}
+.distance {
+  height: 9px;
+  background: #263451;
+  border-radius: 8px;
+}
+.distance span {
+  display: block;
+  background: var(--violet);
+  height: 100%;
+}
+.legend .pink,
+.rule .pink {
+  color: #ff98da;
+}
+.legend span:last-child:nth-child(5) {
+  color: #65efb5;
+}
+.rule button {
+  margin-top: 12px;
+  width: 100%;
+}
+table {
+  font-size: 14px;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+}

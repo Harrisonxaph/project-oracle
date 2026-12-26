@@ -1,4 +1,13 @@
 import {
+  topics,
+  explanations,
+  activity,
+  assess,
+  thermometer,
+} from "./average.js";
+
+import {
+  mean,
   start,
   restore,
   past,
@@ -85,7 +94,9 @@ function chart(h, ticket, result, offset = 0) {
  <polygon points="${x(0)},248 ${path} ${x(4)},248" fill="url(#wash)"/>
  <polyline points="${path}" fill="none" stroke="${cyan}" stroke-width="3"/>
  ${h.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === selected ? 13 : 0}" fill="#55e4ff33"/><circle cx="${x(i)}" cy="${y(v)}" r="5" stroke="${cyan}" stroke-width="3" fill="#101b2c"/>` + label(x(i), y(v) - 17, num(v) + "°", cyan)).join("")}
- ${ticket ? proj(ticket.baseline, purple, -12, '<rect x="-5" y="-5" width="10" height="10"/>') + proj(ticket.human, gold, 12, '<path d="M0 -7L7 0L0 7L-7 0Z"/>') : `<circle cx="${x(5)}" cy="142" r="16" stroke="${purple}" stroke-dasharray="4 3" fill="#292448"/>` + label(x(5), 147, "?", purple)}
+ ${s.tab === 1 && s.lesson === 7 && s.step >= 4 ? `<path d="M${x(0)} ${y(16)}H${x(5)}" stroke="#ff98da" stroke-width="2" stroke-dasharray="6 4"/>${label(x(5), y(16) - 8, "16°", "#ff98da")}` : ""}
+ ${ticket?.mean != null ? proj(ticket.mean, "#ff98da", -24, '<path d="M0 -7L6 5H-6Z"/>') : ""}
+ ${s.tab === 1 && s.lesson === 7 && s.step >= 4 ? "" : ticket ? proj(ticket.baseline, purple, -12, '<rect x="-5" y="-5" width="10" height="10"/>') + proj(ticket.human, gold, 12, '<path d="M0 -7L7 0L0 7L-7 0Z"/>') : `<circle cx="${x(5)}" cy="142" r="16" stroke="${purple}" stroke-dasharray="4 3" fill="#292448"/>` + label(x(5), 147, "?", purple)}
  ${result ? proj(result.actual, green, 0, '<circle r="6"/>') : ""}
  ${[0, 1, 2, 3, 4, 5].map((i) => label(x(i), 277, i === 5 ? "Next" : "Day " + (i + 1 + offset), i === 5 ? purple : undefined)).join("")}</svg>
  ${h.map((v, i) => btn("pt" + i, "", "point", `style="left:${(100 * x(i)) / W}%;top:${(100 * y(v)) / 292}%" aria-label="Day ${i + 1 + offset}, ${v} degrees, index ${i}" aria-pressed="${selected === i}"`)).join("")}</div>`;
@@ -103,7 +114,7 @@ function lab() {
  <div class="toolbar"><div class="switch">${["Competition", "Explore"].map((m, i) => btn("mode" + i, m, i === free ? "active" : "", `aria-pressed="${i === free}"`)).join("")}</div>
  <div class="row"><strong>${free ? "Unscored" : "Round " + String(offset + 1).padStart(2, "0")}</strong>${btn("reset", icon("reset"), "quiet", 'aria-label="Reset experiment" title="Reset experiment"')}</div></div>
  <div class="grid"><section><div class="row spread"><h2>Temperature history</h2><span class="badge">°C</span></div>
- <div class="legend"><span>● Observed</span><span>◆ You</span><span>■ Baseline</span>${r ? "<span>✓ Actual</span>" : ""}</div>
+ <div class="legend"><span>● Observed</span><span>◆ You</span><span>■ Last</span>${t?.mean != null ? '<span class="pink">▲ Mean</span>' : ""}${r ? "<span>✓ Actual</span>" : ""}</div>
  ${chart(h, t, r, offset)}
  <div class="readout" aria-live="polite">Day ${selected + 1 + offset} &nbsp; · &nbsp; ${num(h[selected])}°C <code>[${selected}] or [${selected - 5}]</code></div>
  ${free ? `<p>Change any day to start a new trial. Values run from −100 to 100°C.</p><div class="days">${h.map((v, i) => `<label>Day ${i + 1}<input type="number" step="any" value="${v}" id="d${i}"></label>`).join("")}</div>${btn("edit", "Apply readings")}` : ""}</section>
@@ -111,30 +122,45 @@ function lab() {
  ${
    r
      ? `<p>Observed on day ${offset + 6}</p><div class="big">${num(r.actual)}°C</div>
- ${["human", "baseline"]
+ ${competitors(r)
    .sort((a, b) => miss(r, a) - miss(r, b))
    .map(
      (k) =>
-       `<p>${k === "human" ? "◆ You" : "■ Baseline"} · ${num(r[k])}°C<br>Off by <strong>${num(miss(r, k))}°C</strong></p>`,
+       `<p>${labels[k]} · ${num(r[k])}°C<br>Off by <strong>${num(miss(r, k))}°C</strong></p>`,
    )
    .join("")}
  <p>Distance ignores direction. Closest wins. One result can be luck.</p>${btn("next", free ? "Try again" : "Next round →", "primary")}`
      : t
-       ? `<p>◆ Your prediction</p><div class="big">${t.human}°C</div><p>■ Baseline · ${t.baseline}°C</p><p>Both guesses are saved. Reveal what the station actually measured.</p>${btn("reveal", "Reveal outcome →", "primary")}`
+       ? `<p>◆ Your prediction</p><div class="big">${t.human}°C</div><p>■ Last · ${num(t.baseline)}°C</p>${t.mean != null ? `<p>▲ Mean · ${num(t.mean)}°C</p>` : ""}<p>All forecasts are saved. Reveal what the station actually measured.</p>${btn("reveal", "Reveal outcome →", "primary")}`
        : `<p>What temperature do you expect on day ${offset + 6}?</p>
  <div class="stepper">${btn("minus", "−", "", 'aria-label="Decrease temperature"')}<label><input id="guess" type="number" min="-100" max="100" step="any" aria-label="Your prediction in Celsius" value="${h[4]}">°C</label>${btn("plus", "+", "", 'aria-label="Increase temperature"')}</div>
  ${btn("submit", free ? "Try forecast →" : icon("lock") + " Lock prediction", "primary")}
  <p class="hint">${free ? "Explore without changing your score." : "Lock your guess before the reveal."}</p>`
  }
- <div class="rule"><strong>■ &nbsp;Last-value baseline</strong><p>A simple rule repeats the latest reading (${num(h[4])}°C). No model is trained.</p></div><div role="alert"></div></section></div>
- <section class="lesson row spread"><div class="row">${icon("book")}<div><b class="eyebrow">PYTHON LESSON ${s.lesson + 1} / 6</b><h2>${names[s.lesson]}</h2></div></div>${btn("resume", s.step || s.lesson ? "Resume lesson →" : "Start lesson →")}</section>
- <details><summary>How to play · ${mode}</summary><p>A forecast is a guess about a future measurement. Live browser calculation with fictional data. Read left to right, oldest to newest. Tap a dot to see its list positions. In competition, you and the rule see the same five days. The question mark conceals tomorrow. Reset replays the same fictional weather, so remembered answers give you an advantage. Explore uses a separate, fixed cooling example.</p></details>
+ <div class="rule"><strong>■ &nbsp;Last-value baseline</strong><p>A simple rule repeats the latest reading (${num(h[4])}°C). No model is trained.</p>${!t || t.mean != null ? `<strong class="pink">▲ Historical mean</strong><p>Add all five readings and divide by five. That gives ${num(mean(h))}°C.</p>` : ""}${btn("average", "Average laboratory →")}</div><div role="alert"></div></section></div>
+ <section class="lesson row spread"><div class="row">${icon("book")}<div><b class="eyebrow">PYTHON LESSON ${s.lesson + 1} / ${names.length}</b><h2>${names[s.lesson]}</h2></div></div>${btn("resume", s.step || s.lesson ? "Resume lesson →" : "Start lesson →")}</section>
+ <details><summary>How to play · ${mode}</summary><p>A forecast is a guess about a future measurement. Live browser calculation with fictional data. Read left to right, oldest to newest. Tap a dot to see its list positions. In competition, you and the rules see the same five days. The question mark conceals tomorrow. Reset replays the same fictional weather, so remembered answers give you an advantage. Explore uses a separate, fixed cooling example.</p></details>
  ${!free && n ? results(rs) : ""}`;
 }
+const labels = { human: "◆ You", baseline: "■ Last", mean: "▲ Mean" };
+const competitors = (r) =>
+  r.mean == null ? ["human", "baseline"] : Object.keys(labels);
 function results(rs) {
-  const a = score(rs, "human"),
-    b = score(rs, "baseline");
-  return `<details open><summary>${a === b ? "Tie" : a < b ? "You lead" : "Baseline leads"} · ${rs.length} scored</summary><p>Average distance in °C (lower wins). Add each miss and divide by rounds. You ${num(a)} · Baseline ${num(b)}. Scores use unrounded values.</p><table><tr><th>Round</th><th>You</th><th>Rule</th><th>Actual</th></tr>${rs.map((r, i) => `<tr><td>${i + 1}</td><td>${num(r.human)}</td><td>${num(r.baseline)}</td><td>${num(r.actual)}</td></tr>`).join("")}</table></details>`;
+  const current = rs.filter((r) => r.mean != null),
+    legacy = rs.filter((r) => r.mean == null);
+  return [
+    [legacy, "M1"],
+    [current, "M2"],
+  ]
+    .map(([rows, title]) => {
+      if (!rows.length) return "";
+      const keys = competitors(rows[0]).sort(
+        (a, b) => score(rows, a) - score(rows, b),
+      );
+      return `<details open><summary>${title} · ${rows.length} scored</summary><p>Average distance in °C, lowest first. Add each miss and divide by rounds. Equal distances tie. Scores use unrounded values.</p>${keys.map((k) => `<div class="row spread">${labels[k]}<strong>${num(score(rows, k))}°C</strong></div>`).join("")}
+ <table><tr><th>Round</th><th>You</th><th>Last</th><th>Mean</th><th>Actual</th></tr>${rows.map((r, i) => `<tr><td>${i + 1 + (title === "M2" ? legacy.length : 0)}</td><td>${num(r.human)}</td><td>${num(r.baseline)}</td><td>${r.mean == null ? "—" : num(r.mean)}</td><td>${num(r.actual)}</td></tr>`).join("")}</table></details>`;
+    })
+    .join("");
 }
 const names = [
   "From observations to predictions",
@@ -143,6 +169,7 @@ const names = [
   "Repair an index",
   "Write your own forecast",
   "Transfer to robotics",
+  ...topics,
 ];
 const lessons = [
   [
@@ -164,6 +191,8 @@ const lessons = [
     "print shows the forecast, 20°C. If tomorrow is 23°C, the gap is 23 − 20 = 3°C. Repeating today is a rule. No learning took place.",
   ],
 ];
+lessons[7] = explanations[0];
+lessons[8] = explanations[1];
 function studio() {
   const l = s.lesson,
     i = s.step,
@@ -175,32 +204,34 @@ function studio() {
     Object.entries(frame?.values || {})
       .map(
         ([k, v]) =>
-          `<div>${k} · ${frame.types[k]} <code>${JSON.stringify(v)}</code></div>`,
+          `<div>${k} · ${frame.types[k]} <code>${frame.types[k] === "float" && Number.isInteger(v) ? v.toFixed(1) : JSON.stringify(v)}</code></div>`,
       )
       .join("") || "Empty";
   return `<h1>Python studio</h1><label>Choose a lesson <select id="lessons">${names.map((n, k) => `<option value="${k}" ${k === l ? "selected" : ""}>${k + 1}. ${n}</option>`).join("")}</select></label>
  ${
    f
-     ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12 · STEP ${i} / 3</b><p>${lessons[l][0]}</p>
+     ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12 · STEP ${i} / ${f.length}</b><p>${lessons[l][0]}</p>
  <div class="program">${f.map((u, k) => `<code class="${i === k + 1 ? "on" : ""}">${k + 1}  ${u.line}</code>`).join("")}</div>
- <div class="row controls">${btn("restart", icon("reset"), "", 'aria-label="Restart"')}${btn("back", "Back", "", i ? "" : "disabled")}${btn("play", timer ? "Pause" : "Play")}${btn("step", "Step →", "primary", i === 3 ? "disabled" : "")}<select id="speed" aria-label="Playback speed">${[2600, 1300, 650].map((v) => `<option value="${v}" ${speed === v ? "selected" : ""}>${1300 / v}×</option>`).join("")}</select></div>
+ <div class="row controls">${btn("restart", icon("reset"), "", 'aria-label="Restart"')}${btn("back", "Back", "", i ? "" : "disabled")}${btn("play", timer ? "Pause" : "Play")}${btn("step", "Step →", "primary", i === f.length ? "disabled" : "")}<select id="speed" aria-label="Playback speed">${[2600, 1300, 650].map((v) => `<option value="${v}" ${speed === v ? "selected" : ""}>${1300 / v}×</option>`).join("")}</select></div>
  <p aria-live="polite">${i ? lessons[l][i] : "Predict what line 1 will store, then press Step."}</p>
  <h3>Variables now</h3>${cells(a)}<p>Output · ${a?.output || "Nothing printed"}</p><details><summary>Previous variables & history</summary>${cells(prev)}${f
    .slice(0, i)
    .map((u) => "<p>" + u.line + " → " + cells(u) + u.output + "</p>")
    .join("")}</details></section>
- <section><h2>Reference weather</h2>${chart(history0)}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p></section></div>`
-     : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <section>${l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
+     : l >= 6
+       ? activity(s, btn, esc, feedback)
+       : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
  <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
  <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
  <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
  ${btn("check", "Check structure", "primary")}<p role="status">${esc(feedback)}</p><p>Static review only. No Python runs here. Other valid styles may fall outside this exercise.</p></section>`
  }
- <div class="row spread">${btn("earlier", "← Previous", "", l ? "" : "disabled")}${btn("later", l === 5 ? "View progress" : "Next lesson →")}</div>`;
+ <div class="row spread">${btn("earlier", "← Previous", "", l ? "" : "disabled")}${btn("later", l === 10 ? "View progress" : "Next lesson →")}</div>`;
 }
 function progress() {
   return `<h1>Progress</h1><section><h2>Learning record</h2><p>Resume lesson ${s.lesson + 1} · ${names[s.lesson]}</p>${btn("resume", "Resume Python →", "primary")}
- <p>Python · ${s.attempts.filter((a) => a.task >= 3 && a.note !== "Viewed").length} code checks<br>Maths · No assessed calculations yet<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
+ <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => a.task === 6 && a.note !== "Viewed").length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
  <p>All three competency levels remain 0 (unassessed here). Scores and structural checks alone cannot prove independent skill.</p>
  <details><summary>Activity & attempts (${s.attempts.length})</summary>${s.attempts
    .slice()
@@ -241,7 +272,7 @@ function pause() {
 function advance(i) {
   s.step = i;
   selected = s.lesson === 1 && i >= 2 ? 0 : 4;
-  if (i === 3) {
+  if (i === traces[s.lesson].length) {
     pause();
     s.attempts.push({
       task: s.lesson,
@@ -349,16 +380,49 @@ document.addEventListener("click", (e) => {
         return advance(s.step - 1);
       case "play":
         if (!playing) {
-          if (s.step === 3) advance(0);
+          if (s.step === traces[s.lesson].length) advance(0);
           timer = setInterval(() => advance(s.step + 1), speed);
         }
         break;
       case "later":
       case "earlier":
-        if (s.lesson === 5 && id === "later") s.tab = 2;
+        if (s.lesson === 10 && id === "later") s.tab = 2;
         else lesson(s.lesson + (id === "later" ? 1 : -1));
         window.scrollTo(0, 0);
         break;
+      case "equal": {
+        const bars = $(".columns");
+        const equal = bars.classList.toggle("equal");
+        const button = e.target.closest("button");
+        button.textContent = equal ? "Restore readings" : "Share equally";
+        button.setAttribute("aria-pressed", equal);
+        bars
+          .querySelectorAll("span")
+          .forEach(
+            (el, i) => (el.textContent = (equal ? 16 : history0[i]) + "°"),
+          );
+        bars.setAttribute(
+          "aria-label",
+          equal
+            ? "Five equal shares of 16 degrees"
+            : "Original readings 12, 14, 16, 18 and 20 degrees",
+        );
+        return;
+      }
+      case "average":
+        s.tab = 1;
+        lesson(6);
+        window.scrollTo(0, 0);
+        break;
+      case "practice": {
+        feedback = assess(s);
+        const source =
+          s.lesson === 6
+            ? s.practice.slice(0, 2).join(", ")
+            : s.practice[s.lesson - 5];
+        s.attempts.push({ task: s.lesson, source, note: feedback });
+        break;
+      }
       case "check": {
         const source = s.drafts[s.lesson - 3];
         feedback =
@@ -371,7 +435,7 @@ document.addEventListener("click", (e) => {
       }
       case "export": {
         const link = document.createElement("a");
-        link.download = "oracle-v1.json";
+        link.download = "oracle-v2.json";
         link.href = URL.createObjectURL(
           new Blob([JSON.stringify(s)], { type: "application/json" }),
         );
@@ -388,6 +452,29 @@ document.addEventListener("click", (e) => {
   }
 });
 app.oninput = (e) => {
+  if (/^p[0-5]$/.test(e.target.id)) {
+    const el = e.target;
+    s.practice[+el.id[1]] = el.value;
+    if (el.type === "range") {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = thermometer(s);
+      const current = $("#thermo");
+      current
+        .querySelectorAll("label")
+        .forEach(
+          (label, i) =>
+            (label.firstChild.data =
+              tmp.querySelectorAll("label")[i].firstChild.data),
+        );
+      current
+        .querySelector(".distance")
+        .replaceWith(tmp.querySelector(".distance"));
+      current.querySelector("[aria-live]").innerHTML =
+        tmp.querySelector("[aria-live]").innerHTML;
+    } else $("[role=status]").textContent = "";
+    save();
+    return;
+  }
   if (e.target.matches("textarea")) {
     s.drafts[s.lesson - 3] = e.target.value;
     $("[role=status]").textContent = "";
@@ -420,7 +507,7 @@ app.onchange = async (e) => {
       }
     } catch {
       $("[role=alert]").textContent =
-        "Cannot read this Oracle v1 file. Progress unchanged.";
+        "Cannot read this Oracle v1 or v2 file. Progress unchanged.";
     }
   }
 };
