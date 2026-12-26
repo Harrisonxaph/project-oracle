@@ -142,5 +142,161 @@ export default [
       },
       "output": "20"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "temperatures = [12, 14, 16, 18, 20]",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ]
+      },
+      "types": {
+        "temperatures": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "total = sum(temperatures)",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "total": 80
+      },
+      "types": {
+        "temperatures": "list",
+        "total": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "count = len(temperatures)",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "total": 80,
+        "count": 5
+      },
+      "types": {
+        "temperatures": "list",
+        "total": "int",
+        "count": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = total / count",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "total": 80,
+        "count": 5,
+        "prediction": 16.0
+      },
+      "types": {
+        "temperatures": "list",
+        "total": "int",
+        "count": "int",
+        "prediction": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "total": 80,
+        "count": 5,
+        "prediction": 16.0
+      },
+      "types": {
+        "temperatures": "list",
+        "total": "int",
+        "count": "int",
+        "prediction": "float"
+      },
+      "output": "16.0"
+    }
+  ],
+  [
+    {
+      "line": "actual = 21",
+      "values": {
+        "actual": 21
+      },
+      "types": {
+        "actual": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = 18",
+      "values": {
+        "actual": 21,
+        "prediction": 18
+      },
+      "types": {
+        "actual": "int",
+        "prediction": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "error = actual - prediction",
+      "values": {
+        "actual": 21,
+        "prediction": 18,
+        "error": 3
+      },
+      "types": {
+        "actual": "int",
+        "prediction": "int",
+        "error": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(abs(error))",
+      "values": {
+        "actual": 21,
+        "prediction": 18,
+        "error": 3
+      },
+      "types": {
+        "actual": "int",
+        "prediction": "int",
+        "error": "int"
+      },
+      "output": "3"
+    }
   ]
 ]

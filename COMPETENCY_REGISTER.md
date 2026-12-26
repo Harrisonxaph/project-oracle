@@ -5,3 +5,6 @@ Maintain separate Python programming, mathematics/statistics and AI engineering 
 M1 retains views, guided replay completions, repair attempts, independent prompts and transfer attempts with original drafts and review feedback. Forecast tickets and observed scores remain separate. The task describes an opportunity, never proof of unaided work. No automated promotion. Zero is the conservative default pending assessment.
 
 Future evidence records must distinguish multiple-choice recognition, manual calculations, forecast reasoning, assisted coding, unaided coding, debugging, independent explanation and unfamiliar transfer. Review explanations and novel working implementations before crediting levels 6–7. Retain prior attempts when revising a judgement. A surprise in the weather cannot disprove correct reasoning.
+
+## M2
+Version 2 distinguishes manual total and mean checks (maths), guided trace completions, repair checks and transfer attempts (Python). Record the input at each check and the first identifiable mismatch. Sliders and forecast rankings give opportunities for engineering reasoning without automatic promotion.
