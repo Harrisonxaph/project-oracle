@@ -11,3 +11,6 @@ See TESTING for run details. Next work is M2 Average Laboratory after review.
 
 ## M2 · Average laboratory
 Implemented lessons 7–11, the historical mean competitor, v1 migration and v2 export. Manually reviewed small-number examples, diagram labels, CPython float representation, failure feedback and matched scoring. Moved labels clear of the mean line and preserved decimal notation in variable history. Both engines passed after corrections. M3 Moving Windows is the next planned milestone. No later forecasting methods implemented.
+
+## M3 · Moving windows
+Lessons 12–18, two new scored rules, configurable practice and v3 migration complete. Reviewed slice and loop semantics, weighted arithmetic, historical boundaries, mobile controls and trace accuracy. Corrected the chart origin during replay, dimmed later days and added forecast marks. Reused the existing trace controls without a new runtime dependency. The code review accepts the requested four-line structure only. Physical device and assistive technology checks remain outstanding. M4 Trend Laboratory is next.

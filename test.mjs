@@ -18,6 +18,8 @@ assert.deepEqual(ticket, {
   human: 22,
   baseline: 20,
   mean: 16,
+  simple: 18,
+  weighted: 112 / 6,
 });
 assert.throws(() => reveal(null, 0));
 for (const x of [NaN, Infinity, "1", null, 101])
@@ -60,11 +62,15 @@ old.version = 1;
 delete old.practice;
 const first = reveal(ticket, 0);
 delete first.mean;
+delete first.simple;
+delete first.weighted;
 old.rounds = [first];
 old.locked = lock(past(old), 19);
 delete old.locked.mean;
+delete old.locked.simple;
+delete old.locked.weighted;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 2);
+assert.equal(upgraded.version, 3);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -80,4 +86,55 @@ assert.doesNotMatch(assess(task), /^Correct/);
 task.lesson = 10;
 task.practice[5] = "prediction=sum(speeds)/3";
 assert.doesNotMatch(assess(task), /^Correct/);
-console.log("M1 and M2 checks passed");
+import { moving } from "./model.js";
+import { reviewWindow, adjust } from "./windows.js";
+for (const k of [0, -1, 6, 2.5, "2", NaN])
+  assert.throws(() => moving(history0, k, [1, 1]));
+for (const ws of [[0, 0], [1, -1], [1], [NaN, 1], [1, "1"], [Infinity, 1]])
+  assert.throws(() => moving(history0, 2, ws));
+assert.deepEqual(moving(history0, 3, [1, 2, 3]), {
+  recent: [16, 18, 20],
+  simple: 18,
+  weighted: 112 / 6,
+  total: 112,
+  divisor: 6,
+});
+assert.equal(moving([-5, 0, 5], 3, [1, 0, 1]).weighted, 0);
+assert.equal(
+  moving([66, -77, 16, 18, 20], 3, [1, 2, 3]).weighted,
+  ticket.weighted,
+);
+assert.equal(ticket.weighted, traces[14].at(-1).values.prediction);
+assert.equal(ticket.simple, traces[11].at(-1).values.prediction);
+assert.deepEqual(
+  traces[13].filter((f) => f.number === 4).map((f) => f.values.prediction),
+  [14, 16, 18],
+);
+const legacy = start();
+legacy.version = 2;
+delete legacy.windows;
+legacy.locked = lock(history0, 18);
+delete legacy.locked.simple;
+delete legacy.locked.weighted;
+const v3 = restore(JSON.stringify(legacy));
+assert.deepEqual(v3.locked, legacy.locked);
+assert.equal(v3.version, 3);
+v3.rounds.push(reveal(v3.locked, 0));
+v3.locked = lock(past(v3), 19);
+assert.deepEqual(restore(JSON.stringify(v3)), v3);
+v3.locked.weighted = 0;
+assert.throws(() => restore(JSON.stringify(v3)));
+adjust(task, 2, 0);
+assert.throws(() => adjust(task, "size", 1));
+assert.equal(task.windows.size, 3);
+const loop = traces[13]
+  .slice(0, 5)
+  .slice(1)
+  .map((f) => f.line)
+  .join("\n");
+assert.match(reviewWindow(loop, 1), /^Correct/);
+assert.match(reviewWindow(loop.replace("    recent", "recent"), 1), /^Line 2/);
+assert.match(reviewWindow(loop.replace("3:stop", "3:stop+1"), 1), /^Line 2/);
+assert.match(reviewWindow(loop.replace("len(recent)", "3"), 1), /^Line 3/);
+assert.doesNotMatch(reviewWindow("recent=temperatures[-3]", 0), /^Correct/);
+console.log("M1–M3 checks passed");

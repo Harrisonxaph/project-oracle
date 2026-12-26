@@ -8,3 +8,6 @@ Future evidence records must distinguish multiple-choice recognition, manual cal
 
 ## M2
 Version 2 distinguishes manual total and mean checks (maths), guided trace completions, repair checks and transfer attempts (Python). Record the input at each check and the first identifiable mismatch. Sliders and forecast rankings give opportunities for engineering reasoning without automatic promotion.
+
+## M3
+Record replay completions, repair checks, loop reconstruction and football transfer as distinct tasks. Keep original input and earliest identified structural mismatch. A scaffolded prompt and static check cannot establish independent skill. Window adjustments and competitor rankings grant no programming credit.

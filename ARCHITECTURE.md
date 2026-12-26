@@ -9,3 +9,8 @@ New stations supply ordered values, units, labels and a separate outcome generat
 Optional Pyodide was evaluated at design level. Loading a large Python runtime on iOS for three immutable examples is costly. Before permitting code, prototype a separate network-denied origin, disposable worker, time and output caps, cancellation by termination, offline version pinning and memory pressure tests. A worker alone provides no reliable hard memory or network boundary. Keep recorded fallback.
 
 M2 adds average.js for lesson content, review and the independent error display. The v2 shell includes this module. The localStorage key stays stable for migration. restore upgrades v1 snapshots in memory with empty practice fields and default sliders, verifies histories and retains existing tickets before saving. Version 2 exports include the slider values and drafts. Prior app versions cannot read v2 exports. Keep backup copies before switching versions.
+
+## M3
+windows.js supplies teaching text, adjustable practice and structural checks. model.js owns validated averages and ticket creation. The service worker precaches windows.js in v3. Progress v3 retains the original storage key, upgrades v1 through v2, and adds window size, per-day votes and three drafts. Earlier releases cannot read v3 exports.
+
+record.py uses CPython line events and the module return event to capture the state after the preceding instruction in a trusted loop. The recorded source line number is distinct from the replay step. The final header event represents iterator exhaustion. Current examples only reassign immutable values or replace lists. Deep-copy snapshots before adding in-place mutations. Imported learner text never reaches this recorder.

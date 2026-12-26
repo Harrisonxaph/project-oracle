@@ -7,3 +7,8 @@ Later use contiguous train, validation and protected final segments. At each ori
 
 ## M2 protocol
 The historical mean uses all five readings visible at this origin, including zeros. New tickets store the arithmetic mean before reveal alongside the human and last-value forecasts. No fitted parameters. The outcome generator is unchanged. History before the displayed five days is outside the experiment input. Rank within equal sets of competitors only. M1 tickets, even those awaiting reveal, retain their original two entrants. Report M1 and M2 groups separately. Never silently add forecasts to completed rounds.
+
+## M3 protocol
+Fix the trailing window at three in competition. For the three most recent values a, b and c in chronological order, the simple rule gives (a + b + c) / 3. The weighted rule gives (a + 2b + 3c) / 6. The chosen weights illustrate recency and were never fitted. Store both before reveal alongside all M2 forecasts. Rank only matched tickets within each experiment and competitor set. Earlier pending tickets keep their original methods even across upgrades.
+
+Practice permits lengths 1–5 with integer votes 0–9 per observation. Reject empty, partial or oversized windows, mismatched weights and zero total votes. Zero votes removes influence without moving the time boundary. The five-day reference replay shows later readings dimmed for teaching. Each calculation excludes the stop position and all later observations.
