@@ -18,3 +18,5 @@ Keep the established MAE ranking. Add diagnostics for the same completed forecas
 
 ## M6
 Use a fixed daily calendar with transparent duplicate provenance and no backfill. This makes prefix invariance directly testable. Show both measured counts and estimates. Carrying the last observation is optional because it can distort group means. Keep the date lab separate from competition and the future seasonality milestone.
+
+M7 keeps grid practice unscored because users can regenerate a known outcome. MWh and temperature errors stay separate. Two synthetic weeks make lag arithmetic visible but cannot establish long-term reliability.

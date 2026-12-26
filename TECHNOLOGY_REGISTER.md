@@ -22,3 +22,5 @@ Python datetime.date.fromisoformat converts an ISO string into a date. Subtracti
 Pandas 2.2.3 is used during trace generation. DataFrame converts equal-length columns into a labelled table. to_datetime parses the date column. drop_duplicates removes identical rows. set_index and sort_index label and order the reports. asfreq("D") exposes missing dates. ffill carries the previous value. resample("2D").mean() averages within bins and count() counts nonmissing entries. Grouping by hand is clearer for two pairs. Pandas handles larger calendars, but requires deliberate decisions about frequency, availability, conflicts and missing values.
 
 The live browser uses a JavaScript Map keyed by validated ISO dates, a six-date schedule and ordinary arithmetic. No pandas code executes on the learner’s device.
+
+M7 uses plain Python lists, len and a conditional in four recorded examples. Live JavaScript uses array indexing for fixed intervals and SVG for paired week profiles. Use a date index for irregular reports. No model fitting or new runtime dependency is involved.

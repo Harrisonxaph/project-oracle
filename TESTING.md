@@ -1,7 +1,7 @@
 # Verification
 Use Python 3.12 and Node 24 from the project root. No CI or deployment is needed.
 
-1. Install the recording dependencies with `python -m pip install numpy==2.3.5 pandas==2.2.3` in a development environment. Run `python record.py` then `git diff --exit-code traces.js`. Nineteen trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
+1. Install the recording dependencies with `python -m pip install numpy==2.3.5 pandas==2.2.3` in a development environment. Run `python record.py` then `git diff --exit-code traces.js`. Twenty-three trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
 2. Run `node test.mjs`. Checks five-value ordering, bad inputs, baseline isolation, reproducible reveals across 100 rounds, scoring, import integrity and structural review.
 3. For development only install Playwright for Python (tested 1.62.0) with Chromium and WebKit and their platform dependencies. Run `python browser_test.py` on Linux. It launches temporary loopback HTTP servers, prefers system Chromium, saves screenshots under /tmp, closes each server and reloads through the service worker.
 
@@ -32,3 +32,6 @@ Chromium and WebKit passed the expanded suite across the existing viewport matri
 CPython 3.12 with pandas 2.2.3 and NumPy 2.3.5 regenerated all nineteen programs. Compared browser-model rows and grouped counts and means with pandas snapshots. Node checks cover every cutoff with filling on and off, later-value perturbations, reversed arrival order, leading gaps, observed zero, confirmed repeats, conflicts, invalid dates and cutoff, partial bins, v5 migration and structural feedback.
 
 Chromium and WebKit passed the expanded Playwright suite across the existing widths. Tested step controls, daily table disclosure, NaN and estimate highlighting, hand grouping, future edits before and after the cutoff, reload, three writing tasks, backup restoration and offline resume. Inspected phone calendar, tablet DataFrames and desktop simulator. Physical devices and screen readers remain unverified.
+
+## M7 run
+CPython trace regeneration and Node checks passed. Chromium and WebKit passed browser_test.py with reduced motion at widths 375, 390, 430, 768, 820, 1024, 1440 and 844 landscape. Coverage includes keyboard hour selection, zoom, locked reload, reveal, control changes, missing matches, reset, residual feedback, code practice, export, import and offline resume after server shutdown. Screenshots reviewed. Browser emulation only. Physical iOS and VoiceOver remain unverified.

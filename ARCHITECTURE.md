@@ -29,3 +29,6 @@ record.py imports NumPy only in the developer recording process. The trusted exa
 time.js separates pure prefix construction, interval grouping, interactive controls, trace tables and structural feedback. Shell v6 caches the new module. Progress v6 retains all previous records and adds date cutoff, carry choice, editable sixth reading, two calculation answers and three drafts. Prior clients cannot read v6 exports.
 
 The recorder passes named inputs between the fixed pandas segments. Snapshot them before execution and after each line so a later column assignment cannot rewrite history. Serialize date labels as ISO strings and missing numeric cells as JSON null for display as NaN. Printed output comes directly from CPython. No user-provided code enters the recorder.
+
+## Seasons
+grid.js owns synthetic hourly history, past-only rules, comparison and decomposition. seasons.js renders the chart, hourly inspector and studio references. app.js coordinates trial changes and recording. Version 7 adds station and grid, migrates v6 to Weather Station, and validates saved forecasts against regenerated history. Grid reset preserves lesson drafts and calculation evidence. Both modules ship in the offline shell.

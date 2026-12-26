@@ -27,3 +27,8 @@ The separate four-day illustration varies a single outlier or the sign pattern o
 Limit input to dates on or before the selected cutoff before deduplication and daily alignment. Collapse confirmed identical retransmissions only. Reject conflicts. Never replace a measured zero. Forward filling may carry a previous observation into a gap but must preserve a separate observed field. Leave a leading gap empty. There are no learned preprocessing parameters. Rebuild every prefix independently and check invariance when later values change.
 
 The recorded four-day pandas grid spans its first and last reports. The live grid uses the known schedule through the cutoff, including a trailing missing day. The next-day practice mean uses available daily values, including estimates only when requested. An estimate is never a scoring target. Two-day summaries display observed counts and omit incomplete periods. A start label does not mean the period was available then. The Jan 3–4 summary first becomes usable after Jan 4 closes. Scored competition is unchanged.
+
+## M7 protocol
+At each week-two hour t, slice history strictly before t and copy the values 1, 24 and 168 places back. Use a single shared denominator for mean absolute errors. Losing slot 168 excludes targets 168, 169 and 192. The week-three practice trial locks predictions before reveal and stays separate from scored weather rounds.
+
+Estimate daily growth from mean week-over-week differences divided by seven. Remove growth, then centre each hour and weekday mean around the adjusted grand mean. Restore growth to the grand mean for the trend. Residual equals reading minus all three estimates. This uses the entire completed history and never supplies forecast features. Gaps can distort the estimates.

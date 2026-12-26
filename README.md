@@ -62,3 +62,10 @@ Open **Time laboratory** from Forecast lab or choose lesson 34 in Python studio.
 [Phone calendar](evidence/calendar.jpg) · [DataFrame inspector](evidence/daily.jpg) · [Desktop lab](evidence/time.jpg)
 
 Python and pandas are only needed by developers regenerating recorded examples. See TESTING.md for versions.
+
+## M7 · Seasons
+Open Python studio at lesson 43. Step through two days of six-hour blocks. Before line 3, count four places back to predict Wednesday at midnight. Then switch to hourly readings and explain why last Monday is 168 positions back.
+
+In Forecast lab choose Energy Grid. Lock a Monday guess, then reveal it. Turn growth and noise down to zero one at a time. Look for a perfect weekly repeat and check whether yesterday works as well. Remove Monday’s first reading and explain why a rule must abstain. Return to lessons 47–50 for missing history, repair, independent practice and stadium transfer.
+
+[Phone grid](evidence/energy.jpg) · [Python replay](evidence/season.jpg) · [Forecast reveal](evidence/grid.jpg)
