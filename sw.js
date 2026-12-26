@@ -1,0 +1,30 @@
+const cache = "oracle-shell-v1";
+self.oninstall = (e) =>
+  e.waitUntil(
+    caches
+      .open(cache)
+      .then((c) =>
+        c.addAll([
+          "./",
+          "index.html",
+          "app.js",
+          "style.css",
+          "sky.js",
+          "model.js",
+          "traces.js",
+        ]),
+      ),
+  );
+self.onactivate = (e) => e.waitUntil(self.clients.claim());
+self.onfetch = (e) => {
+  if (e.request.method === "GET")
+    e.respondWith(
+      caches
+        .open(cache)
+        .then(
+          async (c) =>
+            (await c.match(e.request, { ignoreSearch: true })) ||
+            fetch(e.request),
+        ),
+    );
+};

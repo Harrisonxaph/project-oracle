@@ -1,0 +1,119 @@
+export const history0 = [12, 14, 16, 18, 20];
+export const valid = (x) => Number.isFinite(x) && Math.abs(x) <= 100;
+export const start = () => ({
+  version: 1,
+  shown: false,
+  mode: 0,
+  tab: 0,
+  lesson: 0,
+  step: 0,
+  rounds: [],
+  archive: [],
+  attempts: [],
+  drafts: ["prediction = temperatures[5]", "", ""],
+  sandbox: [...history0],
+  play: null,
+  locked: null,
+});
+export function past(s) {
+  return s.mode
+    ? s.sandbox
+    : [...history0, ...s.rounds.map((r) => r.actual)].slice(-5);
+}
+export function lock(h, human) {
+  if (!valid(human) || h.length !== 5 || !h.every(valid))
+    throw Error("Use five readings and a forecast from −100 to 100.");
+  return { history: [...h], human, baseline: h.at(-1) };
+}
+// Called only at reveal. Neither competitor receives the generator.
+export function reveal(ticket, n) {
+  if (!ticket) throw Error("Submit first");
+  const delta = n === 0 ? 1 : ((Math.imul(n + 42, 2654435761) >>> 16) % 7) - 3;
+  return {
+    ...ticket,
+    actual: Math.max(-100, Math.min(100, ticket.history.at(-1) + delta)),
+  };
+}
+export function explore(ticket) {
+  return { ...ticket, actual: Math.max(-100, ticket.history.at(-1) - 2) };
+}
+export const miss = (r, key) => Math.abs(r.actual - r[key]);
+export const score = (rs, key) =>
+  rs.reduce((sum, r) => sum + miss(r, key), 0) / rs.length;
+
+// Structural review of a single assignment. No Python execution.
+export function review(source, task) {
+  if (/^[ \t]/.test(source))
+    return "Start at the left edge. Leading spaces can cause an unexpected indent here.";
+  const name = task === 2 ? "speeds" : "temperatures";
+  const match =
+    /^[ \t]*([A-Za-z_]\w*)[ \t]*=[ \t]*([A-Za-z_]\w*)[ \t]*\[[ \t]*(-?)[ \t]*(0|[1-9]\d*)[ \t]*\][ \t]*$/.exec(
+      source,
+    );
+  if (!match)
+    return "Use one assignment with a name on each side of = and one whole number inside square brackets after the list name.";
+  if (match[1] !== "prediction")
+    return "Store the result in prediction. Check the name before =.";
+  if (match[2] !== name)
+    return "Read from " + name + ". Check the name after =.";
+  const i = Number(match[3] + match[4]),
+    size = [5, 4, 3][task];
+  if (i >= size || i < -size)
+    return (
+      "IndexError risk. There are " +
+      size +
+      " items. Count from 0 on the left or −1 on the right."
+    );
+  if (i >= 0 && i === size - 1)
+    return "That works at this length. Use a negative index so it still works if another reading arrives.";
+  if (i !== -1)
+    return (
+      "That selects item " +
+      (i < 0 ? size + i + 1 : i + 1) +
+      ". Try counting backwards from the right edge."
+    );
+  return "";
+}
+export function restore(raw) {
+  const s = JSON.parse(raw),
+    inRange = (i, n) => Number.isInteger(i) && i >= 0 && i < n;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function check(rs) {
+    let h = history0;
+    for (const [i, r] of rs.entries()) {
+      if (!same(r, reveal(lock(h, r.human), i))) throw Error();
+      h = [...h.slice(1), r.actual];
+    }
+    return h;
+  }
+  if (
+    s.version !== 1 ||
+    typeof s.shown !== "boolean" ||
+    (s.shown && (!s.rounds.length || s.locked)) ||
+    !inRange(s.tab, 3) ||
+    !inRange(s.lesson, 6) ||
+    !inRange(s.step, 4) ||
+    !inRange(s.mode, 2)
+  )
+    throw Error();
+  s.archive.forEach(check);
+  const h = check(s.rounds);
+  if (s.locked !== null && !same(s.locked, lock(h, s.locked.human)))
+    throw Error();
+  lock(s.sandbox, 0);
+  if (s.play !== null && !same(s.play, explore(lock(s.sandbox, s.play.human))))
+    throw Error();
+  if (
+    !Array.isArray(s.drafts) ||
+    s.drafts.length !== 3 ||
+    !s.drafts.every((x) => typeof x === "string") ||
+    !s.attempts.every(
+      (a) =>
+        inRange(a.task, 6) &&
+        typeof a.source === "string" &&
+        typeof a.note === "string",
+    )
+  )
+    throw Error();
+  return s;
+}
