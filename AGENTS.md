@@ -1,5 +1,5 @@
 # Oracle contributor contract
-Work only in Project Oracle. Preserve MIT terms. No publication, paid CI, telemetry or external learner code processing. Use small reviewed changes and update PROGRESS and ROADMAP. M0 through M11 define the present release boundary.
+Work only in Project Oracle. Preserve MIT terms. No publication, paid CI, telemetry or external learner code processing. Use small reviewed changes and update PROGRESS and ROADMAP. M0 through M12 define the present release boundary.
 
 ## Permanent teaching requirements
 Assume a beginner on a phone with 10–20 minutes. Teach before testing. Never assume indexing, syntax, statistics or ML. Start with one familiar problem and small hand calculations. Introduce one unfamiliar idea at a time. Show a short ordinary Python example (normally 3–10 lines), explain every symbol and line, why it runs in that order and what changes if removed. Connect each line to visible state and a forecast. Invite deliberate breakage, diagnosis, independent reconstruction and a transfer task. Provide smaller examples and optional depth. Never auto-advance.

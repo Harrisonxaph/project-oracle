@@ -5709,5 +5709,561 @@ export default [
       "output": "[8.]",
       "sklearn": "1.8.0"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "level = 10",
+      "values": {
+        "level": 10
+      },
+      "types": {
+        "level": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "today = 14",
+      "values": {
+        "level": 10,
+        "today": 14
+      },
+      "types": {
+        "level": "int",
+        "today": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "alpha = 0.5",
+      "values": {
+        "level": 10,
+        "today": 14,
+        "alpha": 0.5
+      },
+      "types": {
+        "level": "int",
+        "today": "int",
+        "alpha": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "gap = today - level",
+      "values": {
+        "level": 10,
+        "today": 14,
+        "alpha": 0.5,
+        "gap": 4
+      },
+      "types": {
+        "level": "int",
+        "today": "int",
+        "alpha": "float",
+        "gap": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "level = level + alpha * gap",
+      "values": {
+        "level": 12.0,
+        "today": 14,
+        "alpha": 0.5,
+        "gap": 4
+      },
+      "types": {
+        "level": "float",
+        "today": "int",
+        "alpha": "float",
+        "gap": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(level)",
+      "values": {
+        "level": 12.0,
+        "today": 14,
+        "alpha": 0.5,
+        "gap": 4
+      },
+      "types": {
+        "level": "float",
+        "today": "int",
+        "alpha": "float",
+        "gap": "int"
+      },
+      "output": "12.0"
+    }
+  ],
+  [
+    {
+      "line": "temps = [10, 12, 11]",
+      "values": {
+        "temps": [
+          10,
+          12,
+          11
+        ]
+      },
+      "types": {
+        "temps": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "first = temps[1] - temps[0]",
+      "values": {
+        "temps": [
+          10,
+          12,
+          11
+        ],
+        "first": 2
+      },
+      "types": {
+        "temps": "list",
+        "first": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "second = temps[2] - temps[1]",
+      "values": {
+        "temps": [
+          10,
+          12,
+          11
+        ],
+        "first": 2,
+        "second": -1
+      },
+      "types": {
+        "temps": "list",
+        "first": "int",
+        "second": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "changes = [first, second]",
+      "values": {
+        "temps": [
+          10,
+          12,
+          11
+        ],
+        "first": 2,
+        "second": -1,
+        "changes": [
+          2,
+          -1
+        ]
+      },
+      "types": {
+        "temps": "list",
+        "first": "int",
+        "second": "int",
+        "changes": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(changes)",
+      "values": {
+        "temps": [
+          10,
+          12,
+          11
+        ],
+        "first": 2,
+        "second": -1,
+        "changes": [
+          2,
+          -1
+        ]
+      },
+      "types": {
+        "temps": "list",
+        "first": "int",
+        "second": "int",
+        "changes": "list"
+      },
+      "output": "[2, -1]"
+    }
+  ],
+  [
+    {
+      "line": "values = [2, 4, 2]",
+      "values": {
+        "values": [
+          2,
+          4,
+          2
+        ]
+      },
+      "types": {
+        "values": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "earlier = values[:-1]",
+      "values": {
+        "values": [
+          2,
+          4,
+          2
+        ],
+        "earlier": [
+          2,
+          4
+        ]
+      },
+      "types": {
+        "values": "list",
+        "earlier": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "later = values[1:]",
+      "values": {
+        "values": [
+          2,
+          4,
+          2
+        ],
+        "earlier": [
+          2,
+          4
+        ],
+        "later": [
+          4,
+          2
+        ]
+      },
+      "types": {
+        "values": "list",
+        "earlier": "list",
+        "later": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "pair = [earlier[0], later[0]]",
+      "values": {
+        "values": [
+          2,
+          4,
+          2
+        ],
+        "earlier": [
+          2,
+          4
+        ],
+        "later": [
+          4,
+          2
+        ],
+        "pair": [
+          2,
+          4
+        ]
+      },
+      "types": {
+        "values": "list",
+        "earlier": "list",
+        "later": "list",
+        "pair": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(pair)",
+      "values": {
+        "values": [
+          2,
+          4,
+          2
+        ],
+        "earlier": [
+          2,
+          4
+        ],
+        "later": [
+          4,
+          2
+        ],
+        "pair": [
+          2,
+          4
+        ]
+      },
+      "types": {
+        "values": "list",
+        "earlier": "list",
+        "later": "list",
+        "pair": "list"
+      },
+      "output": "[2, 4]"
+    }
+  ],
+  [
+    {
+      "line": "from statsmodels.tsa.arima.model import ARIMA",
+      "values": {
+        "ARIMA": "ARIMA"
+      },
+      "types": {
+        "ARIMA": "type"
+      },
+      "output": "",
+      "statsmodels": "0.14.6"
+    },
+    {
+      "line": "temps = [10, 12, 11, 13, 12, 15, 14, 16, 16, 18, 17, 19, 18, 20]",
+      "values": {
+        "ARIMA": "ARIMA",
+        "temps": [
+          10,
+          12,
+          11,
+          13,
+          12,
+          15,
+          14,
+          16,
+          16,
+          18,
+          17,
+          19,
+          18,
+          20
+        ]
+      },
+      "types": {
+        "ARIMA": "type",
+        "temps": "list"
+      },
+      "output": "",
+      "statsmodels": "0.14.6"
+    },
+    {
+      "line": "model = ARIMA(temps, order=(1, 1, 0), trend='n')",
+      "values": {
+        "ARIMA": "ARIMA",
+        "temps": [
+          10,
+          12,
+          11,
+          13,
+          12,
+          15,
+          14,
+          16,
+          16,
+          18,
+          17,
+          19,
+          18,
+          20
+        ],
+        "model": {
+          "order": [
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      "types": {
+        "ARIMA": "type",
+        "temps": "list",
+        "model": "ARIMA"
+      },
+      "output": "",
+      "statsmodels": "0.14.6"
+    },
+    {
+      "line": "fitted = model.fit()",
+      "values": {
+        "ARIMA": "ARIMA",
+        "temps": [
+          10,
+          12,
+          11,
+          13,
+          12,
+          15,
+          14,
+          16,
+          16,
+          18,
+          17,
+          19,
+          18,
+          20
+        ],
+        "model": {
+          "order": [
+            1,
+            1,
+            0
+          ]
+        },
+        "fitted": {
+          "coefficient": -0.6658424346897085
+        }
+      },
+      "types": {
+        "ARIMA": "type",
+        "temps": "list",
+        "model": "ARIMA",
+        "fitted": "ARIMAResultsWrapper"
+      },
+      "output": "",
+      "statsmodels": "0.14.6"
+    },
+    {
+      "line": "next_day = fitted.forecast(1)",
+      "values": {
+        "ARIMA": "ARIMA",
+        "temps": [
+          10,
+          12,
+          11,
+          13,
+          12,
+          15,
+          14,
+          16,
+          16,
+          18,
+          17,
+          19,
+          18,
+          20
+        ],
+        "model": {
+          "order": [
+            1,
+            1,
+            0
+          ]
+        },
+        "fitted": {
+          "coefficient": -0.6658424346897085
+        },
+        "next_day": [
+          18.668315130620584
+        ]
+      },
+      "types": {
+        "ARIMA": "type",
+        "temps": "list",
+        "model": "ARIMA",
+        "fitted": "ARIMAResultsWrapper",
+        "next_day": "ndarray"
+      },
+      "output": "",
+      "statsmodels": "0.14.6"
+    },
+    {
+      "line": "prediction = next_day[0]",
+      "values": {
+        "ARIMA": "ARIMA",
+        "temps": [
+          10,
+          12,
+          11,
+          13,
+          12,
+          15,
+          14,
+          16,
+          16,
+          18,
+          17,
+          19,
+          18,
+          20
+        ],
+        "model": {
+          "order": [
+            1,
+            1,
+            0
+          ]
+        },
+        "fitted": {
+          "coefficient": -0.6658424346897085
+        },
+        "next_day": [
+          18.668315130620584
+        ],
+        "prediction": 18.668315130620584
+      },
+      "types": {
+        "ARIMA": "type",
+        "temps": "list",
+        "model": "ARIMA",
+        "fitted": "ARIMAResultsWrapper",
+        "next_day": "ndarray",
+        "prediction": "float64"
+      },
+      "output": "",
+      "statsmodels": "0.14.6"
+    },
+    {
+      "line": "print(round(prediction, 2))",
+      "values": {
+        "ARIMA": "ARIMA",
+        "temps": [
+          10,
+          12,
+          11,
+          13,
+          12,
+          15,
+          14,
+          16,
+          16,
+          18,
+          17,
+          19,
+          18,
+          20
+        ],
+        "model": {
+          "order": [
+            1,
+            1,
+            0
+          ]
+        },
+        "fitted": {
+          "coefficient": -0.6658424346897085
+        },
+        "next_day": [
+          18.668315130620584
+        ],
+        "prediction": 18.668315130620584
+      },
+      "types": {
+        "ARIMA": "type",
+        "temps": "list",
+        "model": "ARIMA",
+        "fitted": "ARIMAResultsWrapper",
+        "next_day": "ndarray",
+        "prediction": "float64"
+      },
+      "output": "18.67",
+      "statsmodels": "0.14.6"
+    }
   ]
 ]

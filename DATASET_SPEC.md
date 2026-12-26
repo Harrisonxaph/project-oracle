@@ -28,3 +28,6 @@ A fixed synthetic 21-day series in telemetry.js begins Monday. Each daily total 
 
 ## Supply Chain
 Generate 42 days starting Monday with Python Random seed 42. Add inclusive integer noise from −3 to 3 to 12 orders, plus 8 for published Friday and Saturday sales. Starting on day 36 add 9 to the level. This change is absent from model inputs. The fixed simulation illustrates a structural break without requiring external data.
+
+## Temperature Patterns
+A fixed synthetic 22-day Celsius record in statistical.py includes drift, reversals and unchanged days. Each observation arrives at day end. A separate constant example uses eight 12°C readings to demonstrate undefined autocorrelation and a pre-fit guard. It contributes no scores.

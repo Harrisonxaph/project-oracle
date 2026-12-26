@@ -383,4 +383,15 @@ if __name__ == "__main__":
     assert tree[4]["values"]["tree"] == {"threshold": 0.5, "leaves": 2}
     traces.extend([None]*4 + [split, forest, boost, tree])
     assert len(traces)==76
+    from statistical import arima_trace
+    smoothing = record(["level = 10", "today = 14", "alpha = 0.5",
+                        "gap = today - level", "level = level + alpha * gap", "print(level)"])
+    difference = record(["temps = [10, 12, 11]", "first = temps[1] - temps[0]",
+                         "second = temps[2] - temps[1]", "changes = [first, second]",
+                         "print(changes)"])
+    lag = record(["values = [2, 4, 2]", "earlier = values[:-1]", "later = values[1:]",
+                  "pair = [earlier[0], later[0]]", "print(pair)"])
+    assert [t[-1]["output"] for t in (smoothing, difference, lag)] == ["12.0","[2, -1]","[2, 4]"]
+    traces.extend([None]*4 + [smoothing, difference, lag, arima_trace()])
+    assert len(traces)==84
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

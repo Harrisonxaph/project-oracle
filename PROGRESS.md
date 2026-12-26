@@ -38,3 +38,6 @@ Mission Control and lessons 65–72 cover shifted targets, rolling summaries, ca
 
 ## M11 · Model competition
 Supply Chain and lessons 73–80 cover splits, averaging, corrections, depth and fair comparisons. The depth-8 tree achieves zero training MAE and 2 orders of validation MAE versus about 1.25 for depth 1. Repeating the latest day wins after the level shift. See TESTING for verification. Next is M12 Statistical Forecasting.
+
+## M12 · Statistical forecasting
+Temperature Patterns and lessons 81–88 introduce exponential smoothing, first differences, lag pairs, weak stationarity and ARIMA. Recorded Statsmodels fits and matched one-day validation show that smoothing with weight 0.5 averages 1.19°C absolute error versus 1.25°C for ARIMA on this sample. See TESTING for verification. M13 Neural Forecasting remains next.

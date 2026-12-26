@@ -35,3 +35,6 @@ Pair an observed lag with its later target. Smooth three days and use remainder 
 
 ## Lessons 73–80
 Predict a sale branch, average three trees and apply one signed training correction. Fit a one-question tree to four examples in recorded Python. Compare depth, training fit and unseen performance in Supply Chain. Repair an average, write the update from memory and transfer it to a cooling controller.
+
+## Lessons 81–88
+Smooth one reading, calculate adjacent differences and align two shifted slices. Read lag pairs and discuss stability before fitting a small ARIMA model. Switch between levels and changes in the lab. Diagnose a reversed subtraction, reconstruct smoothing independently and apply a signed change to altitude.

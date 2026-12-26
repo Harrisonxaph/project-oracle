@@ -54,3 +54,8 @@ Compute each range from training inputs alone. Sum absolute differences divided 
 Days 1–3 supply initial history. Train on targets 4–28. Each target uses the prior day's orders, the mean of the three preceding days and the target's preannounced promotion flag. Estimators remain fixed while lags update daily. Predictions are batched only after independently constructing each chronological row. No fitted transformations or temporal shuffling. Forest bootstrap sampling stays within training.
 
 Compare a single tree, random forest, gradient boosting, previous day and previous week on identical one-day forecasts. Select a shared maximum depth from 1, 3 or 8 using days 29–35 only. Freeze before revealing days 36–42. Rank by MAE in orders. Never pool training, validation and test scores. Replays use seen data. As in M8, the static shell and restored backups cannot enforce secrecy against deliberate inspection.
+
+## M12 · One-day statistical replay
+At the close of each day 14–21 fit to the complete prefix. Forecast days 15–22 using last value, trailing three-day mean, simple exponential smoothing and ARIMA(1,1,0) without drift. Smoothing starts at the first observation. Weights 0.2, 0.5 and 0.8 are fixed alternatives. No fitting uses the next observation. The ARIMA forecast is already in degrees. Verify it against the latest temperature plus the fitted autoregressive coefficient times the latest change.
+
+Rank nothing across different periods. Compute MAE in °C over shared successful days only. Skip unavailable rows for every competitor. Expose a missing score when no common days remain. Interactive weight comparisons are exploratory validation. The charts use only the displayed prefix. Switching the plot to changes leaves the forecast models unchanged.
