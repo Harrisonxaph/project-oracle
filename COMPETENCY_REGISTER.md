@@ -24,3 +24,5 @@ Store the two-bin arithmetic attempt separately from frequency repair, daily rec
 M7 stores residual attempts separately from repair, independent and transfer drafts. A recognised code structure gives formative feedback only. Ask the learner to justify the units and explain why deleting a missing slot shifts the match before crediting transfer.
 
 M8 counts three structural checks separately from guided replay. Check whether a learner can justify the exclusive stop and the conversion from day to index. A successful forecast gives no coding credit. Experiment history supports discussion of selection decisions without assigning mastery.
+
+M9 records guided replays and separate drafts for repair, independent prediction and robotics transfer. Structural matches cannot establish independent implementation. Ask the learner to explain why an extra bracket is needed and what would leak if goals were also supplied as inputs.

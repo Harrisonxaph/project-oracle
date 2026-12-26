@@ -272,6 +272,56 @@ def season_traces():
     return [None, None, None, None, daily, weekly, parts, None, missing]
 
 
+def model_trace(lines):
+    """Run fixed lessons and snapshot mutable estimators before the next line."""
+    import sklearn
+    from sklearn.base import BaseEstimator
+    state, frames = {}, []
+    output = io.StringIO()
+    for line in lines:
+        with contextlib.redirect_stdout(output):
+            exec(line, state)
+        values, types = {}, {}
+        for name, value in state.items():
+            if name == "__builtins__":
+                continue
+            types[name] = type(value).__name__
+            if isinstance(value, type):
+                values[name] = value.__name__
+            elif isinstance(value, BaseEstimator):
+                values[name] = ({"coefficient": value.coef_.tolist(),
+                                 "intercept": value.intercept_.tolist()}
+                                if hasattr(value, "coef_") else "unfitted")
+            else:
+                values[name] = value.tolist() if hasattr(value, "tolist") else value
+        frames.append(dict(line=line, values=values, types=types,
+                           output=output.getvalue().strip(), sklearn=sklearn.__version__))
+    return frames
+
+
+def football_traces():
+    hand = record(["shots = 4", "slope = 0.5", "start = 0",
+                   "prediction = start + slope * shots", "print(prediction)"])
+    features = "X = [[0], [2], [4], [6]]"
+    future = "next_games = [[2], [4], [6]]"
+    goals = model_trace(["from sklearn.linear_model import LinearRegression",
+                         features, "goals = [0, 1, 2, 3]", "model = LinearRegression()",
+                         "model.fit(X, goals)", "slope = model.coef_[0]",
+                         "start = model.intercept_", future,
+                         "predictions = model.predict(next_games)", "print(predictions)"])
+    wins = model_trace(["from sklearn.linear_model import LogisticRegression",
+                        features, "wins = [0, 0, 1, 1]", "model = LogisticRegression()",
+                        "model.fit(X, wins)", "classes = model.classes_", future,
+                        "chances = model.predict_proba(next_games)",
+                        "first = chances[0][1]", "print(round(first, 2))"])
+    assert hand[-1]["output"] == "2.0"
+    assert goals[3]["values"]["model"] == "unfitted"
+    assert goals[-1]["values"]["predictions"] == [1, 2, 3]
+    assert wins[-1]["values"]["classes"] == [0, 1]
+    assert all(abs(sum(pair)-1)<1e-12 for pair in wins[-1]["values"]["chances"])
+    return [hand, None, goals, wins]
+
+
 if __name__ == "__main__":
     examples = [
         ["today = 20", "guess = 21.5", "print(guess)"],
@@ -302,4 +352,5 @@ if __name__ == "__main__":
     assert [t[-1]["output"] for t in (split,horizon,rolling)] == ["6","1","7.0"]
     traces.extend([None]*3+[split,horizon,rolling])
     assert len(traces)==53
+    traces.extend([None]*4 + football_traces())
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

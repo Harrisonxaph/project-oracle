@@ -35,3 +35,6 @@ grid.js owns synthetic hourly history, past-only rules, comparison and decomposi
 
 ## M8
 backtest.js implements deterministic generation, prefix selection, common-origin evaluation, state checks and versioned experiment reports. testing.js presents the lab and lesson references. app.js shares playback cancellation between the studio and lab. Progress v8 migrates v7, storing the cursor, settings, final decision, drafts and validation runs. Each run stores a configuration index into the six fixed combinations. Recompute scores from the fixed dataset on display. Preserve this generator when migrating saved experiments.
+
+## M9
+record.py executes trusted examples during development. model_trace snapshots fitted attributes into plain values immediately after each line, preserving the unfitted state. The browser reads the final features, learned parameters and predictions from traces 59 and 60. football.js calculates the manual line and evaluates the fixed predictions locally. Scores enter the rows at reveal. Progress v9 records controls, stage, scenario and drafts. Importing v8 starts a fresh football trial while retaining earlier work. The v9 service worker includes the football module.

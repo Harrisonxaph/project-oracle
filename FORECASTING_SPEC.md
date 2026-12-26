@@ -39,3 +39,8 @@ Initial training covers days 1–8. For validation, start after day 8. For the f
 At each origin both rules receive exactly the prefix through that day or its last four observations. Copy the last value and compute the arithmetic mean before reading the target. Newly observed days enter later histories. Each retrospective score belongs to its own origin. With overlapping horizons a previous miss may become known after the next forecast was issued. No scores feed predictions.
 
 Choose settings on validation. Freeze window, horizon and chosen rule before computing final scores. Report both predeclared baselines to contextualise the frozen choice. Replays cannot restore unseen status. A static client can teach this discipline but cannot enforce secrecy against source inspection or restoration of an earlier backup.
+
+## M9 · Frozen models
+Fit once on games 1–4. A pre-match warm-up count is available before each prediction. Grouping later inputs for inference is equivalent to independent predictions because the estimators stay fixed and there is no batch preprocessing. No test label enters training or parameter selection. Compare three goal estimates on games 5–7 by mean absolute error. The baseline repeats the last training score for every game.
+
+For win classification a draw or loss is 0. Threshold the probability of class 1 at 0.5 inclusive for accuracy. For the Brier score take the mean squared distance between the unrounded win probability and the binary outcome. Keep unitless classification scores separate from MAE in goals. The alternate scenario changes only later outcomes. All replays are exploration. Three examples cannot certify calibration or generalisation.

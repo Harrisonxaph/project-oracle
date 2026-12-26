@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 8);
+assert.equal(upgraded.version, 9);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 8);
+assert.equal(v3.version, 9);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 8);
+assert.equal(migrated.version, 9);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 8);
+assert.equal(fifth.version, 9);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 8);
+assert.equal(sixth.version, 9);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -433,3 +433,52 @@ import { reviewTest } from "./testing.js";
   assert.match(reviewTest("target = stop + horizon", 2), /list position/);
 }
 console.log("M8 backtests passed");
+import { footballStart, results, ballReview, line } from "./football.js";
+{
+  const f = footballStart();
+  assert.ok(
+    results({ ...f, stage: 1 }).rows.every(
+      (r) => !("actual" in r) && !("win" in r),
+    ),
+  );
+  const fit = traces[59].at(-1).values,
+    cls = traces[60].at(-1).values;
+  assert.deepEqual(fit.X, cls.X);
+  assert.deepEqual(fit.next_games, cls.next_games);
+  assert.equal(traces[59][3].values.model, "unfitted");
+  assert.deepEqual(traces[59][4].values.model, {
+    coefficient: [0.5],
+    intercept: 0,
+  });
+  assert.deepEqual(
+    fit.next_games.map(([x]) => line(fit, x)),
+    fit.predictions,
+  );
+  assert.deepEqual(cls.classes, [0, 1]);
+  assert.equal(traces[60].at(-1).output, "0.28");
+  const seen = results({ ...f, stage: 2 }),
+    changed = results({ ...f, stage: 2, shift: true });
+  assert.equal(seen.model, 0);
+  assert.equal(seen.baseline, 1);
+  assert.equal(changed.model, 1);
+  assert.equal(changed.baseline, 0);
+  assert.equal(seen.accuracy, 1);
+  assert.equal(changed.accuracy, 2 / 3);
+  assert.ok(Math.abs(seen.brier - 0.0550602) < 0.000001);
+  assert.ok(changed.brier > seen.brier);
+  for (const key of ["prediction", "manual", "probability", "baseline"])
+    assert.deepEqual(
+      seen.rows.map((r) => r[key]),
+      changed.rows.map((r) => r[key]),
+    );
+  const old = start();
+  old.version = 8;
+  delete old.ball;
+  const migrated = restore(JSON.stringify(old));
+  assert.deepEqual(migrated.ball, f);
+  migrated.ball.slope = 100;
+  assert.throws(() => restore(JSON.stringify(migrated)));
+  assert.match(ballReview("model.predict(X, goals)", 0), /fit/);
+  assert.match(ballReview("energy = robot.predict([5])", 2), /outer/);
+}
+console.log("M9 model checks passed");

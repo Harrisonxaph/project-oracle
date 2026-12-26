@@ -22,3 +22,5 @@ Use a fixed daily calendar with transparent duplicate provenance and no backfill
 M7 keeps grid practice unscored because users can regenerate a known outcome. MWh and temperature errors stay separate. Two synthetic weeks make lag arithmetic visible but cannot establish long-term reliability.
 
 M8 uses fixed contiguous blocks to make leakage visible. Choosing a longer lead time reduces the eligible targets. Keep the final decision frozen across reloads. Export validation and test rows separately, leaving test null before release. The report includes full validation even during partial playback.
+
+M9 uses offline records of actual scikit-learn fits. Keep the four examples fixed so learners can reproduce the line exactly and isolate a later change in behaviour. Use binary win versus no win to make probability column order and scoring inspectable.

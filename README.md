@@ -76,3 +76,10 @@ Start at Python studio lesson 51. A depot receives 4, 6 and 8 orders. Hide day t
 Open Prediction Laboratory in Forecast lab. Step through validation, then fast-forward. Switch from expanding history to four days and repeat at the same horizon. Compare completed runs, choose a rule and freeze the settings for the final test. Export the experiment JSON to inspect every origin and miss calculation. Progress export is separate and includes lesson drafts.
 
 [Phone backtest](evidence/backtest.jpg) · [Final comparison](evidence/final-test.jpg)
+
+## M9 · Machine learning
+Begin at Python studio lesson 58. Four warm-up shots hit the target. What would half a goal per hit predict? In Football Analyst, adjust the slope and intercept to pass through the four training points. Show the recorded fit. Compare the three goal forecasts and separate win chances before revealing later matches.
+
+Try a reversal. Why does the unchanged baseline now beat the fitted line? Return to lessons 60–64 to trace training, inspect probabilities, repair a method call and apply prediction to a robot. All teams and scores are fictional.
+
+[Phone line editor](evidence/football.jpg) · [Win probabilities](evidence/classifier.jpg) · [Baseline win](evidence/reversal9.jpg)

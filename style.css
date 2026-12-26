@@ -1234,3 +1234,13 @@ table {
     height: calc(var(--bar) * 0.5 + 12px) !important;
   }
 }
+.pitch {
+  max-width: 510px;
+  margin: auto;
+  background: linear-gradient(180deg, #0f2235, #0b1425);
+  border-radius: 14px;
+}
+.pitch svg {
+  display: block;
+  width: 100%;
+}

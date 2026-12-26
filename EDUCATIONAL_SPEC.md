@@ -26,3 +26,6 @@ Begin with breakfast demand. Count six-hour blocks before converting to hourly l
 
 ## Lessons 51–57
 Hide one day, then increase delivery lead time. Trace a two-day rolling mean before moving a four-day window through the depot. Compare the same two rules on matching days. Diagnose a slice leaking one future order count, reconstruct the rolling slice and transfer target indexing to a rover. The invalid leakage example is isolated explanatory text.
+
+## Lessons 58–64
+Connect a warm-up tally to a later goal count. Multiply by a chosen slope and add the intercept. Move the line by eye, then trace how fitting changes an estimator. Inspect the probability columns in class order. Contrast a draw with a win. Repair predict used in place of fit, predict from memory and transfer a one-row input to robot battery use.
