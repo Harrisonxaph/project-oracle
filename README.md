@@ -39,3 +39,14 @@ Open **Trend laboratory** below the weather chart or choose lesson 19 in Python 
 3. In lesson 22 pause at step four. Explain why 22 has been returned but nothing has printed. Step twice more and compare. Repair the subtraction in lesson 23 and rebuild the function from memory.
 
 [Phone experiment](evidence/reversal.jpg) · [Tablet function replay](evidence/function.jpg) · [Six-way competition](evidence/trend.jpg)
+
+## M5 · Prediction errors
+Open **Prediction errors** in Forecast lab or lesson 26 in Python studio. Lessons 26–33 start with a pencil-and-paper example and finish with an energy-demand exercise.
+
+1. Can a forecast miss twice and have zero bias? Calculate the four scores, then step through the ordinary Python examples.
+2. In lesson 29 compare a 6°C outlier with four 2°C misses. Move the slider to 4 and 8. Switch B to consistently low forecasts and see which scores change.
+3. In lesson 30 step through real recorded NumPy operations. Then repair a misplaced absolute value and write two short calculations from memory.
+
+After revealing competition outcomes, open **Compare error metrics** under the leaderboard. The ranking still uses MAE. No library download is required for learners.
+
+[Phone experiment](evidence/errors.jpg) · [NumPy trace](evidence/numpy.jpg) · [Competition metrics](evidence/scorecard.jpg)

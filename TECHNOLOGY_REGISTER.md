@@ -12,3 +12,6 @@ CPython slicing copies the selected list segment. The for statement assigns each
 
 ## M4
 CPython records subtraction, a Boolean comparison, an if/else branch and a two-argument function. sys.settrace exposes the call and return for trusted examples. JavaScript computes the same last-change rule for live inputs. The SVG diagram is an unscored illustration. There is no model fitting or new runtime dependency.
+
+## M5
+Python abs maps signed numbers to distances. ** 2 squares a value and math.sqrt returns the nonnegative square root. NumPy 2.3.5 is a development dependency for trace generation. np.array turns the aligned numeric lists into one-dimensional ndarrays. Subtraction, np.abs and powers operate element by element. np.mean collapses the array to an arithmetic mean and np.sqrt takes the root. These examples produce float64 summary values. Scalar Python sums and loops are easier to inspect for small samples. Array operations avoid explicit iteration but cannot validate temporal alignment and can broadcast incompatible intended shapes. No NumPy code executes in the browser.

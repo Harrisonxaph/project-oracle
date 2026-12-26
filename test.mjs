@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 4);
+assert.equal(upgraded.version, 5);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 4);
+assert.equal(v3.version, 5);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 4);
+assert.equal(migrated.version, 5);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -180,4 +180,54 @@ assert.match(
 );
 assert.match(reviewTrend(fn.replace("return", "print"), 1), /^Line 3/);
 assert.match(reviewTrend(fn.replace("    change", "change"), 1), /^Line 2/);
-console.log("M1–M4 checks passed");
+import { measures, reviewError, checkMath } from "./errors.js";
+for (const bad of [[], [NaN], [Infinity], [null], Array(2), ["2"]])
+  assert.throws(() => measures(bad));
+assert.deepEqual(measures([2, -2]), { bias: 0, mae: 2, mse: 4, rmse: 2 });
+assert.deepEqual(measures([0]), { bias: 0, mae: 0, mse: 0, rmse: 0 });
+assert.equal(measures([-1, -3]).bias, -2);
+assert.equal(measures([1, 1, 0]).mae, 2 / 3);
+const A = measures([0, 0, 0, 6]),
+  B = measures([2, -2, 2, -2]);
+assert.ok(A.mae < B.mae && A.rmse > B.rmse);
+for (const k of Object.keys(A)) assert.equal(A[k], traces[29].at(-1).values[k]);
+assert.equal(B.mae, traces[26].at(-1).values.mae);
+assert.equal(B.mse, traces[27].at(-1).values.mse);
+assert.equal(B.rmse, traces[27].at(-1).values.rmse);
+assert.equal(measures([0, 0, 0, 4]).rmse, B.rmse);
+assert.equal(measures([0, 0, 0, 8]).mae, B.mae);
+for (const key of [
+  "human",
+  "baseline",
+  "mean",
+  "simple",
+  "weighted",
+  "trend",
+]) {
+  const completed = s.rounds.slice(1);
+  assert.equal(
+    measures(completed.map((r) => r.actual - r[key])).mae,
+    score(completed, key),
+  );
+}
+const v4 = start();
+v4.version = 4;
+delete v4.errors;
+v4.locked = ticket;
+const fifth = restore(JSON.stringify(v4));
+assert.deepEqual(fifth.locked, ticket);
+assert.equal(fifth.version, 5);
+fifth.errors.miss = 13;
+assert.throws(() => restore(JSON.stringify(fifth)));
+assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
+assert.doesNotMatch(checkMath(["", "3", "9", "3"]), /^Correct/);
+assert.match(reviewError("mae=abs(sum(errors)/len(errors))", 0), /^Line 1/);
+assert.match(
+  reviewError("errors=actual-forecast\nmae=np.abs(np.mean(errors))", 2),
+  /^Line 2/,
+);
+assert.match(
+  reviewError("errors=actual-forecast\nmae=np.mean(np.abs(errors))", 2),
+  /^Correct/,
+);
+console.log("M1–M5 checks passed");

@@ -1,4 +1,4 @@
-const cache = "oracle-shell-v4";
+const cache = "oracle-shell-v5";
 self.oninstall = (e) =>
   e.waitUntil(
     caches
@@ -14,6 +14,7 @@ self.oninstall = (e) =>
           "average.js",
           "windows.js",
           "trend.js",
+          "errors.js",
           "traces.js",
         ]),
       ),

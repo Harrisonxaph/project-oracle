@@ -26,6 +26,8 @@ with sync_playwright() as p:
     page.set_viewport_size(dict(width=w,height=390 if w==844 else 960))
     page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(view,w)
+    if view=="results":
+     assert page.locator('.scoreDetail .metrics').is_visible(),w
     if w in [1440,375,820]:
      page.screenshot(path=f'/tmp/{engine.name}-{view}-{w}.jpg',full_page=True,quality=82)
   widths("lab")
@@ -48,6 +50,8 @@ with sync_playwright() as p:
   page.locator('.big').wait_for()
   page.reload()
   assert '21°C' in page.locator('.big').inner_text()
+  page.get_by_text("Compare error metrics",exact=True).click()
+  assert page.locator(".metrics tbody tr").count()==6
   widths("results")
   click('next')
   click('submit')
@@ -197,6 +201,45 @@ with sync_playwright() as p:
    click('judge')
    assert 'Correct structure' in page.inner_text('body')
    click('later')
+  widths('manual')
+  for i,v in enumerate(['0','3','3','3']):
+   page.fill('#answer'+str(i),v)
+  click('checkErrors')
+  assert 'Square each' in page.inner_text('body')
+  page.fill('#answer2','9')
+  click('checkErrors')
+  assert 'Correct.' in page.inner_text('body')
+  for steps in [6,7]:
+   click('later')
+   for _ in range(steps): click('step')
+   assert 'Output · 2.0' in page.inner_text('body')
+  click('later')
+  widths('metrics')
+  assert 'A wins' in page.inner_text('.verdict') and 'B wins' in page.inner_text('.verdict')
+  page.check('#biasMode')
+  assert 'bias rises' in page.inner_text('body')
+  assert page.locator('.metrics tbody tr').last.locator('td').first.inner_text()=='+2'
+  page.uncheck('#biasMode')
+  click('miss4')
+  assert 'Tie' in page.inner_text('.verdict')
+  page.locator('#outlier').focus()
+  page.keyboard.press('End')
+  assert page.inner_text('.verdict').count('B wins')==2
+  page.reload()
+  assert page.input_value('#outlier')=='12'
+  click('later')
+  for _ in range(9): click('step')
+  assert 'Output · 3.0' in page.inner_text('body')
+  assert 'mae · float64 1.5' in page.inner_text('body')
+  widths('numpy')
+  click('later')
+  click('judge')
+  assert 'Measure each' in page.inner_text('body')
+  for code in ['mae = (abs(errors[0]) + abs(errors[1])) / len(errors)','mse = (errors[0] ** 2 + errors[1] ** 2) / len(errors)\nrmse = math.sqrt(mse)','errors = actual - forecast\nmae = np.mean(np.abs(errors))']:
+   page.fill('#solution',code)
+   click('judge')
+   assert 'Correct structure' in page.inner_text('body')
+   click('later')
   widths('progress')
   with page.expect_download() as download:
    click('export')
@@ -206,15 +249,15 @@ with sync_playwright() as p:
   click('tab2')
   page.set_input_files('#import',path)
   page.get_by_text('Activity & attempts',exact=False).wait_for()
-  page.wait_for_function("document.body.innerText.includes('15 code checks')")
+  page.wait_for_function("document.body.innerText.includes('19 code checks')")
   page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
   print(engine.name,page.evaluate('Boolean(navigator.serviceWorker.controller)'),flush=True)
   server.shutdown()
   server.server_close()
   page.reload()
   click('tab1')
-  assert 'Transfer to mission control' in page.inner_text('body')
-  assert 'remaining(before' in page.input_value('textarea')
+  assert 'Transfer to energy demand' in page.inner_text('body')
+  assert 'np.mean' in page.input_value('textarea')
   assert not errors, errors
   print(engine.name,"passed",flush=True)
   browser.close()

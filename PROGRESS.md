@@ -17,3 +17,6 @@ Lessons 12–18, two new scored rules, configurable practice and v3 migration co
 
 ## M4 · Trend laboratory
 Lessons 19–25, the sixth competitor, controlled reversal experiment, function call replay and v4 migration are implemented. Reviewed signed arithmetic, fair scoring, return versus display, responsive labels and saved evidence. Corrected legend colours and added practice for the first incorrect calculation. Structural review supports only the requested exercise forms. No publication or paid CI. M5 Prediction Errors is next.
+
+## M5 · Prediction errors
+Lessons 26–33 connect manual calculations, scalar Python, controlled comparisons and a recorded NumPy example. Added four metrics to matched completed cohorts and migrated local progress to v5. Reviewed signed direction, cancellation, squared units, rankings, first-error feedback and mobile charts. Labelled both series directly and preserved expanded diagnostics across rotation. Structural checks remain limited to the requested forms. No publication or paid CI. M6 Time Laboratory is next.
