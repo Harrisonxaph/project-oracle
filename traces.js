@@ -957,5 +957,314 @@ export default [
       },
       "output": "18.666666666666668"
     }
+  ],
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "temperatures = [12, 14, 16, 18, 20]",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ]
+      },
+      "types": {
+        "temperatures": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "previous = temperatures[-2]",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "previous": 18
+      },
+      "types": {
+        "temperatures": "list",
+        "previous": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "latest = temperatures[-1]",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "previous": 18,
+        "latest": 20
+      },
+      "types": {
+        "temperatures": "list",
+        "previous": "int",
+        "latest": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "change = latest - previous",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "previous": 18,
+        "latest": 20,
+        "change": 2
+      },
+      "types": {
+        "temperatures": "list",
+        "previous": "int",
+        "latest": "int",
+        "change": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = latest + change",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "previous": 18,
+        "latest": 20,
+        "change": 2,
+        "prediction": 22
+      },
+      "types": {
+        "temperatures": "list",
+        "previous": "int",
+        "latest": "int",
+        "change": "int",
+        "prediction": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "temperatures": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "previous": 18,
+        "latest": 20,
+        "change": 2,
+        "prediction": 22
+      },
+      "types": {
+        "temperatures": "list",
+        "previous": "int",
+        "latest": "int",
+        "change": "int",
+        "prediction": "int"
+      },
+      "output": "22"
+    }
+  ],
+  null,
+  [
+    {
+      "number": 1,
+      "line": "change = -2",
+      "values": {
+        "change": -2
+      },
+      "types": {
+        "change": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "",
+      "source": [
+        "change = -2",
+        "falling = change < 0",
+        "if falling:",
+        "    print(\"Cooling\")",
+        "else:",
+        "    print(\"Flat or warming\")"
+      ]
+    },
+    {
+      "number": 2,
+      "line": "falling = change < 0",
+      "values": {
+        "change": -2,
+        "falling": true
+      },
+      "types": {
+        "change": "int",
+        "falling": "bool"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 3,
+      "line": "if falling:",
+      "values": {
+        "change": -2,
+        "falling": true
+      },
+      "types": {
+        "change": "int",
+        "falling": "bool"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 4,
+      "line": "    print(\"Cooling\")",
+      "values": {
+        "change": -2,
+        "falling": true
+      },
+      "types": {
+        "change": "int",
+        "falling": "bool"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "Cooling"
+    }
+  ],
+  [
+    {
+      "number": 1,
+      "line": "def forecast(previous, latest):",
+      "values": {
+        "forecast": "forecast"
+      },
+      "types": {
+        "forecast": "function"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "",
+      "source": [
+        "def forecast(previous, latest):",
+        "    change = latest - previous",
+        "    return latest + change",
+        "prediction = forecast(18, 20)",
+        "print(prediction)"
+      ]
+    },
+    {
+      "number": 4,
+      "line": "prediction = forecast(18, 20)",
+      "values": {
+        "previous": 18,
+        "latest": 20
+      },
+      "types": {
+        "previous": "int",
+        "latest": "int"
+      },
+      "scope": "forecast",
+      "event": "call",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 2,
+      "line": "    change = latest - previous",
+      "values": {
+        "previous": 18,
+        "latest": 20,
+        "change": 2
+      },
+      "types": {
+        "previous": "int",
+        "latest": "int",
+        "change": "int"
+      },
+      "scope": "forecast",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 3,
+      "line": "    return latest + change",
+      "values": {
+        "previous": 18,
+        "latest": 20,
+        "change": 2
+      },
+      "types": {
+        "previous": "int",
+        "latest": "int",
+        "change": "int"
+      },
+      "scope": "forecast",
+      "event": "return",
+      "result": 22,
+      "output": ""
+    },
+    {
+      "number": 4,
+      "line": "prediction = forecast(18, 20)",
+      "values": {
+        "forecast": "forecast",
+        "prediction": 22
+      },
+      "types": {
+        "forecast": "function",
+        "prediction": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": ""
+    },
+    {
+      "number": 5,
+      "line": "print(prediction)",
+      "values": {
+        "forecast": "forecast",
+        "prediction": 22
+      },
+      "types": {
+        "forecast": "function",
+        "prediction": "int"
+      },
+      "scope": "<module>",
+      "event": "line",
+      "result": null,
+      "output": "22"
+    }
   ]
 ]

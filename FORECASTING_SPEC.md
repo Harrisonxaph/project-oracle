@@ -12,3 +12,8 @@ The historical mean uses all five readings visible at this origin, including zer
 Fix the trailing window at three in competition. For the three most recent values a, b and c in chronological order, the simple rule gives (a + b + c) / 3. The weighted rule gives (a + 2b + 3c) / 6. The chosen weights illustrate recency and were never fitted. Store both before reveal alongside all M2 forecasts. Rank only matched tickets within each experiment and competitor set. Earlier pending tickets keep their original methods even across upgrades.
 
 Practice permits lengths 1–5 with integer votes 0–9 per observation. Reject empty, partial or oversized windows, mismatched weights and zero total votes. Zero votes removes influence without moving the time boundary. The five-day reference replay shows later readings dimmed for teaching. Each calculation excludes the stop position and all later observations.
+
+## M4 protocol
+Difference means newer value minus older value. From the common five-day prefix, subtract the penultimate reading from the last and add that signed change to the last. Store this one-step trend forecast before generating the outcome. It is an unfitted rule. Report six-way mean absolute distances only on matched M4 rounds. M1–M3 tickets retain their original forecast sets, even across a pending reveal.
+
+For a single observation the practice lab repeats that value with an unknown change. Reject empty, nonfinite and invalid histories. Keep extrapolated values unclipped even if they exceed the permitted input range. Otherwise the forecast would no longer match the lesson. Reversal examples are unscored and independent of the scored weather generator.

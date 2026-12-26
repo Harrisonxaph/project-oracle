@@ -14,3 +14,8 @@ M2 adds average.js for lesson content, review and the independent error display.
 windows.js supplies teaching text, adjustable practice and structural checks. model.js owns validated averages and ticket creation. The service worker precaches windows.js in v3. Progress v3 retains the original storage key, upgrades v1 through v2, and adds window size, per-day votes and three drafts. Earlier releases cannot read v3 exports.
 
 record.py uses CPython line events and the module return event to capture the state after the preceding instruction in a trusted loop. The recorded source line number is distinct from the replay step. The final header event represents iterator exhaustion. Current examples only reassign immutable values or replace lists. Deep-copy snapshots before adding in-place mutations. Imported learner text never reaches this recorder.
+
+## M4
+trend.js supplies the live reversal diagram, lesson explanations and narrow structural rubric. model.js owns extrapolation, ticket formation and v4 migration. The shell cache includes trend.js. Keep the existing storage key so v1–v3 records can be upgraded with default practice state. Older builds cannot read v4 backups.
+
+The CPython recorder tracks pending source positions per frame. A call event captures bound arguments, a return event captures the result before the caller stores it, and the next caller snapshot captures assignment. The source listing includes skipped branches. Only executed positions appear in history. Function objects are represented by name and type for JSON. No user text enters the recorder.

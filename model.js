@@ -2,7 +2,15 @@ import traces from "./traces.js";
 export const history0 = [12, 14, 16, 18, 20];
 export const valid = (x) => Number.isFinite(x) && Math.abs(x) <= 100;
 export const start = () => ({
-  version: 3,
+  version: 4,
+  trendLab: {
+    previous: 18,
+    latest: 20,
+    actual: 17,
+    single: false,
+    revealed: false,
+    drafts: ["change = previous - latest", "", ""],
+  },
   windows: {
     size: 3,
     weights: [1, 1, 1, 2, 3],
@@ -62,6 +70,14 @@ export function moving(history, size, weights) {
   const total = recent.reduce((sum, v, i) => sum + v * weights[i], 0);
   return { recent, simple, total, divisor, weighted: total / divisor };
 }
+export function extrapolate(h) {
+  if (!Array.isArray(h) || !h.length || !Array.from(h).every(valid))
+    throw Error("Supply at least one valid observation.");
+  const latest = h.at(-1);
+  if (h.length === 1) return { change: null, prediction: latest };
+  const change = latest - h.at(-2);
+  return { change, prediction: latest + change };
+}
 export function lock(h, human) {
   if (!valid(human) || h.length !== 5 || !h.every(valid))
     throw Error("Use five readings and a forecast from −100 to 100.");
@@ -73,6 +89,7 @@ export function lock(h, human) {
     mean: mean(h),
     simple,
     weighted,
+    trend: extrapolate(h).prediction,
   };
 }
 // Called only at reveal. Neither competitor receives the generator.
@@ -136,6 +153,8 @@ export function restore(raw) {
       delete expected.simple;
       delete expected.weighted;
     } else if (!Object.hasOwn(t, "mean")) throw Error();
+    if (!Object.hasOwn(t, "trend")) delete expected.trend;
+    else if (!Object.hasOwn(t, "simple")) throw Error();
     return expected;
   }
   if (s.version === 1) {
@@ -148,6 +167,23 @@ export function restore(raw) {
     s.version = 3;
     s.windows = start().windows;
   }
+  if (s.version === 3) {
+    if (s.lesson >= 18 || s.attempts.some((a) => a.task >= 18)) throw Error();
+    s.version = 4;
+    s.trendLab = start().trendLab;
+  }
+  const lab = s.trendLab;
+  if (
+    ![lab.previous, lab.latest, lab.actual].every(
+      (v) => Number.isInteger(v) && v >= 0 && v <= 30,
+    ) ||
+    typeof lab.single !== "boolean" ||
+    typeof lab.revealed !== "boolean" ||
+    !Array.isArray(lab.drafts) ||
+    lab.drafts.length !== 3 ||
+    !lab.drafts.every((x) => typeof x === "string")
+  )
+    throw Error();
   const { size, weights, drafts } = s.windows;
   if (
     !Array.isArray(weights) ||
@@ -170,13 +206,13 @@ export function restore(raw) {
   if (
     !Array.isArray(s.practice) ||
     !s.practice.slice(2, 4).every((x) => /^(?:[0-9]|[12][0-9]|30)$/.test(x)) ||
-    s.version !== 3 ||
+    s.version !== 4 ||
     s.practice.length !== 6 ||
     !s.practice.every((x) => typeof x === "string") ||
     typeof s.shown !== "boolean" ||
     (s.shown && (!s.rounds.length || s.locked)) ||
     !inRange(s.tab, 3) ||
-    !inRange(s.lesson, 18) ||
+    !inRange(s.lesson, 25) ||
     !inRange(s.step, (traces[s.lesson]?.length ?? 0) + 1) ||
     !inRange(s.mode, 2)
   )
@@ -194,7 +230,7 @@ export function restore(raw) {
     !s.drafts.every((x) => typeof x === "string") ||
     !s.attempts.every(
       (a) =>
-        inRange(a.task, 18) &&
+        inRange(a.task, 25) &&
         typeof a.source === "string" &&
         typeof a.note === "string",
     )

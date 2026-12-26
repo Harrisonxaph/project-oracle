@@ -11,3 +11,6 @@ Version 2 distinguishes manual total and mean checks (maths), guided trace compl
 
 ## M3
 Record replay completions, repair checks, loop reconstruction and football transfer as distinct tasks. Keep original input and earliest identified structural mismatch. A scaffolded prompt and static check cannot establish independent skill. Window adjustments and competitor rankings grant no programming credit.
+
+## M4
+Manual sign and forecast checks count as maths. Repair, reconstruction and transfer each store separate Python attempts. Function replays remain guided activity. Reversal comparisons support engineering discussion without automatic competency credit.

@@ -1,4 +1,12 @@
 import {
+  trendNames,
+  trendNotes,
+  trendReference,
+  trendLab,
+  trendChallenge,
+  reviewTrend,
+} from "./trend.js";
+import {
   titles,
   guidance,
   loopText,
@@ -81,6 +89,7 @@ function save() {
 }
 function highlighted() {
   if (s.tab !== 1) return [];
+  if (s.lesson === 18 && s.step >= 2) return s.step === 2 ? [18] : [18, 20];
   if (s.lesson === 12) return history0.slice(-s.windows.size);
   if (s.lesson === 13 && s.step >= 2) {
     const stop = traces[13][s.step - 1].values.stop;
@@ -95,7 +104,7 @@ function rollingOrigin() {
     ? traces[13][s.step - 1].values.stop - 1
     : 4;
 }
-function chart(h, ticket, result, offset = 0, live) {
+function chart(h, ticket, result, offset = 0, live, exampleTrend = null) {
   const origin = rollingOrigin();
   const rolling = s.tab === 1 && s.lesson === 13;
   const frame = rolling ? traces[13][s.step - 1] : null;
@@ -104,8 +113,12 @@ function chart(h, ticket, result, offset = 0, live) {
 
   const small = s.tab === 1 || innerWidth < 600,
     W = small ? 310 : 700,
-    x = (i) => 34 + ((W - 66) * i) / 5;
-  const all = [...h, ticket?.human, result?.actual].filter(Number.isFinite);
+    x = (i) =>
+      small && ticket ? (i === 5 ? 268 : 30 + 40 * i) : 34 + ((W - 66) * i) / 5;
+  const trend = ticket?.trend ?? exampleTrend;
+  const all = [...h, ticket?.human, result?.actual, trend].filter(
+    Number.isFinite,
+  );
   const gap = Math.max(1, Math.ceil((Math.max(...all) - Math.min(...all)) / 4));
   const bottom = Math.floor(Math.min(...all)) - gap;
   const y = (v) => 248 - ((v - bottom) * 35) / gap;
@@ -132,9 +145,10 @@ function chart(h, ticket, result, offset = 0, live) {
  ${origin < 4 ? `<rect x="${x(origin) + 18}" y="28" width="${W - x(origin) - 18}" height="222" fill="#10192a" opacity=".66"/>` : ""}
  ${ready ? proj(frame.values.prediction, purple, 0, '<rect x="-5" y="-5" width="10" height="10"/>') : ""}
  ${live ? proj(live.simple, "#90caff", -8, '<path stroke="#90caff" stroke-width="3" d="M-5 0H5M0 -5V5"/>') + proj(live.weighted, "#ffe7a2", 8, '<path d="M0 6L6 -5H-6Z"/>') : ""}
- ${ticket?.simple != null ? proj(ticket.simple, "#90caff", 22, '<path stroke="#90caff" stroke-width="3" d="M-5 0H5M0 -5V5"/>') + proj(ticket.weighted, "#ffe7a2", -34, '<path d="M0 6L6 -5H-6Z"/>') : ""}
+ ${trend != null ? proj(trend, "#64e6c6", exampleTrend === null ? (small ? 12 : -36) : 0, '<path d="M0 -7L2 -2L7 0L2 2L0 7L-2 2L-7 0L-2 -2Z"/>') : ""}
+ ${ticket?.simple != null ? proj(ticket.simple, "#90caff", small ? 36 : 26, '<path stroke="#90caff" stroke-width="3" d="M-5 0H5M0 -5V5"/>') + proj(ticket.weighted, "#ffe7a2", small ? -36 : -48, '<path d="M0 6L6 -5H-6Z"/>') : ""}
  ${ticket?.mean != null ? proj(ticket.mean, "#ff98da", -24, '<path d="M0 -7L6 5H-6Z"/>') : ""}
- ${rolling || live || (s.tab === 1 && s.lesson === 7 && s.step >= 4) ? "" : ticket ? proj(ticket.baseline, purple, -12, '<rect x="-5" y="-5" width="10" height="10"/>') + proj(ticket.human, gold, 12, '<path d="M0 -7L7 0L0 7L-7 0Z"/>') : `<circle cx="${x(5)}" cy="142" r="16" stroke="${purple}" stroke-dasharray="4 3" fill="#292448"/>` + label(x(5), 147, "?", purple)}
+ ${exampleTrend !== null || rolling || live || (s.tab === 1 && s.lesson === 7 && s.step >= 4) ? "" : ticket ? proj(ticket.baseline, purple, -12, '<rect x="-5" y="-5" width="10" height="10"/>') + proj(ticket.human, gold, small ? 24 : 15, '<path d="M0 -7L7 0L0 7L-7 0Z"/>') : `<circle cx="${x(5)}" cy="142" r="16" stroke="${purple}" stroke-dasharray="4 3" fill="#292448"/>` + label(x(5), 147, "?", purple)}
  ${result ? proj(result.actual, green, 0, '<circle r="6"/>') : ""}
  ${[0, 1, 2, 3, 4, 5].map((i) => label(x(i), 277, i === 5 ? "Next" : "Day " + (i + 1 + offset), i === 5 ? purple : undefined)).join("")}</svg>
  ${h.map((v, i) => btn("pt" + i, "", "point", `style="left:${(100 * x(i)) / W}%;top:${(100 * y(v)) / 292}%" aria-label="Day ${i + 1 + offset}, ${v} degrees, index ${i}" aria-pressed="${selected === i}"`)).join("")}</div>`;
@@ -152,10 +166,11 @@ function lab() {
  <div class="toolbar"><div class="switch">${["Competition", "Explore"].map((m, i) => btn("mode" + i, m, i === free ? "active" : "", `aria-pressed="${i === free}"`)).join("")}</div>
  <div class="row"><strong>${free ? "Unscored" : "Round " + String(offset + 1).padStart(2, "0")}</strong>${btn("reset", icon("reset"), "quiet", 'aria-label="Reset experiment" title="Reset experiment"')}</div></div>
  <div class="grid"><section><div class="row spread"><h2>Temperature history</h2><span class="badge">°C</span></div>
- <div class="legend"><span>● Observed</span><span>◆ You</span><span>■ Last</span>${t?.mean != null ? '<span class="pink">▲ Mean</span>' : ""}${t?.simple != null ? '<span class="moving">✚ Moving</span><span class="weighted">▼ Weighted</span>' : ""}${r ? "<span class='actual'>✓ Actual</span>" : ""}</div>
+ <div class="legend"><span>● Observed</span><span>◆ You</span><span>■ Last</span>${t?.mean != null ? '<span class="pink">▲ Mean</span>' : ""}${t?.simple != null ? '<span class="moving">✚ Moving</span><span class="weighted">▼ Weighted</span>' : ""}${t?.trend != null ? '<span class="trend">✦ Trend</span>' : ""}${r ? "<span class='actual'>✓ Actual</span>" : ""}</div>
  ${chart(h, t, r, offset)}
  <div class="readout" aria-live="polite">Day ${selected + 1 + offset} &nbsp; · &nbsp; ${num(h[selected])}°C <code>[${selected}] or [${selected - 5}]</code></div>
  ${!t || t.simple != null ? `<div class="windowInfo"><strong>Three-day forecasts</strong><p>✚ Moving averages ${h.slice(-3).map(num).join(", ")}°C equally. ▼ Weighted gives those days 1, 2 and 3 votes, newest last.</p>${btn("windows", "Moving windows →")}</div>` : ""}
+ ${!t || t.trend != null ? `<div class="windowInfo"><strong class="trend">✦ Trend forecast</strong><p>Repeat the last change from ${num(h[3])}°C to ${num(h[4])}°C. A reversal can undo the pattern.</p>${btn("trend", "Trend laboratory →")}</div>` : ""}
  ${free ? `<p>Change any day to start a new trial. Values run from −100 to 100°C.</p><div class="days">${h.map((v, i) => `<label>Day ${i + 1}<input type="number" step="any" value="${v}" id="d${i}"></label>`).join("")}</div>${btn("edit", "Apply readings")}` : ""}</section>
  <section class="panel"><h2>${icon("target")} ${r ? "Round results" : t ? "Forecast locked" : "Your forecast"}</h2>
  ${
@@ -170,7 +185,7 @@ function lab() {
    .join("")}
  <p>Distance ignores direction. Closest wins. One result can be luck.</p>${btn("next", free ? "Try again" : "Next round →", "primary")}`
      : t
-       ? `<p>◆ Your prediction</p><div class="big">${t.human}°C</div><p>■ Last · ${num(t.baseline)}°C</p>${t.mean != null ? `<p>▲ Mean · ${num(t.mean)}°C</p>` : ""}${t.simple != null ? `<p>✚ Moving · ${num(t.simple)}°C<br>▼ Weighted · ${num(t.weighted)}°C</p>` : ""}<p>All forecasts are saved. Reveal what the station actually measured.</p>${btn("reveal", "Reveal outcome →", "primary")}`
+       ? `<p>◆ Your prediction</p><div class="big">${t.human}°C</div><p>■ Last · ${num(t.baseline)}°C</p>${t.mean != null ? `<p>▲ Mean · ${num(t.mean)}°C</p>` : ""}${t.simple != null ? `<p>✚ Moving · ${num(t.simple)}°C<br>▼ Weighted · ${num(t.weighted)}°C</p>` : ""}${t.trend != null ? `<p>✦ Trend · ${num(t.trend)}°C</p>` : ""}<p>All forecasts are saved. Reveal what the station actually measured.</p>${btn("reveal", "Reveal outcome →", "primary")}`
        : `<p>What temperature do you expect on day ${offset + 6}?</p>
  <div class="stepper">${btn("minus", "−", "", 'aria-label="Decrease temperature"')}<label><input id="guess" type="number" min="-100" max="100" step="any" aria-label="Your prediction in Celsius" value="${h[4]}">°C</label>${btn("plus", "+", "", 'aria-label="Increase temperature"')}</div>
  ${btn("submit", free ? "Try forecast →" : icon("lock") + " Lock prediction", "primary")}
@@ -187,6 +202,7 @@ const labels = {
   mean: "▲ Mean",
   simple: "✚ Moving",
   weighted: "▼ Weighted",
+  trend: "✦ Trend",
 };
 const competitors = (r) => Object.keys(labels).filter((k) => r[k] != null);
 function results(rs) {
@@ -195,7 +211,8 @@ function results(rs) {
   return [
     [legacy, "M1"],
     [current, "M2"],
-    [rs.filter((r) => r.simple != null), "M3"],
+    [rs.filter((r) => r.simple != null && r.trend == null), "M3"],
+    [rs.filter((r) => r.trend != null), "M4"],
   ]
     .map(([rows, title]) => {
       if (!rows.length) return "";
@@ -228,6 +245,7 @@ const names = [
   "Transfer to robotics",
   ...topics,
   ...titles,
+  ...trendNames,
 ];
 const lessons = [
   [
@@ -251,7 +269,7 @@ const lessons = [
 ];
 lessons[7] = explanations[0];
 lessons[8] = explanations[1];
-Object.assign(lessons, guidance);
+Object.assign(lessons, guidance, trendNotes);
 function studio() {
   const l = s.lesson,
     i = s.step,
@@ -259,32 +277,47 @@ function studio() {
     a = f?.[i - 1],
     prev = f?.[i - 2],
     j = l - 3;
+  const program =
+    f?.[0]?.source?.map((line) => ({ line })) ?? (l === 13 ? f.slice(0, 5) : f);
   const cells = (frame) =>
     Object.entries(frame?.values || {})
       .map(
         ([k, v]) =>
-          `<div>${k} · ${frame.types[k]} <code>${frame.types[k] === "float" && Number.isInteger(v) ? v.toFixed(1) : JSON.stringify(v)}</code></div>`,
+          `<div>${k} · ${frame.types[k]} <code>${frame.types[k] === "bool" ? (v ? "True" : "False") : frame.types[k] === "float" && Number.isInteger(v) ? v.toFixed(1) : JSON.stringify(v)}</code></div>`,
       )
       .join("") || "Empty";
   return `<h1>Python studio</h1><label>Choose a lesson <select id="lessons">${names.map((n, k) => `<option value="${k}" ${k === l ? "selected" : ""}>${k + 1}. ${n}</option>`).join("")}</select></label>
  ${
    f
      ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12 · STEP ${i} / ${f.length}</b><p>${lessons[l][0]}</p>
- <div class="program">${(l === 13 ? f.slice(0, 5) : f).map((u, k) => `<code class="${(a?.number ?? i) === k + 1 ? "on" : ""}">${k + 1}  ${u.line}</code>`).join("")}</div>
+ <div class="program">${program.map((u, k) => `<code class="${(a?.number ?? i) === k + 1 ? "on" : ""}">${k + 1}  ${esc(u.line)}</code>`).join("")}</div>
  <div class="row controls">${btn("restart", icon("reset"), "", 'aria-label="Restart"')}${btn("back", "Back", "", i ? "" : "disabled")}${btn("play", timer ? "Pause" : "Play")}${btn("step", "Step →", "primary", i === f.length ? "disabled" : "")}<select id="speed" aria-label="Playback speed">${[2600, 1300, 650].map((v) => `<option value="${v}" ${speed === v ? "selected" : ""}>${1300 / v}×</option>`).join("")}</select></div>
  <p aria-live="polite">${i ? (l === 13 ? loopText(a, i === f.length) : lessons[l][i]) : "Predict what line 1 will store, then press Step."}</p>
- <h3>Variables now</h3>${cells(a)}<p>Output · <code>${a?.output || "Nothing printed"}</code></p><details><summary>Previous variables & history</summary>${cells(prev)}${f
+ <h3>Variables now${a?.scope ? (a.scope === "forecast" ? " · inside forecast" : " · main program") : ""}</h3>${cells(a)}${a?.event === "return" ? `<p>Returned · ${a.result}</p>` : ""}<p>Output · <code>${a?.output || "Nothing printed"}</code></p><details><summary>Previous variables & history</summary>${cells(prev)}${f
    .slice(0, i)
-   .map((u) => "<p>" + u.line + " → " + cells(u) + u.output + "</p>")
+   .map(
+     (u) =>
+       "<p>" +
+       esc(u.line) +
+       " → " +
+       cells(u) +
+       (u.event === "return" ? "Returned " + u.result : "") +
+       u.output +
+       "</p>",
+   )
    .join("")}</details></section>
- <section>${l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
-     : l === 12
-       ? windowLab(s, chart, btn, feedback, selected)
-       : l >= 15
-         ? challenge(s, btn, esc, feedback)
-         : l >= 6
-           ? activity(s, btn, esc, feedback)
-           : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <section>${l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
+     : l === 19
+       ? trendLab(s, btn)
+       : l >= 22
+         ? trendChallenge(s, btn, esc, feedback)
+         : l === 12
+           ? windowLab(s, chart, btn, feedback, selected)
+           : l >= 15
+             ? challenge(s, btn, esc, feedback)
+             : l >= 6
+               ? activity(s, btn, esc, feedback)
+               : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
  <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
  <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
  <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
@@ -294,7 +327,7 @@ function studio() {
 }
 function progress() {
   return `<h1>Progress</h1><section><h2>Learning record</h2><p>Resume lesson ${s.lesson + 1} · ${names[s.lesson]}</p>${btn("resume", "Resume Python →", "primary")}
- <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => a.task === 6 && a.note !== "Viewed").length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
+ <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17, 22, 23, 24].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => (a.task === 6 && a.note !== "Viewed") || (a.task === 18 && a.source !== "")).length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
  <p>All three competency levels remain 0 (unassessed here). Scores and structural checks alone cannot prove independent skill.</p>
  <details><summary>Activity & attempts (${s.attempts.length})</summary>${s.attempts
    .slice()
@@ -395,6 +428,27 @@ document.addEventListener("click", (e) => {
       }
     }
     switch (id) {
+      case "trend":
+        s.tab = 1;
+        lesson(18);
+        window.scrollTo(0, 0);
+        break;
+      case "case0":
+      case "case1":
+      case "case2":
+      case "case3":
+        Object.assign(s.trendLab, {
+          previous: [18, 20, 22, 18][n],
+          latest: 20,
+          single: n === 3,
+          actual: 17,
+          revealed: false,
+        });
+        break;
+      case "showTrial":
+      case "hideTrial":
+        s.trendLab.revealed = id === "showTrial";
+        break;
       case "windows":
         s.tab = 1;
         lesson(11);
@@ -413,10 +467,29 @@ document.addEventListener("click", (e) => {
         el.dispatchEvent(new Event("input", { bubbles: true }));
         return;
       }
+      case "calculateTrend": {
+        const delta = $("#delta"),
+          estimate = $("#estimate");
+        const note =
+          delta.valueAsNumber !== -3
+            ? "Check the sign first. Start at 9 and move down three marks to 6."
+            : estimate.valueAsNumber !== 3
+              ? "The change is correct. Move three more marks down from 6."
+              : "Correct. 6 − 9 = −3, then 6 + (−3) = 3°C.";
+        s.attempts.push({
+          task: 18,
+          source: "Change " + delta.value + ", forecast " + estimate.value,
+          note,
+        });
+        $("[role=status]").textContent = note;
+        save();
+        return;
+      }
       case "judge": {
-        const j = s.lesson - 15,
-          source = s.windows.drafts[j];
-        feedback = reviewWindow(source, j);
+        const trendTask = s.lesson >= 22,
+          j = s.lesson - (trendTask ? 22 : 15),
+          source = (trendTask ? s.trendLab : s.windows).drafts[j];
+        feedback = trendTask ? reviewTrend(source, j) : reviewWindow(source, j);
         s.attempts.push({ task: s.lesson, source, note: feedback });
         break;
       }
@@ -530,7 +603,7 @@ document.addEventListener("click", (e) => {
       }
       case "export": {
         const link = document.createElement("a");
-        link.download = "oracle-v3.json";
+        link.download = "oracle-v4.json";
         link.href = URL.createObjectURL(
           new Blob([JSON.stringify(s)], { type: "application/json" }),
         );
@@ -547,8 +620,11 @@ document.addEventListener("click", (e) => {
   }
 });
 app.oninput = (e) => {
+  if (["delta", "estimate"].includes(e.target.id))
+    $("[role=status]").textContent = "";
   if (e.target.id === "solution") {
-    s.windows.drafts[s.lesson - 15] = e.target.value;
+    if (s.lesson >= 22) s.trendLab.drafts[s.lesson - 22] = e.target.value;
+    else s.windows.drafts[s.lesson - 15] = e.target.value;
     $("[role=status]").textContent = "";
     save();
     return;
@@ -584,6 +660,13 @@ app.oninput = (e) => {
 };
 app.onchange = async (e) => {
   const el = e.target;
+  if (["previous", "latest", "actual"].includes(el.id)) {
+    s.trendLab[el.id] = Number(el.value);
+    if (el.id !== "actual") s.trendLab.revealed = false;
+    render();
+    $("#" + el.id).focus();
+    return;
+  }
   if (el.id.startsWith("weight")) {
     try {
       feedback = adjust(s, Number(el.id.at(-1)), +el.value);
@@ -618,7 +701,7 @@ app.onchange = async (e) => {
       }
     } catch {
       $("[role=alert]").textContent =
-        "Cannot read this Oracle v1, v2 or v3 file. Progress unchanged.";
+        "Cannot read this Oracle v1, v2, v3 or v4 file. Progress unchanged.";
     }
   }
 };

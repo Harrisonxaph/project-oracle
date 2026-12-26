@@ -1,7 +1,7 @@
 # Project Oracle
 Interactive AI Forecasting and Prediction Laboratory · AI Engineering Academy · Build 06 · Catalogue 12
 
-Predict tomorrow at a fictional weather station. Compare your forecast with the latest reading, five-day mean and two three-day averages. Step through the Python that selects the last item and try writing it yourself.
+Predict tomorrow at a fictional weather station. Compare your forecast with the latest reading, five-day mean, two three-day averages and a trend rule. Step through the Python that selects the last item and try writing it yourself.
 
 ![Forecast lab](evidence/desktop.jpg)
 [Phone](evidence/phone.jpg) · [Python studio](evidence/studio.jpg)
@@ -30,3 +30,12 @@ Open **Moving windows** beneath the weather chart or choose lesson 12 in Python 
 4. Watch the weighted calculation, repair a missing colon, rebuild the loop, then transfer it to fictional football scores. Use **Indent line** on touch keyboards.
 
 [Phone lab](evidence/windows.jpg) · [Tablet loop](evidence/rolling.jpg) · [Competition](evidence/competition.jpg)
+
+## M4 · Trend laboratory
+Open **Trend laboratory** below the weather chart or choose lesson 19 in Python studio. Lessons 19–25 cover daily changes, extrapolation, conditions, function calls and a rover charge exercise.
+
+1. Step through the rise from 18 to 20. Try the hand calculation for a fall from 9 to 6.
+2. Open **Test a reversal**. Reveal the example, then change tomorrow’s observation from 17 to 23. Which forecast wins now? Try the one-day case.
+3. In lesson 22 pause at step four. Explain why 22 has been returned but nothing has printed. Step twice more and compare. Repair the subtraction in lesson 23 and rebuild the function from memory.
+
+[Phone experiment](evidence/reversal.jpg) · [Tablet function replay](evidence/function.jpg) · [Six-way competition](evidence/trend.jpg)

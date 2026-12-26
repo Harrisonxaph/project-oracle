@@ -20,6 +20,7 @@ assert.deepEqual(ticket, {
   mean: 16,
   simple: 18,
   weighted: 112 / 6,
+  trend: 22,
 });
 assert.throws(() => reveal(null, 0));
 for (const x of [NaN, Infinity, "1", null, 101])
@@ -64,13 +65,15 @@ const first = reveal(ticket, 0);
 delete first.mean;
 delete first.simple;
 delete first.weighted;
+delete first.trend;
 old.rounds = [first];
 old.locked = lock(past(old), 19);
 delete old.locked.mean;
 delete old.locked.simple;
 delete old.locked.weighted;
+delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 3);
+assert.equal(upgraded.version, 4);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -116,9 +119,10 @@ delete legacy.windows;
 legacy.locked = lock(history0, 18);
 delete legacy.locked.simple;
 delete legacy.locked.weighted;
+delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 3);
+assert.equal(v3.version, 4);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -137,4 +141,43 @@ assert.match(reviewWindow(loop.replace("    recent", "recent"), 1), /^Line 2/);
 assert.match(reviewWindow(loop.replace("3:stop", "3:stop+1"), 1), /^Line 2/);
 assert.match(reviewWindow(loop.replace("len(recent)", "3"), 1), /^Line 3/);
 assert.doesNotMatch(reviewWindow("recent=temperatures[-3]", 0), /^Correct/);
-console.log("M1–M3 checks passed");
+import { extrapolate } from "./model.js";
+import { reviewTrend } from "./trend.js";
+for (const invalid of [[], [1, null], [1, Infinity], [true], Array(2)])
+  assert.throws(() => extrapolate(invalid));
+assert.deepEqual(extrapolate([0]), { change: null, prediction: 0 });
+assert.deepEqual(extrapolate([-2, -2]), { change: 0, prediction: -2 });
+assert.deepEqual(extrapolate([20, 18]), { change: -2, prediction: 16 });
+assert.deepEqual(extrapolate([-100, 100]), { change: 200, prediction: 300 });
+assert.equal(ticket.trend, extrapolate([-10, -12, 18, 20]).prediction);
+assert.equal(ticket.trend, traces[18].at(-1).values.prediction);
+assert.equal(traces[20][1].values.falling, true);
+assert.deepEqual(
+  traces[21].map((f) => f.number),
+  [1, 4, 2, 3, 4, 5],
+);
+assert.equal(traces[21][3].result, ticket.trend);
+assert.equal(traces[21][4].values.change, undefined);
+const v3save = start();
+v3save.version = 3;
+delete v3save.trendLab;
+const round = reveal(ticket, 0);
+delete round.trend;
+v3save.rounds = [round];
+v3save.locked = lock(past(v3save), 20);
+delete v3save.locked.trend;
+const migrated = restore(JSON.stringify(v3save));
+assert.equal(migrated.version, 4);
+assert.deepEqual(migrated.rounds, v3save.rounds);
+assert.deepEqual(migrated.locked, v3save.locked);
+migrated.locked.trend = 0;
+assert.throws(() => restore(JSON.stringify(migrated)));
+const fn = traces[21][0].source.slice(0, 3).join("\n");
+assert.match(reviewTrend(fn, 1), /^Correct/);
+assert.match(
+  reviewTrend(fn.replace("latest - previous", "previous - latest"), 1),
+  /^Line 2/,
+);
+assert.match(reviewTrend(fn.replace("return", "print"), 1), /^Line 3/);
+assert.match(reviewTrend(fn.replace("    change", "change"), 1), /^Line 2/);
+console.log("M1–M4 checks passed");
