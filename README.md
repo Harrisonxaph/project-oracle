@@ -83,3 +83,10 @@ Begin at Python studio lesson 58. Four warm-up shots hit the target. What would 
 Try a reversal. Why does the unchanged baseline now beat the fitted line? Return to lessons 60–64 to trace training, inspect probabilities, repair a method call and apply prediction to a robot. All teams and scores are fictional.
 
 [Phone line editor](evidence/football.jpg) · [Win probabilities](evidence/classifier.jpg) · [Baseline win](evidence/reversal9.jpg)
+
+## M10 · Feature engineering
+Start at Python studio lesson 65. Stop after three readings and identify tomorrow’s target. Build a row containing lag one, a moving mean and the next day’s weekend flag.
+
+Open Mission Control. At the end of day 14 compare lag alone with all three inputs. Expand the nearest match, predict how much of the 89 kWh charge will remain, then reveal day 15. Change future reports and check which quantities stay fixed. Move to a new day and try the three final coding tasks in lessons 70–72.
+
+[Phone timeline](evidence/mission.jpg) · [Changed telemetry](evidence/mission-audit.jpg)

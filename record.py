@@ -353,4 +353,16 @@ if __name__ == "__main__":
     traces.extend([None]*3+[split,horizon,rolling])
     assert len(traces)==53
     traces.extend([None]*4 + football_traces())
+    lag = record(["use = [4, 6, 8, 3]", "stop = 3", "past = use[:stop]",
+                  "lag = past[-1]", "target = use[stop]", "print(target - lag)"])
+    rolling = record(["past = [2, 4, 6, 8]", "recent = past[-3:]",
+                      "average = sum(recent) / len(recent)", "print(average)"])
+    calendar = record(["stop = 5", "weekday = stop % 7", "weekend = weekday >= 5",
+                       "row = [8, 6.0, weekend]", "print(row)"])
+    distance = record(["today = 8", "earlier = 6", "gap = abs(today - earlier)",
+                       "spread = 10 - 2", "scaled = gap / spread", "print(scaled)"])
+    assert [t[-1]["output"] for t in (lag, rolling, calendar, distance)] == [
+        "-5", "6.0", "[8, 6.0, True]", "0.25"]
+    traces.extend([None]*3 + [lag, rolling, calendar, distance])
+    assert len(traces)==68
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

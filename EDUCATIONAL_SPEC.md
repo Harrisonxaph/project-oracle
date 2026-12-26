@@ -29,3 +29,6 @@ Hide one day, then increase delivery lead time. Trace a two-day rolling mean bef
 
 ## Lessons 58–64
 Connect a warm-up tally to a later goal count. Multiply by a chosen slope and add the intercept. Move the line by eye, then trace how fitting changes an estimator. Inspect the probability columns in class order. Contrast a draw with a win. Repair predict used in place of fit, predict from memory and transfer a one-row input to robot battery use.
+
+## Lessons 65–72
+Pair an observed lag with its later target. Smooth three days and use remainder arithmetic to derive a known weekday before assembling a feature row. Scale differences by training ranges before comparing several inputs. Audit a match, change future readings and explain the consequences. Repair a leaking slice, reconstruct a row and transfer the calendar calculation to traffic.

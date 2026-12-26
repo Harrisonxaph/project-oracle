@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 9);
+assert.equal(upgraded.version, 10);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 9);
+assert.equal(v3.version, 10);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 9);
+assert.equal(migrated.version, 10);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 9);
+assert.equal(fifth.version, 10);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 9);
+assert.equal(sixth.version, 10);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -482,3 +482,68 @@ import { footballStart, results, ballReview, line } from "./football.js";
   assert.match(ballReview("energy = robot.predict([5])", 2), /outer/);
 }
 console.log("M9 model checks passed");
+import {
+  readings,
+  features,
+  weekday,
+  initialMission,
+  predict as missionPredict,
+  validation as missionValidation,
+} from "./telemetry.js";
+import { missionReview } from "./mission.js";
+{
+  assert.deepEqual(features([4, 6, 8]), [8, 6, 0]);
+  assert.deepEqual(features([0, 0, 0, 0, 0]), [0, 0, 1]);
+  assert.equal(weekday(6), "Sun");
+  assert.equal(weekday(7), "Mon");
+  assert.throws(() => features([1, 2]));
+  assert.throws(() => features([0, null, 0]));
+  assert.throws(() => missionPredict(readings, 14, 0));
+  assert.throws(() => missionValidation(readings.slice(0, 20)));
+  assert.deepEqual(missionValidation(), [15 / 7, 18 / 7, 8 / 7, 5 / 7]);
+  const day = missionPredict(readings, 14, 3);
+  assert.deepEqual(day.input, [3, 14 / 3, 0]);
+  assert.deepEqual(day.best.x, [4, 5, 0]);
+  assert.equal(day.best.target, 8);
+  assert.equal(day.best.use, 7);
+  assert.equal(day.charge, 89);
+  assert.equal(day.remaining, 82);
+  assert.ok(Math.abs(day.ranges[1] - 11 / 3) < 1e-12);
+  const flat = missionPredict([...Array(13).fill(0), 100], 14, 2);
+  assert.deepEqual(flat.ranges, [0, 0]);
+  assert.equal(flat.best.target, 4);
+  assert.ok(Number.isFinite(flat.best.distance));
+  for (let stop = 14; stop <= 20; stop++) {
+    for (let count = 1; count <= 3; count++) {
+      const p = missionPredict(readings, stop, count);
+      assert.deepEqual(p, missionPredict(readings.slice(0, stop), stop, count));
+      assert.deepEqual(
+        p,
+        missionPredict(
+          readings.map((v, i) => (i < stop ? v : v + 500)),
+          stop,
+          count,
+        ),
+      );
+      assert.ok(p.best.target <= stop);
+      assert.equal(p.best.use, readings[p.best.target - 1]);
+      assert.deepEqual(
+        p.best.x,
+        features(readings.slice(0, p.best.target - 1)).slice(0, count),
+      );
+    }
+  }
+  const old = start();
+  old.version = 9;
+  delete old.mission;
+  const migrated = restore(JSON.stringify(old));
+  assert.deepEqual(migrated.mission, initialMission());
+  migrated.mission.stop = 21;
+  assert.throws(() => restore(JSON.stringify(migrated)));
+  assert.match(missionReview(initialMission().drafts[0], 0), /End before/);
+  assert.match(missionReview("row = [average, lag, weekend]", 1), /order/);
+  assert.equal(traces[64][3].values.lag, 8);
+  assert.equal(traces[64][4].values.target, 3);
+  assert.equal(traces[66][2].types.weekend, "bool");
+}
+console.log("M10 feature checks passed");

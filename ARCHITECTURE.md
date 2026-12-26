@@ -38,3 +38,6 @@ backtest.js implements deterministic generation, prefix selection, common-origin
 
 ## M9
 record.py executes trusted examples during development. model_trace snapshots fitted attributes into plain values immediately after each line, preserving the unfitted state. The browser reads the final features, learned parameters and predictions from traces 59 and 60. football.js calculates the manual line and evaluates the fixed predictions locally. Scores enter the rows at reveal. Progress v9 records controls, stage, scenario and drafts. Importing v8 starts a fresh football trial while retaining earlier work. The v9 service worker includes the football module.
+
+## M10
+telemetry.js owns ordered feature construction, training ranges, nearest-neighbour matching and validation. mission.js renders the chart, audit and lesson content. Progress v10 migrates prior snapshots to a day-14 mission. Save the cutoff, selected feature count, reveal and perturbation flags, and three coding drafts. Regenerate predictions locally. The v10 offline shell caches both modules.

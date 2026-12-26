@@ -22,3 +22,6 @@ Twenty-four fictional daily counts use seed 17. For zero-based position i, start
 
 ## Northport
 Fictional chronological games. For each of six pre-match shots record whether it was on target, then count hits. Training hit counts 0, 2, 4, 6 pair with goals 0, 1, 2, 3 and win labels 0, 0, 1, 1. Later games have hits 2, 4, 6 and opposition scores 1, 1, 2. Northport scores 1, 2, 3 in the continuation or 3, 3, 3 in the reversal. Both examples are deliberately constructed. No live data or random seed is needed.
+
+## Mission Control
+A fixed synthetic 21-day series in telemetry.js begins Monday. Each daily total in kWh arrives at the closing UTC midnight. There is no recharge. Initial energy is 180 kWh. The prepublished calendar determines weekend status for the following day. The demonstration adds 5 kWh to all reports strictly after the selected cutoff. Moving to another day restores the source series. Validation always uses the original archive.

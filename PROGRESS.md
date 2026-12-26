@@ -32,3 +32,6 @@ Prediction Laboratory and lessons 51–57 delivered with ordered splits, two his
 
 ## M9 · Machine learning
 Lessons 58–64 introduce a feature and target, manual fitting, scikit-learn regression and binary classification, debugging and transfer. Football Analyst compares frozen predictions on two sets of later results. The fitted line wins the continuation 0 to 1 in goal MAE. The baseline wins the reversal by the same margin. See TESTING for verification. M10 Feature Engineering remains next.
+
+## M10 · Feature engineering
+Mission Control and lessons 65–72 cover shifted targets, rolling summaries, calendar inputs, training ranges and feature selection. Four new recorded Python programs bring the total to 33. At day 14 the selected three-feature forecast is 7 kWh, leaving 82 kWh. Perturbing later readings preserves both estimates. See TESTING for verification. Next is M11 Model Competition.

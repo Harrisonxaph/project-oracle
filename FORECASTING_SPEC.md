@@ -44,3 +44,8 @@ Choose settings on validation. Freeze window, horizon and chosen rule before com
 Fit once on games 1–4. A pre-match warm-up count is available before each prediction. Grouping later inputs for inference is equivalent to independent predictions because the estimators stay fixed and there is no batch preprocessing. No test label enters training or parameter selection. Compare three goal estimates on games 5–7 by mean absolute error. The baseline repeats the last training score for every game.
 
 For win classification a draw or loss is 0. Threshold the probability of class 1 at 0.5 inclusive for accuracy. For the Brier score take the mean squared distance between the unrounded win probability and the binary outcome. Keep unitless classification scores separate from MAE in goals. The alternate scenario changes only later outcomes. All replays are exploration. Three examples cannot certify calibration or generalisation.
+
+## M10 · Feature selection
+At cutoff t, use reports 1 through t. Build training rows for origins 3 through t−1 with labels from the following day. Each row uses only its own latest reading, trailing three-day mean and the known weekend indicator of its target. The prediction row ends at t. Every selected input has an explicit source in the audit.
+
+Compute each range from training inputs alone. Sum absolute differences divided by their ranges, substituting 1 for a zero range. Copy the target of the closest row. Within 1e−12 retain the earliest match. Compare nested feature sets and a repeat-latest baseline at identical cutoffs 14–20. MAE measures daily use in kWh. Remaining charge equals current charge minus predicted use. The seven validation errors support exploration and selection only. No final generalisation estimate is claimed.
