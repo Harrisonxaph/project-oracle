@@ -1,3 +1,12 @@
+import { setting, report } from "./backtest.js";
+import {
+  testing,
+  titles as testTitles,
+  notes as testNotes,
+  reference as testRef,
+  exercise as testExercise,
+  reviewTest,
+} from "./testing.js";
 import {
   seasonNames,
   seasonNotes,
@@ -190,8 +199,15 @@ function chart(h, ticket, result, offset = 0, live, exampleTrend = null) {
  ${h.map((v, i) => btn("pt" + i, "", "point", `style="left:${(100 * x(i)) / W}%;top:${(100 * y(v)) / 292}%" aria-label="Day ${i + 1 + offset}, ${v} degrees, index ${i}" aria-pressed="${selected === i}"`)).join("")}</div>`;
 }
 function lab() {
-  const choose = `<div class="switch stations" aria-label="Environment">${["Weather Station", "Energy Grid"].map((label, i) => btn("station" + i, label, s.station === i ? "active" : "", `aria-pressed="${s.station === i}"`)).join("")}</div>`;
-  return choose + (s.station ? gridLab(s, btn, feedback) : weatherLab());
+  const choose = `<div class="switch stations" aria-label="Environment">${["Weather Station", "Energy Grid", "Prediction Laboratory"].map((label, i) => btn("station" + i, label, s.station === i ? "active" : "", `aria-pressed="${s.station === i}"`)).join("")}</div>`;
+  return (
+    choose +
+    (s.station === 2
+      ? testing(s.test, btn, !!timer)
+      : s.station
+        ? gridLab(s, btn, feedback)
+        : weatherLab())
+  );
 }
 function weatherLab() {
   const free = s.mode,
@@ -292,6 +308,7 @@ const names = [
   ...errorNames,
   ...timeNames,
   ...seasonNames,
+  ...testTitles,
 ];
 const lessons = [
   [
@@ -322,6 +339,7 @@ Object.assign(
   errorNotes,
   timeNotes,
   seasonNotes,
+  testNotes,
 );
 function studio() {
   const l = s.lesson,
@@ -361,30 +379,32 @@ function studio() {
        "</code></div>",
    )
    .join("")}</details></section>
- <section>${l >= 42 ? seasonRef(l, i, s, btn) : l >= 33 ? timeRef(l, a, i, s, btn) : l >= 25 ? errorReference(l, i) : l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
-     : l >= 42
-       ? seasonTask(s, btn, esc, feedback)
-       : l === 38
-         ? timeLab(s, btn)
-         : l >= 39
-           ? timeExercise(s, btn, esc, feedback)
-           : l === 25
-             ? manual(s, btn)
-             : l === 28
-               ? experiment(s, btn)
-               : l >= 30
-                 ? errorChallenge(s, btn, esc, feedback)
-                 : l === 19
-                   ? trendLab(s, btn)
-                   : l >= 22
-                     ? trendChallenge(s, btn, esc, feedback)
-                     : l === 12
-                       ? windowLab(s, chart, btn, feedback, selected)
-                       : l >= 15
-                         ? challenge(s, btn, esc, feedback)
-                         : l >= 6
-                           ? activity(s, btn, esc, feedback)
-                           : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <section>${l >= 50 ? testRef(l, i) : l >= 42 ? seasonRef(l, i, s, btn) : l >= 33 ? timeRef(l, a, i, s, btn) : l >= 25 ? errorReference(l, i) : l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
+     : l >= 50
+       ? testExercise(s.test, l, btn, esc, feedback)
+       : l >= 42
+         ? seasonTask(s, btn, esc, feedback)
+         : l === 38
+           ? timeLab(s, btn)
+           : l >= 39
+             ? timeExercise(s, btn, esc, feedback)
+             : l === 25
+               ? manual(s, btn)
+               : l === 28
+                 ? experiment(s, btn)
+                 : l >= 30
+                   ? errorChallenge(s, btn, esc, feedback)
+                   : l === 19
+                     ? trendLab(s, btn)
+                     : l >= 22
+                       ? trendChallenge(s, btn, esc, feedback)
+                       : l === 12
+                         ? windowLab(s, chart, btn, feedback, selected)
+                         : l >= 15
+                           ? challenge(s, btn, esc, feedback)
+                           : l >= 6
+                             ? activity(s, btn, esc, feedback)
+                             : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
  <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
  <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
  <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
@@ -394,7 +414,7 @@ function studio() {
 }
 function progress() {
   return `<h1>Progress</h1><section><h2>Learning record</h2><p>Resume lesson ${s.lesson + 1} · ${names[s.lesson]}</p>${btn("resume", "Resume Python →", "primary")}
- <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17, 22, 23, 24, 30, 31, 32, 39, 40, 41, 47, 48, 49].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => (a.task === 6 && a.note !== "Viewed") || ([18, 25, 37, 44].includes(a.task) && a.source !== "")).length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
+ <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17, 22, 23, 24, 30, 31, 32, 39, 40, 41, 47, 48, 49, 54, 55, 56].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => (a.task === 6 && a.note !== "Viewed") || ([18, 25, 37, 44].includes(a.task) && a.source !== "")).length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
  <p>All three competency levels remain 0 (unassessed here). Scores and structural checks alone cannot prove independent skill.</p>
  <details><summary>Activity & attempts (${s.attempts.length})</summary>${s.attempts
    .slice()
@@ -427,6 +447,16 @@ function render() {
       .querySelector('[data-id="' + old + '"]')
       ?.focus({ preventScroll: true });
   save();
+}
+function moveTest(n) {
+  const b = s.test,
+    last = 9 - b.horizon;
+  b.step = Math.max(0, Math.min(n, last));
+  if (b.step === last) {
+    pause();
+    if (!b.final) b.runs.push(setting(b));
+  }
+  render();
 }
 function pause() {
   clearInterval(timer);
@@ -497,7 +527,33 @@ document.addEventListener("click", (e) => {
     if (id.startsWith("miss")) s.errors.miss = Number(id.slice(4));
     if (/^cut[1-6]$/.test(id)) s.time.cut = n;
     switch (id) {
+      case "testLesson":
+        s.tab = 1;
+        lesson(50);
+        window.scrollTo(0, 0);
+        break;
+      case "openTest":
+        s.station = 2;
+        s.tab = 0;
+        window.scrollTo(0, 0);
+        break;
+      case "rewindTest":
+        return moveTest(0);
+      case "prevTest":
+        return moveTest(s.test.step - 1);
+      case "nextTest":
+        return moveTest(s.test.step + 1);
+      case "finishTest":
+        return moveTest(9);
+      case "playTest":
+        if (!playing)
+          timer = setInterval(() => moveTest(s.test.step + 1), 1250);
+        break;
+      case "unlockTest":
+        s.test.final = true;
+        break;
       case "station0":
+      case "station2":
       case "station1":
         s.station = n;
         break;
@@ -644,6 +700,13 @@ document.addEventListener("click", (e) => {
         return;
       }
       case "judge": {
+        if (s.lesson >= 54) {
+          const j = s.lesson - 54,
+            source = s.test.drafts[j];
+          feedback = reviewTest(source, j);
+          s.attempts.push({ task: s.lesson, source, note: feedback });
+          break;
+        }
         if (s.lesson >= 47) {
           const j = s.lesson - 47,
             source = s.grid.drafts[j];
@@ -780,11 +843,15 @@ document.addEventListener("click", (e) => {
         s.attempts.push({ source, task: s.lesson, note: feedback });
         break;
       }
+      case "report":
       case "export": {
         const link = document.createElement("a");
-        link.download = "oracle-v7.json";
+        link.download =
+          id === "report" ? "oracle-experiment.json" : "oracle-v8.json";
         link.href = URL.createObjectURL(
-          new Blob([JSON.stringify(s)], { type: "application/json" }),
+          new Blob([JSON.stringify(id === "report" ? report(s.test) : s)], {
+            type: "application/json",
+          }),
         );
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 5000);
@@ -848,7 +915,8 @@ app.oninput = (e) => {
   if (["delta", "estimate"].includes(e.target.id))
     $("[role=status]").textContent = "";
   if (e.target.id === "solution") {
-    if (s.lesson >= 47) s.grid.drafts[s.lesson - 47] = e.target.value;
+    if (s.lesson >= 54) s.test.drafts[s.lesson - 54] = e.target.value;
+    else if (s.lesson >= 47) s.grid.drafts[s.lesson - 47] = e.target.value;
     else if (s.lesson >= 39) s.time.drafts[s.lesson - 39] = e.target.value;
     else if (s.lesson >= 30) s.errors.drafts[s.lesson - 30] = e.target.value;
     else if (s.lesson >= 22) s.trendLab.drafts[s.lesson - 22] = e.target.value;
@@ -888,6 +956,18 @@ app.oninput = (e) => {
 };
 app.onchange = async (e) => {
   const el = e.target;
+  if (["testH", "testW", "testRule"].includes(el.id) && !s.test.final) {
+    pause();
+    if (el.id === "testRule") s.test.rule = el.selectedIndex;
+    else {
+      s.test.step = 0;
+      if (el.id === "testH") s.test.horizon = +el.value;
+      else s.test.rolling = !!el.selectedIndex;
+    }
+    render();
+    $("#" + el.id).focus();
+    return;
+  }
   if (el.dataset.grid) {
     const key = el.dataset.grid,
       old = s.grid[key],
@@ -972,7 +1052,7 @@ app.onchange = async (e) => {
       }
     } catch {
       $("[role=alert]").textContent =
-        "Cannot read this Oracle v1 through v7 file. Progress unchanged.";
+        "Cannot read this Oracle v1 through v8 file. Progress unchanged.";
     }
   }
 };
@@ -991,7 +1071,7 @@ window.onresize = () => {
   if (small !== innerWidth < 600) {
     small = !small;
     if (s.tab === 0 && !s.station) refreshChart();
-    else if (s.tab === 0) updateReading(s.grid);
+    else if (s.tab === 0 && s.station === 1) updateReading(s.grid);
   }
 };
 render();

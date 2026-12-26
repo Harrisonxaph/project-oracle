@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 7);
+assert.equal(upgraded.version, 8);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 7);
+assert.equal(v3.version, 8);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 7);
+assert.equal(migrated.version, 8);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 7);
+assert.equal(fifth.version, 8);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 7);
+assert.equal(sixth.version, 8);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -375,3 +375,61 @@ import { reviewSeason } from "./seasons.js";
   );
 }
 console.log("Oracle M1–M7 checks passed");
+import {
+  initialTest,
+  forecastsAt,
+  evaluate,
+  report,
+  demand,
+  setting,
+} from "./backtest.js";
+import { reviewTest } from "./testing.js";
+{
+  const b = initialTest();
+  assert.throws(() => evaluate(b, true));
+  assert.throws(() => evaluate({ ...b, horizon: 0 }));
+  const ramp = Array.from({ length: 16 }, (_, i) => i + 1);
+  assert.deepEqual(evaluate(b, false, ramp).mae, [1, 6.25]);
+  assert.deepEqual(
+    evaluate({ ...b, rolling: true }, false, ramp).mae,
+    [1, 2.5],
+  );
+  assert.equal(report(b).test, null);
+  assert.deepEqual(forecastsAt([1, 2, 3, 4, 5], 5, true), [5, 3.5]);
+  assert.throws(() => forecastsAt([1, null, 3, 4], 4, false));
+  for (const horizon of [1, 2, 3])
+    for (const rolling of [true, false]) {
+      const config = { ...b, horizon, rolling, final: true };
+      assert.deepEqual(
+        evaluate(config),
+        evaluate(config, false, demand.slice(0, 16)),
+      );
+      for (const final of [true, false]) {
+        const { rows } = evaluate(config, final);
+        assert.equal(rows.length, 9 - horizon);
+        assert.equal(rows[0].stop, final ? 16 : 8);
+        assert.equal(rows.at(-1).target, final ? 24 : 16);
+        for (const row of rows) {
+          const changed = demand.map((v, i) => (i >= row.stop ? 999 : v));
+          assert.deepEqual(
+            forecastsAt(changed, row.stop, rolling),
+            row.prediction,
+          );
+          assert.equal(row.target - row.stop, horizon);
+          assert.equal(row.actual, demand[row.target - 1]);
+        }
+      }
+    }
+  const old = start();
+  old.version = 7;
+  delete old.test;
+  const migrated = restore(JSON.stringify(old));
+  assert.deepEqual(migrated.test, b);
+  Object.assign(migrated.test, { final: true, runs: [setting(b)] });
+  assert.deepEqual(restore(JSON.stringify(migrated)), migrated);
+  migrated.test.horizon = 0;
+  assert.throws(() => restore(JSON.stringify(migrated)));
+  assert.match(reviewTest("past = orders[:stop + 1]", 0), /tomorrow/);
+  assert.match(reviewTest("target = stop + horizon", 2), /list position/);
+}
+console.log("M8 backtests passed");

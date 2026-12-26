@@ -16,3 +16,6 @@ Use ISO calendar dates with no local timezone conversions. Compare a daily grid 
 
 ## Energy Grid
 Index 0 starts Monday at midnight. Each of 336 consecutive slots represents one hour of energy in MWh. Fixed intervals omit clock changes. The hidden target is slot 336. Start at 100, add growth times completed days, then scaled zero-mean hour and weekday profiles. Integer mixing of slot and seed yields a reproducible noise term from −3 to 3 before scaling. Seed 42 is the default. Optional outage replaces slot 168 with null without shifting timestamps.
+
+## Depot orders
+Twenty-four fictional daily counts use seed 17. For zero-based position i, start at 10, add one per completed three days, then add the remainder of (17 + 11i + i²) divided by seven. Subtract five from day 19 onward. This deliberate shift challenges validation choices. No gaps, timestamps, learned preprocessing or outside inputs.

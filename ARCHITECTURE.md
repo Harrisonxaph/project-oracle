@@ -32,3 +32,6 @@ The recorder passes named inputs between the fixed pandas segments. Snapshot the
 
 ## Seasons
 grid.js owns synthetic hourly history, past-only rules, comparison and decomposition. seasons.js renders the chart, hourly inspector and studio references. app.js coordinates trial changes and recording. Version 7 adds station and grid, migrates v6 to Weather Station, and validates saved forecasts against regenerated history. Grid reset preserves lesson drafts and calculation evidence. Both modules ship in the offline shell.
+
+## M8
+backtest.js implements deterministic generation, prefix selection, common-origin evaluation, state checks and versioned experiment reports. testing.js presents the lab and lesson references. app.js shares playback cancellation between the studio and lab. Progress v8 migrates v7, storing the cursor, settings, final decision, drafts and validation runs. Each run stores a configuration index into the six fixed combinations. Recompute scores from the fixed dataset on display. Preserve this generator when migrating saved experiments.

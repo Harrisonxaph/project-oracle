@@ -69,3 +69,10 @@ Open Python studio at lesson 43. Step through two days of six-hour blocks. Befor
 In Forecast lab choose Energy Grid. Lock a Monday guess, then reveal it. Turn growth and noise down to zero one at a time. Look for a perfect weekly repeat and check whether yesterday works as well. Remove Monday’s first reading and explain why a rule must abstain. Return to lessons 47–50 for missing history, repair, independent practice and stadium transfer.
 
 [Phone grid](evidence/energy.jpg) · [Python replay](evidence/season.jpg) · [Forecast reveal](evidence/grid.jpg)
+
+## M8 · Forecast testing
+Start at Python studio lesson 51. A depot receives 4, 6 and 8 orders. Hide day three and forecast from day two. When would the answer first be available?
+
+Open Prediction Laboratory in Forecast lab. Step through validation, then fast-forward. Switch from expanding history to four days and repeat at the same horizon. Compare completed runs, choose a rule and freeze the settings for the final test. Export the experiment JSON to inspect every origin and miss calculation. Progress export is separate and includes lesson drafts.
+
+[Phone backtest](evidence/backtest.jpg) · [Final comparison](evidence/final-test.jpg)

@@ -32,3 +32,10 @@ The recorded four-day pandas grid spans its first and last reports. The live gri
 At each week-two hour t, slice history strictly before t and copy the values 1, 24 and 168 places back. Use a single shared denominator for mean absolute errors. Losing slot 168 excludes targets 168, 169 and 192. The week-three practice trial locks predictions before reveal and stays separate from scored weather rounds.
 
 Estimate daily growth from mean week-over-week differences divided by seven. Remove growth, then centre each hour and weekday mean around the adjusted grand mean. Restore growth to the grand mean for the trend. Residual equals reading minus all three estimates. This uses the entire completed history and never supplies forecast features. Gaps can distort the estimates.
+
+## M8 · Ordered evaluation
+Initial training covers days 1–8. For validation, start after day 8. For the final test start after day 16. Advance the origin by one day while origin plus horizon stays inside the respective eight-day block. Horizons of one, two and three days therefore provide eight, seven and six paired observations. Never pool these horizons.
+
+At each origin both rules receive exactly the prefix through that day or its last four observations. Copy the last value and compute the arithmetic mean before reading the target. Newly observed days enter later histories. Each retrospective score belongs to its own origin. With overlapping horizons a previous miss may become known after the next forecast was issued. No scores feed predictions.
+
+Choose settings on validation. Freeze window, horizon and chosen rule before computing final scores. Report both predeclared baselines to contextualise the frozen choice. Replays cannot restore unseen status. A static client can teach this discipline but cannot enforce secrecy against source inspection or restoration of an earlier backup.

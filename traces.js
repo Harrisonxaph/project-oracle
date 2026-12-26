@@ -3480,5 +3480,383 @@ export default [
       "result": null,
       "output": "None"
     }
+  ],
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "orders = [4, 6, 8]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "orders": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "stop = 2",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8
+        ],
+        "stop": 2
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "past = orders[:stop]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8
+        ],
+        "stop": 2,
+        "past": [
+          4,
+          6
+        ]
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "past": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = past[-1]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8
+        ],
+        "stop": 2,
+        "past": [
+          4,
+          6
+        ],
+        "prediction": 6
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "past": "list",
+        "prediction": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8
+        ],
+        "stop": 2,
+        "past": [
+          4,
+          6
+        ],
+        "prediction": 6
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "past": "list",
+        "prediction": "int"
+      },
+      "output": "6"
+    }
+  ],
+  [
+    {
+      "line": "orders = [4, 6, 8, 5]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          5
+        ]
+      },
+      "types": {
+        "orders": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "stop = 2",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          5
+        ],
+        "stop": 2
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "horizon = 2",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          5
+        ],
+        "stop": 2,
+        "horizon": 2
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "target = stop + horizon - 1",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          5
+        ],
+        "stop": 2,
+        "horizon": 2,
+        "target": 3
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "target": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = orders[:stop][-1]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          5
+        ],
+        "stop": 2,
+        "horizon": 2,
+        "target": 3,
+        "prediction": 6
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "target": "int",
+        "prediction": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "miss = abs(orders[target] - prediction)",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          5
+        ],
+        "stop": 2,
+        "horizon": 2,
+        "target": 3,
+        "prediction": 6,
+        "miss": 1
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "target": "int",
+        "prediction": "int",
+        "miss": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(miss)",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          5
+        ],
+        "stop": 2,
+        "horizon": 2,
+        "target": 3,
+        "prediction": 6,
+        "miss": 1
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "target": "int",
+        "prediction": "int",
+        "miss": "int"
+      },
+      "output": "1"
+    }
+  ],
+  [
+    {
+      "line": "orders = [2, 4, 6, 8]",
+      "values": {
+        "orders": [
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "orders": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "stop = 4",
+      "values": {
+        "orders": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "stop": 4
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "width = 2",
+      "values": {
+        "orders": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "stop": 4,
+        "width": 2
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "width": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "past = orders[stop - width:stop]",
+      "values": {
+        "orders": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "stop": 4,
+        "width": 2,
+        "past": [
+          6,
+          8
+        ]
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "width": "int",
+        "past": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = sum(past) / len(past)",
+      "values": {
+        "orders": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "stop": 4,
+        "width": 2,
+        "past": [
+          6,
+          8
+        ],
+        "prediction": 7.0
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "width": "int",
+        "past": "list",
+        "prediction": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "orders": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "stop": 4,
+        "width": 2,
+        "past": [
+          6,
+          8
+        ],
+        "prediction": 7.0
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "width": "int",
+        "past": "list",
+        "prediction": "float"
+      },
+      "output": "7.0"
+    }
   ]
 ]

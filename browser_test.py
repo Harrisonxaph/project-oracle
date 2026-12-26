@@ -26,6 +26,8 @@ with sync_playwright() as p:
     page.set_viewport_size(dict(width=w,height=390 if w==844 else 960))
     page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(view,w)
+    if view=="backtest" and w==1440:
+     assert len(set(page.locator(".bars").evaluate_all("els=>els.map(e=>e.offsetTop)")))==1
     if view=="results":
      assert page.locator('.scoreDetail .metrics').is_visible(),w
     if w in [1440,375,820]:
@@ -345,6 +347,40 @@ with sync_playwright() as p:
    click('judge')
    assert 'Correct structure' in page.inner_text('body')
    click('later')
+  for steps,expected in [(5,'6'),(7,'1'),(6,'7.0')]:
+   for _ in range(steps): click('step')
+   assert 'Output · '+expected in page.inner_text('body')
+   click('later')
+  click('openTest')
+  widths('backtest')
+  assert page.locator(".timeline > div").count()==3
+  page.select_option('#testH','2')
+  page.select_option('#testW',index=1)
+  click('playTest')
+  click('playTest')
+  click('nextTest')
+  click('prevTest')
+  click('finishTest')
+  assert page.locator('.bars').last.inner_text().count('?')==8
+  page.select_option('#testRule',index=1)
+  click('unlockTest')
+  widths('finalTest')
+  click('rewindTest')
+  page.reload()
+  assert page.is_disabled('#testH')
+  with page.expect_download() as exp:
+   click('report')
+  import json
+  assert json.loads(exp.value.path().read_text())['test']['selected']=='Mean'
+  click('tab1')
+  click('later')
+  click('judge')
+  assert 'Adding one' in page.inner_text('body')
+  for code in ['past = orders[:stop]','past = orders[stop - 4:stop]','target = stop + horizon - 1']:
+   page.fill('#solution',code)
+   click('judge')
+   assert 'Correct structure' in page.inner_text('body')
+   click('later')
   widths('progress')
   with page.expect_download() as download:
    click('export')
@@ -354,15 +390,15 @@ with sync_playwright() as p:
   click('tab2')
   page.set_input_files('#import',path)
   page.get_by_text('Activity & attempts',exact=False).wait_for()
-  page.wait_for_function("document.body.innerText.includes('27 code checks')")
+  page.wait_for_function("document.body.innerText.includes('31 code checks')")
   page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
   print(engine.name,page.evaluate('Boolean(navigator.serviceWorker.controller)'),flush=True)
   server.shutdown()
   server.server_close()
   page.reload()
   click('tab1')
-  assert 'Transfer to a stadium' in page.inner_text('body')
-  assert 'visitors[-period]' in page.input_value('textarea')
+  assert 'Transfer to telemetry' in page.inner_text('body')
+  assert 'target = stop' in page.input_value('textarea')
   assert not errors, errors
   print(engine.name,"passed",flush=True)
   browser.close()

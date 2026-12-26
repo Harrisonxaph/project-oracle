@@ -24,3 +24,5 @@ Pandas 2.2.3 is used during trace generation. DataFrame converts equal-length co
 The live browser uses a JavaScript Map keyed by validated ISO dates, a six-date schedule and ordinary arithmetic. No pandas code executes on the learner’s device.
 
 M7 uses plain Python lists, len and a conditional in four recorded examples. Live JavaScript uses array indexing for fixed intervals and SVG for paired week profiles. Use a date index for irregular reports. No model fitting or new runtime dependency is involved.
+
+M8 uses Python list slices, sum, len and abs in trusted recordings. The browser uses JavaScript array slices and reductions for live scoring, CSS bars for the ordered timeline and local JSON downloads. No trained estimator, external service or additional runtime dependency.
