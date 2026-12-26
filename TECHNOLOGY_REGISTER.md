@@ -6,3 +6,6 @@
 
 ## M2 operations
 CPython sum adds the numeric list, len counts entries, / produces the quotient and abs gives distance from zero. The fixed examples record intermediate values including the float returned by division. JavaScript reduce and length perform the live mean, with a nonempty finite input check. Floating-point means are approximate. No numerical library is necessary at this scale.
+
+## M3
+CPython slicing copies the selected list segment. The for statement assigns each stop in order. sys.settrace records execution of a fixed script for replay. It adds development overhead but no runtime download. In the live lab JavaScript slice and reduce select values and compute weighted products. Direct Python arithmetic remains visible in lesson 15. Use explicit arithmetic for three terms and loops for repeated operations.

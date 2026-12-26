@@ -1,4 +1,14 @@
 import {
+  titles,
+  guidance,
+  loopText,
+  cells as windowCells,
+  windowLab,
+  adjust,
+  challenge,
+  reviewWindow,
+} from "./windows.js";
+import {
   topics,
   explanations,
   activity,
@@ -56,6 +66,7 @@ let s = start(),
 try {
   const saved = localStorage.getItem(key);
   if (saved) s = restore(saved);
+  selected = rollingOrigin();
 } catch {
   storageIssue = true;
 }
@@ -68,7 +79,29 @@ function save() {
     $("#save").textContent = "Storage unavailable · export progress";
   }
 }
-function chart(h, ticket, result, offset = 0) {
+function highlighted() {
+  if (s.tab !== 1) return [];
+  if (s.lesson === 12) return history0.slice(-s.windows.size);
+  if (s.lesson === 13 && s.step >= 2) {
+    const stop = traces[13][s.step - 1].values.stop;
+    return history0.slice(stop - 3, stop);
+  }
+  if (s.lesson === 11 || s.lesson === 14)
+    return traces[s.lesson][s.step - 1]?.values.recent || [];
+  return [];
+}
+function rollingOrigin() {
+  return s.tab === 1 && s.lesson === 13 && s.step >= 2
+    ? traces[13][s.step - 1].values.stop - 1
+    : 4;
+}
+function chart(h, ticket, result, offset = 0, live) {
+  const origin = rollingOrigin();
+  const rolling = s.tab === 1 && s.lesson === 13;
+  const frame = rolling ? traces[13][s.step - 1] : null;
+  const ready = frame && (frame.number >= 4 || s.step === traces[13].length);
+  const active = highlighted();
+
   const small = s.tab === 1 || innerWidth < 600,
     W = small ? 310 : 700,
     x = (i) => 34 + ((W - 66) * i) / 5;
@@ -84,19 +117,24 @@ function chart(h, ticket, result, offset = 0) {
     gold = "#ffc069",
     green = "#62e7ab";
   const proj = (v, color, dy, shape) =>
-    `<path d="M${x(4)} ${y(h[4])}L${x(5) + dy} ${y(v)}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(${x(5) + dy} ${y(v)})" fill="${color}">${shape}</g>`;
+    `<path d="M${x(origin)} ${y(h[origin])}L${x(origin + 1) + dy} ${y(v)}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(${x(origin + 1) + dy} ${y(v)})" fill="${color}">${shape}</g>`;
   return `<div class="plot ${small ? "compact" : ""}"><svg aria-hidden="true" viewBox="0 0 ${W} 292">
  <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#35d8ff" stop-opacity=".28"/><stop offset="1" stop-color="#35d8ff" stop-opacity="0"/></linearGradient></defs>
- <rect x="${x(4)}" y="34" width="${W - x(4)}" height="214" fill="#9380ff" opacity=".055"/>
+ <rect x="${x(origin)}" y="34" width="${W - x(origin)}" height="214" fill="#9380ff" opacity=".055"/>
  ${Array.from({ length: 7 }, (_, i) => label(12, 252 - i * 35, num(bottom + i * gap) + "°") + `<path d="M30 ${248 - i * 35}H${W}" stroke="#29344c" stroke-dasharray="4 5"/>`).join("")}
- <path d="M${x(4)} 30V249" stroke="#828fae" stroke-dasharray="4 4"/>
- ${label(x(4), 17, "NOW", cyan)}
+ <path d="M${x(origin)} 30V249" stroke="#828fae" stroke-dasharray="4 4"/>
+ ${label(x(origin), 17, "NOW", cyan)}
  <polygon points="${x(0)},248 ${path} ${x(4)},248" fill="url(#wash)"/>
+ ${h.map((v, i) => (active.includes(v) ? `<rect x="${x(i) - 17}" y="34" width="34" height="214" rx="8" fill="#9870fc2b" stroke="#ba9bff" stroke-dasharray="3 4"/>` : "")).join("")}
  <polyline points="${path}" fill="none" stroke="${cyan}" stroke-width="3"/>
  ${h.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === selected ? 13 : 0}" fill="#55e4ff33"/><circle cx="${x(i)}" cy="${y(v)}" r="5" stroke="${cyan}" stroke-width="3" fill="#101b2c"/>` + label(x(i), y(v) - 17, num(v) + "°", cyan)).join("")}
  ${s.tab === 1 && s.lesson === 7 && s.step >= 4 ? `<path d="M${x(0)} ${y(16)}H${x(5)}" stroke="#ff98da" stroke-width="2" stroke-dasharray="6 4"/>${label(x(5), y(16) - 8, "16°", "#ff98da")}` : ""}
+ ${origin < 4 ? `<rect x="${x(origin) + 18}" y="28" width="${W - x(origin) - 18}" height="222" fill="#10192a" opacity=".66"/>` : ""}
+ ${ready ? proj(frame.values.prediction, purple, 0, '<rect x="-5" y="-5" width="10" height="10"/>') : ""}
+ ${live ? proj(live.simple, "#90caff", -8, '<path stroke="#90caff" stroke-width="3" d="M-5 0H5M0 -5V5"/>') + proj(live.weighted, "#ffe7a2", 8, '<path d="M0 6L6 -5H-6Z"/>') : ""}
+ ${ticket?.simple != null ? proj(ticket.simple, "#90caff", 22, '<path stroke="#90caff" stroke-width="3" d="M-5 0H5M0 -5V5"/>') + proj(ticket.weighted, "#ffe7a2", -34, '<path d="M0 6L6 -5H-6Z"/>') : ""}
  ${ticket?.mean != null ? proj(ticket.mean, "#ff98da", -24, '<path d="M0 -7L6 5H-6Z"/>') : ""}
- ${s.tab === 1 && s.lesson === 7 && s.step >= 4 ? "" : ticket ? proj(ticket.baseline, purple, -12, '<rect x="-5" y="-5" width="10" height="10"/>') + proj(ticket.human, gold, 12, '<path d="M0 -7L7 0L0 7L-7 0Z"/>') : `<circle cx="${x(5)}" cy="142" r="16" stroke="${purple}" stroke-dasharray="4 3" fill="#292448"/>` + label(x(5), 147, "?", purple)}
+ ${rolling || live || (s.tab === 1 && s.lesson === 7 && s.step >= 4) ? "" : ticket ? proj(ticket.baseline, purple, -12, '<rect x="-5" y="-5" width="10" height="10"/>') + proj(ticket.human, gold, 12, '<path d="M0 -7L7 0L0 7L-7 0Z"/>') : `<circle cx="${x(5)}" cy="142" r="16" stroke="${purple}" stroke-dasharray="4 3" fill="#292448"/>` + label(x(5), 147, "?", purple)}
  ${result ? proj(result.actual, green, 0, '<circle r="6"/>') : ""}
  ${[0, 1, 2, 3, 4, 5].map((i) => label(x(i), 277, i === 5 ? "Next" : "Day " + (i + 1 + offset), i === 5 ? purple : undefined)).join("")}</svg>
  ${h.map((v, i) => btn("pt" + i, "", "point", `style="left:${(100 * x(i)) / W}%;top:${(100 * y(v)) / 292}%" aria-label="Day ${i + 1 + offset}, ${v} degrees, index ${i}" aria-pressed="${selected === i}"`)).join("")}</div>`;
@@ -114,9 +152,10 @@ function lab() {
  <div class="toolbar"><div class="switch">${["Competition", "Explore"].map((m, i) => btn("mode" + i, m, i === free ? "active" : "", `aria-pressed="${i === free}"`)).join("")}</div>
  <div class="row"><strong>${free ? "Unscored" : "Round " + String(offset + 1).padStart(2, "0")}</strong>${btn("reset", icon("reset"), "quiet", 'aria-label="Reset experiment" title="Reset experiment"')}</div></div>
  <div class="grid"><section><div class="row spread"><h2>Temperature history</h2><span class="badge">°C</span></div>
- <div class="legend"><span>● Observed</span><span>◆ You</span><span>■ Last</span>${t?.mean != null ? '<span class="pink">▲ Mean</span>' : ""}${r ? "<span>✓ Actual</span>" : ""}</div>
+ <div class="legend"><span>● Observed</span><span>◆ You</span><span>■ Last</span>${t?.mean != null ? '<span class="pink">▲ Mean</span>' : ""}${t?.simple != null ? '<span class="moving">✚ Moving</span><span class="weighted">▼ Weighted</span>' : ""}${r ? "<span class='actual'>✓ Actual</span>" : ""}</div>
  ${chart(h, t, r, offset)}
  <div class="readout" aria-live="polite">Day ${selected + 1 + offset} &nbsp; · &nbsp; ${num(h[selected])}°C <code>[${selected}] or [${selected - 5}]</code></div>
+ ${!t || t.simple != null ? `<div class="windowInfo"><strong>Three-day forecasts</strong><p>✚ Moving averages ${h.slice(-3).map(num).join(", ")}°C equally. ▼ Weighted gives those days 1, 2 and 3 votes, newest last.</p>${btn("windows", "Moving windows →")}</div>` : ""}
  ${free ? `<p>Change any day to start a new trial. Values run from −100 to 100°C.</p><div class="days">${h.map((v, i) => `<label>Day ${i + 1}<input type="number" step="any" value="${v}" id="d${i}"></label>`).join("")}</div>${btn("edit", "Apply readings")}` : ""}</section>
  <section class="panel"><h2>${icon("target")} ${r ? "Round results" : t ? "Forecast locked" : "Your forecast"}</h2>
  ${
@@ -131,7 +170,7 @@ function lab() {
    .join("")}
  <p>Distance ignores direction. Closest wins. One result can be luck.</p>${btn("next", free ? "Try again" : "Next round →", "primary")}`
      : t
-       ? `<p>◆ Your prediction</p><div class="big">${t.human}°C</div><p>■ Last · ${num(t.baseline)}°C</p>${t.mean != null ? `<p>▲ Mean · ${num(t.mean)}°C</p>` : ""}<p>All forecasts are saved. Reveal what the station actually measured.</p>${btn("reveal", "Reveal outcome →", "primary")}`
+       ? `<p>◆ Your prediction</p><div class="big">${t.human}°C</div><p>■ Last · ${num(t.baseline)}°C</p>${t.mean != null ? `<p>▲ Mean · ${num(t.mean)}°C</p>` : ""}${t.simple != null ? `<p>✚ Moving · ${num(t.simple)}°C<br>▼ Weighted · ${num(t.weighted)}°C</p>` : ""}<p>All forecasts are saved. Reveal what the station actually measured.</p>${btn("reveal", "Reveal outcome →", "primary")}`
        : `<p>What temperature do you expect on day ${offset + 6}?</p>
  <div class="stepper">${btn("minus", "−", "", 'aria-label="Decrease temperature"')}<label><input id="guess" type="number" min="-100" max="100" step="any" aria-label="Your prediction in Celsius" value="${h[4]}">°C</label>${btn("plus", "+", "", 'aria-label="Increase temperature"')}</div>
  ${btn("submit", free ? "Try forecast →" : icon("lock") + " Lock prediction", "primary")}
@@ -142,15 +181,21 @@ function lab() {
  <details><summary>How to play · ${mode}</summary><p>A forecast is a guess about a future measurement. Live browser calculation with fictional data. Read left to right, oldest to newest. Tap a dot to see its list positions. In competition, you and the rules see the same five days. The question mark conceals tomorrow. Reset replays the same fictional weather, so remembered answers give you an advantage. Explore uses a separate, fixed cooling example.</p></details>
  ${!free && n ? results(rs) : ""}`;
 }
-const labels = { human: "◆ You", baseline: "■ Last", mean: "▲ Mean" };
-const competitors = (r) =>
-  r.mean == null ? ["human", "baseline"] : Object.keys(labels);
+const labels = {
+  human: "◆ You",
+  baseline: "■ Last",
+  mean: "▲ Mean",
+  simple: "✚ Moving",
+  weighted: "▼ Weighted",
+};
+const competitors = (r) => Object.keys(labels).filter((k) => r[k] != null);
 function results(rs) {
-  const current = rs.filter((r) => r.mean != null),
+  const current = rs.filter((r) => r.mean != null && r.simple == null),
     legacy = rs.filter((r) => r.mean == null);
   return [
     [legacy, "M1"],
     [current, "M2"],
+    [rs.filter((r) => r.simple != null), "M3"],
   ]
     .map(([rows, title]) => {
       if (!rows.length) return "";
@@ -158,7 +203,19 @@ function results(rs) {
         (a, b) => score(rows, a) - score(rows, b),
       );
       return `<details open><summary>${title} · ${rows.length} scored</summary><p>Average distance in °C, lowest first. Add each miss and divide by rounds. Equal distances tie. Scores use unrounded values.</p>${keys.map((k) => `<div class="row spread">${labels[k]}<strong>${num(score(rows, k))}°C</strong></div>`).join("")}
- <table><tr><th>Round</th><th>You</th><th>Last</th><th>Mean</th><th>Actual</th></tr>${rows.map((r, i) => `<tr><td>${i + 1 + (title === "M2" ? legacy.length : 0)}</td><td>${num(r.human)}</td><td>${num(r.baseline)}</td><td>${r.mean == null ? "—" : num(r.mean)}</td><td>${num(r.actual)}</td></tr>`).join("")}</table></details>`;
+ ${rows
+   .map(
+     (r) =>
+       `<details><summary>Round ${rs.indexOf(r) + 1} · Actual ${num(r.actual)}°C</summary>${competitors(
+         r,
+       )
+         .map(
+           (k) =>
+             `<p>${labels[k]} · ${num(r[k])}°C · off by ${num(miss(r, k))}°C</p>`,
+         )
+         .join("")}</details>`,
+   )
+   .join("")}</details>`;
     })
     .join("");
 }
@@ -170,6 +227,7 @@ const names = [
   "Write your own forecast",
   "Transfer to robotics",
   ...topics,
+  ...titles,
 ];
 const lessons = [
   [
@@ -193,6 +251,7 @@ const lessons = [
 ];
 lessons[7] = explanations[0];
 lessons[8] = explanations[1];
+Object.assign(lessons, guidance);
 function studio() {
   const l = s.lesson,
     i = s.step,
@@ -211,27 +270,31 @@ function studio() {
  ${
    f
      ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12 · STEP ${i} / ${f.length}</b><p>${lessons[l][0]}</p>
- <div class="program">${f.map((u, k) => `<code class="${i === k + 1 ? "on" : ""}">${k + 1}  ${u.line}</code>`).join("")}</div>
+ <div class="program">${(l === 13 ? f.slice(0, 5) : f).map((u, k) => `<code class="${(a?.number ?? i) === k + 1 ? "on" : ""}">${k + 1}  ${u.line}</code>`).join("")}</div>
  <div class="row controls">${btn("restart", icon("reset"), "", 'aria-label="Restart"')}${btn("back", "Back", "", i ? "" : "disabled")}${btn("play", timer ? "Pause" : "Play")}${btn("step", "Step →", "primary", i === f.length ? "disabled" : "")}<select id="speed" aria-label="Playback speed">${[2600, 1300, 650].map((v) => `<option value="${v}" ${speed === v ? "selected" : ""}>${1300 / v}×</option>`).join("")}</select></div>
- <p aria-live="polite">${i ? lessons[l][i] : "Predict what line 1 will store, then press Step."}</p>
- <h3>Variables now</h3>${cells(a)}<p>Output · ${a?.output || "Nothing printed"}</p><details><summary>Previous variables & history</summary>${cells(prev)}${f
+ <p aria-live="polite">${i ? (l === 13 ? loopText(a, i === f.length) : lessons[l][i]) : "Predict what line 1 will store, then press Step."}</p>
+ <h3>Variables now</h3>${cells(a)}<p>Output · <code>${a?.output || "Nothing printed"}</code></p><details><summary>Previous variables & history</summary>${cells(prev)}${f
    .slice(0, i)
    .map((u) => "<p>" + u.line + " → " + cells(u) + u.output + "</p>")
    .join("")}</details></section>
- <section>${l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
-     : l >= 6
-       ? activity(s, btn, esc, feedback)
-       : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <section>${l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
+     : l === 12
+       ? windowLab(s, chart, btn, feedback, selected)
+       : l >= 15
+         ? challenge(s, btn, esc, feedback)
+         : l >= 6
+           ? activity(s, btn, esc, feedback)
+           : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
  <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
  <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
  <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
  ${btn("check", "Check structure", "primary")}<p role="status">${esc(feedback)}</p><p>Static review only. No Python runs here. Other valid styles may fall outside this exercise.</p></section>`
  }
- <div class="row spread">${btn("earlier", "← Previous", "", l ? "" : "disabled")}${btn("later", l === 10 ? "View progress" : "Next lesson →")}</div>`;
+ <div class="row spread">${btn("earlier", "← Previous", "", l ? "" : "disabled")}${btn("later", l === names.length - 1 ? "View progress" : "Next lesson →")}</div>`;
 }
 function progress() {
   return `<h1>Progress</h1><section><h2>Learning record</h2><p>Resume lesson ${s.lesson + 1} · ${names[s.lesson]}</p>${btn("resume", "Resume Python →", "primary")}
- <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => a.task === 6 && a.note !== "Viewed").length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
+ <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => a.task === 6 && a.note !== "Viewed").length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
  <p>All three competency levels remain 0 (unassessed here). Scores and structural checks alone cannot prove independent skill.</p>
  <details><summary>Activity & attempts (${s.attempts.length})</summary>${s.attempts
    .slice()
@@ -271,7 +334,7 @@ function pause() {
 }
 function advance(i) {
   s.step = i;
-  selected = s.lesson === 1 && i >= 2 ? 0 : 4;
+  selected = s.lesson === 1 && i >= 2 ? 0 : rollingOrigin();
   if (i === traces[s.lesson].length) {
     pause();
     s.attempts.push({
@@ -309,13 +372,13 @@ document.addEventListener("click", (e) => {
     feedback = "";
     if (id === "resume") {
       s.tab = 1;
-      selected = s.lesson === 1 && s.step >= 2 ? 0 : 4;
+      selected = s.lesson === 1 && s.step >= 2 ? 0 : rollingOrigin();
       window.scrollTo(0, 0);
       s.attempts.push({ task: s.lesson, source: "", note: "Viewed" });
     }
     if (id.startsWith("tab")) {
       s.tab = n;
-      selected = s.lesson === 1 && s.step >= 2 && n === 1 ? 0 : 4;
+      selected = s.lesson === 1 && s.step >= 2 && n === 1 ? 0 : rollingOrigin();
       if (n === 1)
         s.attempts.push({ task: s.lesson, source: "", note: "Viewed" });
       window.scrollTo(0, 0);
@@ -324,7 +387,39 @@ document.addEventListener("click", (e) => {
       s.mode = n;
       selected = 4;
     }
+    if (id.startsWith("size")) {
+      try {
+        feedback = adjust(s, "size", n);
+      } catch (e) {
+        feedback = e.message;
+      }
+    }
     switch (id) {
+      case "windows":
+        s.tab = 1;
+        lesson(11);
+        window.scrollTo(0, 0);
+        break;
+      case "defaults":
+        Object.assign(s.windows, { size: 3, weights: [1, 1, 1, 2, 3] });
+        break;
+      case "indent": {
+        const el = $("#solution"),
+          pos = el.selectionStart;
+        const start = el.value.lastIndexOf("\n", pos - 1) + 1;
+        el.setRangeText("    ", start, start, "end");
+        el.setSelectionRange(pos + 4, pos + 4);
+        el.focus();
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        return;
+      }
+      case "judge": {
+        const j = s.lesson - 15,
+          source = s.windows.drafts[j];
+        feedback = reviewWindow(source, j);
+        s.attempts.push({ task: s.lesson, source, note: feedback });
+        break;
+      }
       case "plus":
       case "minus":
         $("#guess").value = num(
@@ -386,7 +481,7 @@ document.addEventListener("click", (e) => {
         break;
       case "later":
       case "earlier":
-        if (s.lesson === 10 && id === "later") s.tab = 2;
+        if (s.lesson === names.length - 1 && id === "later") s.tab = 2;
         else lesson(s.lesson + (id === "later" ? 1 : -1));
         window.scrollTo(0, 0);
         break;
@@ -435,7 +530,7 @@ document.addEventListener("click", (e) => {
       }
       case "export": {
         const link = document.createElement("a");
-        link.download = "oracle-v2.json";
+        link.download = "oracle-v3.json";
         link.href = URL.createObjectURL(
           new Blob([JSON.stringify(s)], { type: "application/json" }),
         );
@@ -452,6 +547,12 @@ document.addEventListener("click", (e) => {
   }
 });
 app.oninput = (e) => {
+  if (e.target.id === "solution") {
+    s.windows.drafts[s.lesson - 15] = e.target.value;
+    $("[role=status]").textContent = "";
+    save();
+    return;
+  }
   if (/^p[0-5]$/.test(e.target.id)) {
     const el = e.target;
     s.practice[+el.id[1]] = el.value;
@@ -483,6 +584,16 @@ app.oninput = (e) => {
 };
 app.onchange = async (e) => {
   const el = e.target;
+  if (el.id.startsWith("weight")) {
+    try {
+      feedback = adjust(s, Number(el.id.at(-1)), +el.value);
+    } catch (e) {
+      feedback = e.message;
+    }
+    render();
+    $("#" + el.id).focus();
+    return;
+  }
   if (el.id === "lessons") {
     pause();
     feedback = "";
@@ -507,7 +618,7 @@ app.onchange = async (e) => {
       }
     } catch {
       $("[role=alert]").textContent =
-        "Cannot read this Oracle v1 or v2 file. Progress unchanged.";
+        "Cannot read this Oracle v1, v2 or v3 file. Progress unchanged.";
     }
   }
 };

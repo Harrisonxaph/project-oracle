@@ -1,7 +1,13 @@
+import traces from "./traces.js";
 export const history0 = [12, 14, 16, 18, 20];
 export const valid = (x) => Number.isFinite(x) && Math.abs(x) <= 100;
 export const start = () => ({
-  version: 2,
+  version: 3,
+  windows: {
+    size: 3,
+    weights: [1, 1, 1, 2, 3],
+    drafts: ["recent = temperatures[-3]", "", ""],
+  },
   shown: false,
   mode: 0,
   tab: 0,
@@ -30,10 +36,44 @@ export function mean(values) {
     throw Error("Supply at least one valid reading.");
   return values.reduce((total, x) => total + x, 0) / values.length;
 }
+export function moving(history, size, weights) {
+  if (
+    !Array.isArray(history) ||
+    !Number.isInteger(size) ||
+    size < 1 ||
+    size > history.length
+  )
+    throw Error(
+      "Choose a whole number from 1 to the available history length.",
+    );
+  const recent = history.slice(-size);
+  const simple = mean(recent);
+  if (
+    !Array.isArray(weights) ||
+    weights.length !== size ||
+    !Array.from(weights).every((w) => Number.isFinite(w) && w >= 0 && w <= 100)
+  )
+    throw Error("Use one weight per day, from 0 to 100.");
+  const divisor = weights.reduce((sum, w) => sum + w, 0);
+  if (!divisor)
+    throw Error(
+      "Give at least one day a positive weight. We cannot divide by zero.",
+    );
+  const total = recent.reduce((sum, v, i) => sum + v * weights[i], 0);
+  return { recent, simple, total, divisor, weighted: total / divisor };
+}
 export function lock(h, human) {
   if (!valid(human) || h.length !== 5 || !h.every(valid))
     throw Error("Use five readings and a forecast from −100 to 100.");
-  return { history: [...h], human, baseline: h.at(-1), mean: mean(h) };
+  const { simple, weighted } = moving(h, 3, [1, 2, 3]);
+  return {
+    history: [...h],
+    human,
+    baseline: h.at(-1),
+    mean: mean(h),
+    simple,
+    weighted,
+  };
 }
 // Called only at reveal. Neither competitor receives the generator.
 export function reveal(ticket, n) {
@@ -92,6 +132,10 @@ export function restore(raw) {
   function original(t, h) {
     const expected = lock(h, t.human);
     if (!Object.hasOwn(t, "mean")) delete expected.mean;
+    if (!Object.hasOwn(t, "simple")) {
+      delete expected.simple;
+      delete expected.weighted;
+    } else if (!Object.hasOwn(t, "mean")) throw Error();
     return expected;
   }
   if (s.version === 1) {
@@ -99,6 +143,22 @@ export function restore(raw) {
     s.version = 2;
     s.practice = start().practice;
   }
+  if (s.version === 2) {
+    if (s.lesson >= 11 || s.attempts.some((a) => a.task >= 11)) throw Error();
+    s.version = 3;
+    s.windows = start().windows;
+  }
+  const { size, weights, drafts } = s.windows;
+  if (
+    !Array.isArray(weights) ||
+    weights.length !== 5 ||
+    !weights.every((w) => Number.isInteger(w) && w >= 0 && w <= 9) ||
+    !Array.isArray(drafts) ||
+    drafts.length !== 3 ||
+    !drafts.every((d) => typeof d === "string")
+  )
+    throw Error();
+  moving(history0, size, weights.slice(-size));
   function check(rs) {
     let h = history0;
     for (const [i, r] of rs.entries()) {
@@ -110,17 +170,14 @@ export function restore(raw) {
   if (
     !Array.isArray(s.practice) ||
     !s.practice.slice(2, 4).every((x) => /^(?:[0-9]|[12][0-9]|30)$/.test(x)) ||
-    s.version !== 2 ||
+    s.version !== 3 ||
     s.practice.length !== 6 ||
     !s.practice.every((x) => typeof x === "string") ||
     typeof s.shown !== "boolean" ||
     (s.shown && (!s.rounds.length || s.locked)) ||
     !inRange(s.tab, 3) ||
-    !inRange(s.lesson, 11) ||
-    !inRange(
-      s.step,
-      s.lesson === 7 ? 6 : s.lesson === 8 ? 5 : s.lesson < 3 ? 4 : 1,
-    ) ||
+    !inRange(s.lesson, 18) ||
+    !inRange(s.step, (traces[s.lesson]?.length ?? 0) + 1) ||
     !inRange(s.mode, 2)
   )
     throw Error();
@@ -137,7 +194,7 @@ export function restore(raw) {
     !s.drafts.every((x) => typeof x === "string") ||
     !s.attempts.every(
       (a) =>
-        inRange(a.task, 11) &&
+        inRange(a.task, 18) &&
         typeof a.source === "string" &&
         typeof a.note === "string",
     )

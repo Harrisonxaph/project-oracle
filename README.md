@@ -1,7 +1,7 @@
 # Project Oracle
 Interactive AI Forecasting and Prediction Laboratory · AI Engineering Academy · Build 06 · Catalogue 12
 
-Predict tomorrow at a fictional weather station. Compare your forecast with the latest reading and the five-day historical mean. Step through the Python that selects the last item and try writing it yourself.
+Predict tomorrow at a fictional weather station. Compare your forecast with the latest reading, five-day mean and two three-day averages. Step through the Python that selects the last item and try writing it yourself.
 
 ![Forecast lab](evidence/desktop.jpg)
 [Phone](evidence/phone.jpg) · [Python studio](evidence/studio.jpg)
@@ -10,7 +10,7 @@ Predict tomorrow at a fictional weather station. Compare your forecast with the 
 Serve this folder with `python -m http.server 8050 --bind 127.0.0.1` and visit http://127.0.0.1:8050/. Any static HTTPS host including Vercel can serve the root as-is without a build. On a phone visit the hosted root once online, allow the service worker to install and reload before going offline. No account or Python installation needed for learners. File URLs and plain HTTP LAN addresses lack reliable offline support.
 
 ## First three minutes
-1. Read the five dots left to right. Tap Day 5. Try 22°C, lock and reveal. Compare both distances from 21°C.
+1. Read the five dots left to right. Tap Day 5. Try 22°C, lock and reveal. Compare the distances from the observation.
 2. Open Python studio. Step through variables. Choose lesson 3 and watch the rightmost dot as the forecast is assigned.
 3. Try lesson 4, check the broken position, repair it and check again. Save a backup under Progress. Return for lessons 5 and 6 from memory.
 
@@ -20,3 +20,13 @@ Explore changes a separate set of readings. Reset archives completed competition
 Choose **Average laboratory** in the forecast panel or lesson 7 in Python studio. Share the five temperatures equally, then try three smaller numbers. Step through the recorded sum, count and division. In lesson 9 move the actual and predicted values independently. Try to make the error change sign without changing its distance. Finish by repairing a division and writing a robot speed forecast.
 
 [Manual exercise](evidence/average.jpg) · [Calculation trace](evidence/mean.jpg) · [Live error](evidence/error.jpg)
+
+## M3 · Moving windows
+Open **Moving windows** beneath the weather chart or choose lesson 12 in Python studio. The next seven lessons are independently selectable.
+
+1. Step through the three-day slice. Predict the result before the division.
+2. Change the window from three to two days. Compare simple and weighted results, then give one day zero votes. Practice controls leave competition settings unchanged.
+3. In **Roll through time**, stop at step 8. Identify which day dropped out and explain why the fifth observation is dimmed.
+4. Watch the weighted calculation, repair a missing colon, rebuild the loop, then transfer it to fictional football scores. Use **Indent line** on touch keyboards.
+
+[Phone lab](evidence/windows.jpg) · [Tablet loop](evidence/rolling.jpg) · [Competition](evidence/competition.jpg)

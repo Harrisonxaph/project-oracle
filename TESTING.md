@@ -1,7 +1,7 @@
 # Verification
 Use Python 3.12 and Node 24 from the project root. No CI or deployment is needed.
 
-1. Run `python record.py` then `git diff --exit-code traces.js`. Five trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3.
+1. Run `python record.py` then `git diff --exit-code traces.js`. Eight trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
 2. Run `node test.mjs`. Checks five-value ordering, bad inputs, baseline isolation, reproducible reveals across 100 rounds, scoring, import integrity and structural review.
 3. For development only install Playwright for Python (tested 1.62.0) with Chromium and WebKit and their platform dependencies. Run `python browser_test.py` on Linux. It launches temporary loopback HTTP servers, prefers system Chromium, saves screenshots under /tmp, closes each server and reloads through the service worker.
 
@@ -13,3 +13,8 @@ Run VoiceOver with Safari on real iPhone and iPad, large text, split view and bo
 
 ## M2 run
 Passed Python reference regeneration, Node model and review checks, and Chromium and WebKit at the same widths. Node covers empty inputs, signed values, precision, mean tampering and v1 migration with a completed and a pending round. Browser checks include the locked mean, sharing bars, manual feedback, five-step replay, float display, slider keyboard adjustment, repair, transfer, backup import and offline draft resume. Inspected phone and tablet screenshots. No physical devices or assistive technology sessions.
+
+## M3 run
+Regenerated trusted examples with Python 3.12. Confirmed the selected windows, intermediate total 54, count 3, quotient 18.0, rolling outputs 14.0, 16.0 and 18.0 and weighted result 112 / 6. Node checks cover invalid sizes and votes, equal inputs to both rules, prefix changes outside the window, tampering, v1/v2 pending ticket migration and first-line feedback.
+
+Chromium and WebKit passed the expanded browser suite including all existing widths, selected cells, five-day layout, zero vote rejection, change feedback, replay across reload, earlier origins, backward stepping, weighted output, repair, loop and transfer checks, JSON restore and server-offline draft recovery. Reviewed desktop competition, tablet loop and phone lab screenshots. No real-device or screen-reader run.

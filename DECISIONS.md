@@ -6,3 +6,6 @@
 
 ## M2
 Keep the same history boundary for both rules and preserve old results as a distinct cohort. Reuse variable-length recordings for the new examples. Separate recorded error steps from sliders so a learner can change inputs without misrepresenting Python execution.
+
+## M3
+Compare five entrants at identical forecast origins. Fix competition weights to avoid tuning after seeing outcomes. Keep votes attached to days when resizing practice windows. Preserve the last valid controls on a rejected change. Use recorded execution for repeated Python lines and a restricted structural rubric for reconstruction. No interpreter is shipped to the browser.

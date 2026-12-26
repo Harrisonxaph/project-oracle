@@ -7,3 +7,6 @@ Academy README review informed this flow. Newton previews steps, Refinery starts
 
 ## M2 · Two short sessions
 First redistribute the five readings without changing their sum. Calculate a three-day example, then pause before the quotient in the Python replay. Predict its type and check the variables. Next time, swap the direction of a miss, repair the missing division and transfer the rule to speeds measured over equal durations. Explain when a mean might lag a warming trend. Different durations would require a different calculation.
+
+## M3 · Three short sessions
+First slice a list, count backwards, redistribute votes and compare response to recent change. Next replay three evenings. Predict the next slice, inspect reassignment and compare the latest prediction to the last printed output. Finally remove and restore the colon, recreate the loop with four-space indentation and change both the data and width for football. Use two items and an open stop to remediate a single-index mistake.
