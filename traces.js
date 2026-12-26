@@ -6265,5 +6265,652 @@ export default [
       "output": "18.67",
       "statsmodels": "0.14.6"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "energy = [4, 6, 8, 6, 4]",
+      "values": {
+        "energy": [
+          4,
+          6,
+          8,
+          6,
+          4
+        ]
+      },
+      "types": {
+        "energy": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "stop = 3",
+      "values": {
+        "energy": [
+          4,
+          6,
+          8,
+          6,
+          4
+        ],
+        "stop": 3
+      },
+      "types": {
+        "energy": "list",
+        "stop": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "inputs = energy[stop - 3:stop]",
+      "values": {
+        "energy": [
+          4,
+          6,
+          8,
+          6,
+          4
+        ],
+        "stop": 3,
+        "inputs": [
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "energy": "list",
+        "stop": "int",
+        "inputs": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "target = energy[stop]",
+      "values": {
+        "energy": [
+          4,
+          6,
+          8,
+          6,
+          4
+        ],
+        "stop": 3,
+        "inputs": [
+          4,
+          6,
+          8
+        ],
+        "target": 6
+      },
+      "types": {
+        "energy": "list",
+        "stop": "int",
+        "inputs": "list",
+        "target": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(target)",
+      "values": {
+        "energy": [
+          4,
+          6,
+          8,
+          6,
+          4
+        ],
+        "stop": 3,
+        "inputs": [
+          4,
+          6,
+          8
+        ],
+        "target": 6
+      },
+      "types": {
+        "energy": "list",
+        "stop": "int",
+        "inputs": "list",
+        "target": "int"
+      },
+      "output": "6"
+    }
+  ],
+  [
+    {
+      "line": "import torch",
+      "values": {
+        "torch": "torch"
+      },
+      "types": {
+        "torch": "module"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "rows = [[4, 6, 8], [6, 8, 6]]",
+      "values": {
+        "torch": "torch",
+        "rows": [
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            8,
+            6
+          ]
+        ]
+      },
+      "types": {
+        "torch": "module",
+        "rows": "list"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "x = torch.tensor(rows)",
+      "values": {
+        "torch": "torch",
+        "rows": [
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            8,
+            6
+          ]
+        ],
+        "x": [
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            8,
+            6
+          ]
+        ]
+      },
+      "types": {
+        "torch": "module",
+        "rows": "list",
+        "x": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "batch = x.unsqueeze(-1)",
+      "values": {
+        "torch": "torch",
+        "rows": [
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            8,
+            6
+          ]
+        ],
+        "x": [
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            8,
+            6
+          ]
+        ],
+        "batch": [
+          [
+            [
+              4
+            ],
+            [
+              6
+            ],
+            [
+              8
+            ]
+          ],
+          [
+            [
+              6
+            ],
+            [
+              8
+            ],
+            [
+              6
+            ]
+          ]
+        ]
+      },
+      "types": {
+        "torch": "module",
+        "rows": "list",
+        "x": "Tensor",
+        "batch": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "print(batch.shape)",
+      "values": {
+        "torch": "torch",
+        "rows": [
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            8,
+            6
+          ]
+        ],
+        "x": [
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            6,
+            8,
+            6
+          ]
+        ],
+        "batch": [
+          [
+            [
+              4
+            ],
+            [
+              6
+            ],
+            [
+              8
+            ]
+          ],
+          [
+            [
+              6
+            ],
+            [
+              8
+            ],
+            [
+              6
+            ]
+          ]
+        ]
+      },
+      "types": {
+        "torch": "module",
+        "rows": "list",
+        "x": "Tensor",
+        "batch": "Tensor"
+      },
+      "output": "torch.Size([2, 3, 1])",
+      "torch": "2.8.0+cpu"
+    }
+  ],
+  [
+    {
+      "line": "inputs = [4, 6]",
+      "values": {
+        "inputs": [
+          4,
+          6
+        ]
+      },
+      "types": {
+        "inputs": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "first = inputs[0] * 0.25",
+      "values": {
+        "inputs": [
+          4,
+          6
+        ],
+        "first": 1.0
+      },
+      "types": {
+        "inputs": "list",
+        "first": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "second = inputs[1] * 0.5",
+      "values": {
+        "inputs": [
+          4,
+          6
+        ],
+        "first": 1.0,
+        "second": 3.0
+      },
+      "types": {
+        "inputs": "list",
+        "first": "float",
+        "second": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "bias = 1",
+      "values": {
+        "inputs": [
+          4,
+          6
+        ],
+        "first": 1.0,
+        "second": 3.0,
+        "bias": 1
+      },
+      "types": {
+        "inputs": "list",
+        "first": "float",
+        "second": "float",
+        "bias": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = first + second + bias",
+      "values": {
+        "inputs": [
+          4,
+          6
+        ],
+        "first": 1.0,
+        "second": 3.0,
+        "bias": 1,
+        "prediction": 5.0
+      },
+      "types": {
+        "inputs": "list",
+        "first": "float",
+        "second": "float",
+        "bias": "int",
+        "prediction": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "inputs": [
+          4,
+          6
+        ],
+        "first": 1.0,
+        "second": 3.0,
+        "bias": 1,
+        "prediction": 5.0
+      },
+      "types": {
+        "inputs": "list",
+        "first": "float",
+        "second": "float",
+        "bias": "int",
+        "prediction": "float"
+      },
+      "output": "5.0"
+    }
+  ],
+  [
+    {
+      "line": "import torch",
+      "values": {
+        "torch": "torch"
+      },
+      "types": {
+        "torch": "module"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "weight = torch.tensor(1.0, requires_grad=True)",
+      "values": {
+        "torch": "torch",
+        "weight": 1.0
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "opt = torch.optim.SGD([weight], lr=0.1)",
+      "values": {
+        "torch": "torch",
+        "weight": 1.0,
+        "opt": {
+          "learning_rate": 0.1
+        }
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor",
+        "opt": "SGD"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "prediction = weight * 2",
+      "values": {
+        "torch": "torch",
+        "weight": 1.0,
+        "opt": {
+          "learning_rate": 0.1
+        },
+        "prediction": 2.0
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor",
+        "opt": "SGD",
+        "prediction": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "loss = (prediction - 4) ** 2",
+      "values": {
+        "torch": "torch",
+        "weight": 1.0,
+        "opt": {
+          "learning_rate": 0.1
+        },
+        "prediction": 2.0,
+        "loss": 4.0
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor",
+        "opt": "SGD",
+        "prediction": "Tensor",
+        "loss": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "opt.zero_grad()",
+      "values": {
+        "torch": "torch",
+        "weight": 1.0,
+        "opt": {
+          "learning_rate": 0.1
+        },
+        "prediction": 2.0,
+        "loss": 4.0
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor",
+        "opt": "SGD",
+        "prediction": "Tensor",
+        "loss": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "loss.backward()",
+      "values": {
+        "torch": "torch",
+        "weight": 1.0,
+        "weight.grad": -8.0,
+        "opt": {
+          "learning_rate": 0.1
+        },
+        "prediction": 2.0,
+        "loss": 4.0
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor",
+        "weight.grad": "Tensor",
+        "opt": "SGD",
+        "prediction": "Tensor",
+        "loss": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "opt.step()",
+      "values": {
+        "torch": "torch",
+        "weight": 1.7999999523162842,
+        "weight.grad": -8.0,
+        "opt": {
+          "learning_rate": 0.1
+        },
+        "prediction": 2.0,
+        "loss": 4.0
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor",
+        "weight.grad": "Tensor",
+        "opt": "SGD",
+        "prediction": "Tensor",
+        "loss": "Tensor"
+      },
+      "output": "",
+      "torch": "2.8.0+cpu"
+    },
+    {
+      "line": "print(round(weight.item(), 2))",
+      "values": {
+        "torch": "torch",
+        "weight": 1.7999999523162842,
+        "weight.grad": -8.0,
+        "opt": {
+          "learning_rate": 0.1
+        },
+        "prediction": 2.0,
+        "loss": 4.0
+      },
+      "types": {
+        "torch": "module",
+        "weight": "Tensor",
+        "weight.grad": "Tensor",
+        "opt": "SGD",
+        "prediction": "Tensor",
+        "loss": "Tensor"
+      },
+      "output": "1.8",
+      "torch": "2.8.0+cpu"
+    }
+  ],
+  [
+    {
+      "line": "state = 0",
+      "values": {
+        "state": 0
+      },
+      "types": {
+        "state": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "state = 0.5 * state + 4",
+      "values": {
+        "state": 4.0
+      },
+      "types": {
+        "state": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "state = 0.5 * state + 6",
+      "values": {
+        "state": 8.0
+      },
+      "types": {
+        "state": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "state = 0.5 * state + 8",
+      "values": {
+        "state": 12.0
+      },
+      "types": {
+        "state": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(state)",
+      "values": {
+        "state": 12.0
+      },
+      "types": {
+        "state": "float"
+      },
+      "output": "12.0"
+    }
   ]
 ]

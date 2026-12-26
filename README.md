@@ -104,3 +104,10 @@ Start at Python studio lesson 81. Move halfway from 10°C towards 14°C, turn le
 In Temperature Patterns, compare the lag plots for temperatures and changes. Try a higher smoothing weight, reveal tomorrow and inspect the next forecast. Compare all four methods over the same eight days. Try constant readings to see why some calculations are unavailable. Lessons 86–88 cover repair, independent implementation and altitude transfer.
 
 [Phone station](evidence/stat-lab.jpg) · [ARIMA replay](evidence/arima.jpg) · [Differenced series](evidence/stat-diff.jpg)
+
+## M13 · Neural forecasting
+Begin at Python studio lesson 89. Turn three hourly rover readings into one training example. Inspect how two examples form a tensor, calculate a weighted sum and watch PyTorch adjust one weight. Trace a simple memory before comparing recurrent models.
+
+Open Rover Energy. Step once at learning rate 0.1. Try 0.01 and cancel or reset the ten-step exercise. Move the recorded training slider and inspect the first held-out forecast. Does the small change in average error justify the extra parameters? Lessons 95–97 cover window repair, independent loss calculation and sensor transfer.
+
+[Phone lab](evidence/rover.jpg) · [Gradient replay](evidence/gradient.jpg) · [Held-out comparison](evidence/rover-test.jpg)

@@ -394,4 +394,16 @@ if __name__ == "__main__":
     assert [t[-1]["output"] for t in (smoothing, difference, lag)] == ["12.0","[2, -1]","[2, 4]"]
     traces.extend([None]*4 + [smoothing, difference, lag, arima_trace()])
     assert len(traces)==84
+    from neural import tensor_traces
+    shape, update = tensor_traces()
+    window = record(["energy = [4, 6, 8, 6, 4]", "stop = 3",
+                     "inputs = energy[stop - 3:stop]", "target = energy[stop]", "print(target)"])
+    weighted = record(["inputs = [4, 6]", "first = inputs[0] * 0.25",
+                       "second = inputs[1] * 0.5", "bias = 1", "prediction = first + second + bias",
+                       "print(prediction)"])
+    recurrent = record(["state = 0", "state = 0.5 * state + 4",
+                        "state = 0.5 * state + 6", "state = 0.5 * state + 8", "print(state)"])
+    assert [t[-1]["output"] for t in (window, weighted, recurrent)] == ["6", "5.0", "12.0"]
+    traces.extend([None]*4 + [window, shape, weighted, update, recurrent])
+    assert len(traces)==93
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

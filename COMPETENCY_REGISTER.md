@@ -32,3 +32,5 @@ M10 records three draft histories for cutoff repair, independent row constructio
 M11 records three code tasks separately from validation depth history. A winning model or recognised code structure alone does not demonstrate independent coding. Ask learners to explain why an outcome can train a correction on an earlier day but cannot correct a live forecast for that same day.
 
 M12 records three structural tasks and four guided traces. Ask learners to explain the sign of a negative change and why adding a level twice is wrong. Choosing a low-error weight does not establish Python competency.
+
+M13 stores guided replays and three structural task histories separately from optimisation controls. Ask the learner to draw the final training window, explain each tensor axis and justify the update sign. A small loss alone provides no evidence of coding proficiency.

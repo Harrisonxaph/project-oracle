@@ -38,3 +38,6 @@ Predict a sale branch, average three trees and apply one signed training correct
 
 ## Lessons 81–88
 Smooth one reading, calculate adjacent differences and align two shifted slices. Read lag pairs and discuss stability before fitting a small ARIMA model. Switch between levels and changes in the lab. Diagnose a reversed subtraction, reconstruct smoothing independently and apply a signed change to altitude.
+
+## Lessons 89–97
+Build a window, add a feature axis, weight two readings and trace an optimiser update. Explain finite tensor precision. Carry one linear state through three inputs before contrasting tanh recurrence and LSTM gates. Compare costs and held-out errors. Repair a leaking window, independently square a miss and transfer the update rule to a sensor.
