@@ -37,3 +37,6 @@ Thirty-two fictional hourly watt-hour totals in neural.py follow an approximate 
 
 ## Market Simulator
 A fictional index starts from a level of 100 plus a fresh integer noise draw between −6 and +6 each day. Xorshift32 seeds 42, 17 and 91 give 61 reproducible readings. The drift scenario adds one point on days 42–43, two on days 44–45 and so on. The first 41 observations and all noise draws remain paired. Monte Carlo sampling uses a separate deterministic stream. No external feed, assets, recommendations or trading connection.
+
+## M15 daily series
+Harbour orders and Ridge temperature each provide 56 synthetic daily readings. For local files use an unquoted date,value header and 42–365 consecutive ascending YYYY-MM-DD rows up to 32 KiB. Magnitudes may reach one million. Zero is observed. Only training values after the first may be blank. Carry the latest value forward or use the mean of up to three prior prepared readings. Both can hide variation. Record which you used.

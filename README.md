@@ -118,3 +118,8 @@ Start at Python studio lesson 98. Calculate the median, spread and a signed miss
 Open Market Simulator. Keep seed 42 and the 80% target. Reveal one day, then all 20. Compare coverage with mean width. Add upward drift and repeat. Which method misses more often? Inspect a five-day Monte Carlo path and explain why it might be misleading. Lessons 104–106 offer repair, independent implementation and weather transfer. The fictional index is disconnected from trading and uses no real prices.
 
 [Phone simulator](evidence/market.jpg) · [Quartiles](evidence/interval.jpg) · [Drift experiment](evidence/drift.jpg)
+
+## Independent Project · M15
+Open Forecast lab → Independent Project. Try Harbour orders first. Describe what you want to predict and how many days ahead. Compare a three-day average with the same weekday last week. Which does better on a busy day? Check the individual misses before choosing a rule. Freeze the choice, explain the final errors and download your report.
+
+Lessons 107–108 support the project. Python drafts stay local for review. The live charts score built-in JavaScript rules. Use synthetic data for practice and keep personal reports and backups private. See [CSV requirements](DATASET_SPEC.md) and [release evidence](RELEASE_REVIEW.md).

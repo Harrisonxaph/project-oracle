@@ -422,4 +422,11 @@ if __name__ == "__main__":
         "4", "2.0", "10", "4", "0.75"]
     traces.extend([None]*4 + [median,variance,residual,interval,coverage])
     assert len(traces)==102
+    audit = record(["orders = [4, 6, 8, 3, 7]", "stop = 3", "horizon = 2",
+                    "past = orders[:stop]", "baseline = past[-1]",
+                    "target = stop + horizon - 1", "miss = abs(orders[target] - baseline)",
+                    "print(miss)"])
+    assert audit[-1]["output"] == "1"
+    traces.extend([None]*4 + [audit])
+    assert len(traces)==107
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

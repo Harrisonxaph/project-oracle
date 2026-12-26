@@ -7507,5 +7507,213 @@ export default [
       },
       "output": "0.75"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "orders = [4, 6, 8, 3, 7]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ]
+      },
+      "types": {
+        "orders": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "stop = 3",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ],
+        "stop": 3
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "horizon = 2",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ],
+        "stop": 3,
+        "horizon": 2
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "past = orders[:stop]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ],
+        "stop": 3,
+        "horizon": 2,
+        "past": [
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "past": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "baseline = past[-1]",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ],
+        "stop": 3,
+        "horizon": 2,
+        "past": [
+          4,
+          6,
+          8
+        ],
+        "baseline": 8
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "past": "list",
+        "baseline": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "target = stop + horizon - 1",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ],
+        "stop": 3,
+        "horizon": 2,
+        "past": [
+          4,
+          6,
+          8
+        ],
+        "baseline": 8,
+        "target": 4
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "past": "list",
+        "baseline": "int",
+        "target": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "miss = abs(orders[target] - baseline)",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ],
+        "stop": 3,
+        "horizon": 2,
+        "past": [
+          4,
+          6,
+          8
+        ],
+        "baseline": 8,
+        "target": 4,
+        "miss": 1
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "past": "list",
+        "baseline": "int",
+        "target": "int",
+        "miss": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(miss)",
+      "values": {
+        "orders": [
+          4,
+          6,
+          8,
+          3,
+          7
+        ],
+        "stop": 3,
+        "horizon": 2,
+        "past": [
+          4,
+          6,
+          8
+        ],
+        "baseline": 8,
+        "target": 4,
+        "miss": 1
+      },
+      "types": {
+        "orders": "list",
+        "stop": "int",
+        "horizon": "int",
+        "past": "list",
+        "baseline": "int",
+        "target": "int",
+        "miss": "int"
+      },
+      "output": "1"
+    }
   ]
 ]

@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 14);
+assert.equal(upgraded.version, 15);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 14);
+assert.equal(v3.version, 15);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 14);
+assert.equal(migrated.version, 15);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 14);
+assert.equal(fifth.version, 15);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 14);
+assert.equal(sixth.version, 15);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -816,3 +816,119 @@ import { riskReview } from "./market.js";
   assert.throws(() => restore(JSON.stringify(migrated)));
 }
 console.log("M14 uncertainty checks passed");
+import {
+  parseSeries,
+  project,
+  estimate,
+  prepare,
+  advanceProject,
+  evaluateProject,
+  reportProject,
+  markReplays,
+  validateWork,
+  initialWork,
+  fields,
+} from "./engineer.js";
+{
+  const dates = Array.from({ length: 42 }, (_, i) =>
+    new Date(Date.UTC(2024, 1, 1 + i)).toISOString().slice(0, 10),
+  );
+  const csv =
+    "date,value\n" +
+    dates.map((d, i) => d + "," + (i === 3 ? "" : i)).join("\n");
+  const rows = parseSeries("\uFEFF" + csv.replaceAll("\n", "\r\n"));
+  assert.equal(rows[28][0], "2024-02-29");
+  assert.equal(rows[0][1], 0);
+  assert.equal(rows[3][1], null);
+  assert.equal(prepare(rows, 0)[3], 2);
+  assert.equal(prepare(rows, 1)[3], 1);
+  for (const bad of [
+    "date,value",
+    csv.replace("date", "bad"),
+    csv.replace(dates[1], dates[0]),
+    csv.replace(dates[28], "2024-02-30"),
+    csv.replace(",0\n", ",\n"),
+    csv.replace(",41", ","),
+    csv.replace(",40", ",NaN"),
+    csv.replace(",39", ",=NOW()"),
+    csv.replace(",38", ",1,2"),
+    csv.replace(",37", ",1000001"),
+    csv.repeat(200),
+  ])
+    assert.throws(() => parseSeries(bad));
+  const seq = [1, 2, 3, 4, 5, 6, 7];
+  assert.equal(estimate(seq, 2, 3), 9);
+  assert.equal(estimate(seq, 3, 2), 3);
+  assert.equal(estimate(seq, 2, 0), 6);
+  assert.equal(estimate(seq, 1, 1), 4);
+  for (const horizon of [1, 2, 3])
+    for (const first of [0, 1, 2, 3])
+      for (const baseline of [0, 1])
+        for (const prep of [0, 1]) {
+          const p = { ...project(2, rows), horizon, first, baseline, prep };
+          assert.throws(() => evaluateProject(p, 0, true));
+          assert.throws(() => reportProject(p));
+          const v = evaluateProject(p, 0);
+          const changed = {
+            ...p,
+            rows: p.rows.map(([d, x], i) => [d, i >= 32 ? -999 : x]),
+          };
+          assert.deepEqual(evaluateProject(changed, 0), v);
+          p.stage = 3;
+          assert.throws(() => evaluateProject(p, 1, true));
+          for (const test of [false, true]) {
+            const result = evaluateProject(p, 0, test);
+            assert.equal(result.rows.length, 11 - horizon);
+            const start = test ? 32 : 22;
+            for (const [j, row] of result.rows.entries()) {
+              const cutoff = start + j;
+              assert.equal(row.origin, dates[cutoff - 1]);
+              assert.equal(row.target, dates[cutoff + horizon - 1]);
+              const future = {
+                ...p,
+                rows: p.rows.map(([d, x], i) => [d, i >= cutoff ? 999 : x]),
+              };
+              const perturbed = evaluateProject(future, 0, test).rows[j];
+              assert.equal(perturbed.forecast, row.forecast);
+              assert.equal(perturbed.baseline, row.baseline);
+            }
+          }
+        }
+  const p = project(0);
+  assert.throws(() => advanceProject(p));
+  for (const k of fields) p[k] = "Independent evidence";
+  advanceProject(p);
+  p.second = p.first;
+  assert.throws(() => advanceProject(p));
+  p.second = 2;
+  p.horizon = 2;
+  p.winner = 1;
+  advanceProject(p);
+  advanceProject(p);
+  advanceProject(p);
+  const report = reportProject(p);
+  assert.equal(report.final.rows.length, 9);
+  assert.equal(report.attempts[0].baselineMae, report.attempts[1].baselineMae);
+  assert.equal(report.selectedAttempt, 2);
+  assert.equal(report.learner.code, p.code);
+  const work = {
+    active: 1,
+    projects: [p, project(0), project(1), project(2, rows)],
+  };
+  markReplays(work);
+  assert.equal(work.projects[1].replay, true);
+  assert.equal(work.projects[2].replay, false);
+  validateWork(work);
+  const old = start();
+  old.version = 14;
+  delete old.work;
+  const migrated = restore(JSON.stringify(old));
+  assert.deepEqual(migrated.work, initialWork());
+  migrated.work = work;
+  migrated.station = 9;
+  assert.deepEqual(restore(JSON.stringify(migrated)), migrated);
+  p.rows[0][1] = 1000;
+  assert.throws(() => restore(JSON.stringify(migrated)));
+  assert.equal(traces[106].at(-1).output, "1");
+}
+console.log("M15 independent project checks passed");

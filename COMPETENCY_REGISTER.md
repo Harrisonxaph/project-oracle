@@ -36,3 +36,6 @@ M12 records three structural tasks and four guided traces. Ask learners to expla
 M13 stores guided replays and three structural task histories separately from optimisation controls. Ask the learner to draw the final training window, explain each tensor axis and justify the update sign. A small loss alone provides no evidence of coding proficiency.
 
 M14 records five guided replays and three code task histories. Ask why the residual sign matters and how a very wide interval could achieve perfect coverage while giving limited guidance. Coverage results do not grade coding ability.
+
+## M15 review
+Review code against a fresh series, arithmetic against a forecast row, and reasoning against the locked comparison separately. Ask the learner to explain which values were available at the forecast origin. Completing the report or beating a baseline cannot establish independent implementation or transfer.

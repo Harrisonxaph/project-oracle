@@ -44,3 +44,6 @@ Build a window, add a feature axis, weight two readings and trace an optimiser u
 
 ## Lessons 98–106
 Find the centre and spread before reusing a signed residual. Build quartile limits by hand and test inclusive coverage. Contrast nominal and measured coverage in a changing fictional market. Connect repeated trials to Project Probability without requiring it. Repair a sign, independently write interval width and transfer coverage to weather.
+
+## M15
+Ask the learner to compute one absolute miss by hand before interpreting the average. If their answer differs, check the target day first, then the subtraction and sign. Have them inspect the largest miss, predict how changing a rule might help, and explain what actually happened on new days.

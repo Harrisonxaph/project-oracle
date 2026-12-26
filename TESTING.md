@@ -1,7 +1,7 @@
 # Verification
 Use Python 3.12 and Node 24 from the project root. No CI or deployment is needed.
 
-1. Install the recording dependencies with `python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 scipy==1.17.0 statsmodels==0.14.6 patsy==1.0.2` in a development environment. Install CPU PyTorch with `python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu` on Linux. Run `python neural.py`, `python record.py`, `python supply.py` and `python statistical.py` then `git diff --exit-code traces.js supply-data.js stat-data.js neural-data.js`. Fifty-one trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
+1. Install the recording dependencies with `python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 scipy==1.17.0 statsmodels==0.14.6 patsy==1.0.2` in a development environment. Install CPU PyTorch with `python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu` on Linux. Run `python neural.py`, `python record.py`, `python supply.py` and `python statistical.py` then `git diff --exit-code traces.js supply-data.js stat-data.js neural-data.js`. Fifty-two trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
 2. Run `node test.mjs`. Checks five-value ordering, bad inputs, baseline isolation, reproducible reveals across 100 rounds, scoring, import integrity and structural review.
 3. For development only install Playwright for Python (tested 1.62.0) with Chromium and WebKit and their platform dependencies. Run `python browser_test.py` on Linux. It launches temporary loopback HTTP servers, prefers system Chromium, saves screenshots under /tmp, closes each server and reloads through the service worker.
 
@@ -56,3 +56,6 @@ Run `python -m unittest test_neural` in the CPU recording environment. Three tes
 
 ## M14 run
 Regenerated all 51 Python recordings without differences. Node checked quantile interpolation, inclusive endpoints, deterministic simulations, migration, structural review, nested intervals and prefix invariance at 20 cutoffs across 18 settings. Independently checked statistics, widths and hit counts against NumPy for all settings. Chromium and WebKit passed the eight-width reduced-motion suite including seed and target changes, drift, replay, reload, coding tasks, progress import and offline resume. Reviewed phone, tablet and desktop screenshots. Physical iOS and VoiceOver remain untested.
+
+## M15
+Run node test.mjs and python browser_test.py. With Playwright installed, run python release_test.py for touch, overflow, escaping and local request checks. Set AXE_JS to the absolute path of a local axe-core 4.10.3 axe.min.js for Chromium accessibility checks. Without this variable the axe scan is skipped. See RELEASE_REVIEW.md for scope.

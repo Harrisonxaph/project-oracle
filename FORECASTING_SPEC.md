@@ -71,3 +71,6 @@ Use days 1–41 for calibration. Freeze the 40 signed misses from predicting day
 For targets 42–61 score the same revealed days for both methods. Endpoints count as inside. Report empirical coverage and mean upper-minus-lower width in points. Prior test levels become available after reveal. They never enter calibration. Replays and settings changes are exploration. No finite-sample coverage guarantee.
 
 Separately simulate 200 five-step paths from the latest visible observation. Sample calibration residuals with replacement and add each to the preceding simulated level. Report empirical endpoint quantiles. Independent increments can be misleading for differenced noise or changing behaviour. Keep these exploratory paths out of one-step scores.
+
+## M15 comparison
+Reserve the last 20 days in two chronological blocks of ten. Start each block with only preceding history. At horizon h (1–3 days), predict the hth day ahead, then advance one day. Each method scores 11 − h identical targets per block. Newly observed days enter later histories. Last reading or expanding mean sets the baseline. Compare two distinct rules on validation, then freeze one for final scoring. Lower mean absolute error is better in the target unit. A revision can lose. Report that result.

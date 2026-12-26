@@ -1,5 +1,5 @@
 # Build 06 · Catalogue 12
-M0 foundation and M1 weather experience implemented. M2–M15 remain acceptance plans only. Reviewed previous Academy READMEs read-only. No publishing or paid services.
+M0–M15 implemented. See RELEASE_REVIEW.md for verification limits. Reviewed previous Academy READMEs read-only. No publishing or paid services.
 
 ## Internal review
 - Beginner Python and teaching effectiveness. Three short recorded examples lead to repair, independent recall and transfer. Corrected view counting so simply opening a task cannot register a check. Structural feedback cannot establish independence.
@@ -47,3 +47,6 @@ Rover Energy and lessons 89–97 introduce tensors, windows, weighted sums, grad
 
 ## M14 · Uncertainty
 Market Simulator and lessons 98–106 introduce descriptive statistics, quantiles, residuals, Monte Carlo paths and empirical coverage. For seed 42 and an 80% target, direct intervals cover 16 of 20 outcomes under noise and 8 under drift. Residual intervals cover 18 and 17 respectively but are wider. See TESTING for verification. M15 Independent Forecasting Engineer remains next.
+
+## M15 · Independent Forecasting Engineer
+Added Independent Project, lessons 107–108, version 15 progress, CSV validation, paired validation charts, frozen final evaluation, replay warnings and downloadable reports. Release checks and remaining device work appear in RELEASE_REVIEW.md. No deployment.

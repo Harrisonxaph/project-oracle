@@ -44,3 +44,6 @@ SimpleExpSmoothing.fit updates a level using a fixed fraction of each new gap. A
 torch.tensor converts numeric lists to tensors. unsqueeze adds a singleton dimension. backward computes derivatives through recorded operations. SGD.step subtracts a scaled gradient in the introductory example. Live JavaScript reproduces that scalar update. The separate RNN and LSTM accept batch-first tensors of shape [21, 3, 1] during training. Each returns a state sequence and final memory. Linear projects the last three hidden values to one output. Adam uses moving gradient statistics. LSTM adds learned gates and cell state. Check simple baselines first because short datasets may not justify the extra weights.
 
 M14 uses plain CPython sorted, indexing, powers and chained comparisons. Local JavaScript sorts numeric copies to interpolate quantiles, generates seeded paths and scores later observations. No probabilistic library or learned model runs. Use a dependence-aware model when independent residual draws are inappropriate.
+
+## M15
+Browser File.text() reads a selected small CSV into a string locally. The strict parser produces dated numbers and rejects unsupported formats. Use a dedicated offline CSV tool for quoted or irregular records. Browser JavaScript computes forecasts and SVG displays them. CPython supplies the recorded walkthrough. Learner drafts are inert text.
