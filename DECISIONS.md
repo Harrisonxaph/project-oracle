@@ -15,3 +15,6 @@ Use the last observed change to teach extrapolation. This keeps the arithmetic r
 
 ## M5
 Keep the established MAE ranking. Add diagnostics for the same completed forecasts. Isolate the adjustable demonstration from competition. Use NumPy during trusted trace generation only, with ordinary Python checks for each metric. This preserves static offline use and avoids shipping a heavy numerical runtime.
+
+## M6
+Use a fixed daily calendar with transparent duplicate provenance and no backfill. This makes prefix invariance directly testable. Show both measured counts and estimates. Carrying the last observation is optional because it can distort group means. Keep the date lab separate from competition and the future seasonality milestone.

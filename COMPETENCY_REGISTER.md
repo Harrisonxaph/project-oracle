@@ -17,3 +17,6 @@ Manual sign and forecast checks count as maths. Repair, reconstruction and trans
 
 ## M5
 Record manual attempts in bias, MAE, MSE and RMSE order with feedback on the first mismatch. Store separate Python attempts for repair, reconstruction and transfer. Slider exploration, recorded playback and competitor rankings grant no independent competency.
+
+## M6
+Store the two-bin arithmetic attempt separately from frequency repair, daily reconstruction and transfer. Identify the first incorrect group or structural step. Calendar changes and guided pandas replays are exploration evidence only. Independent implementation requires additional unaided evidence.

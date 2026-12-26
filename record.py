@@ -192,6 +192,68 @@ def error_traces():
     return [None, None, None, None, distance, squares, None, vector]
 
 
+def time_traces():
+    import datetime
+    from types import ModuleType
+    import pandas as pd
+
+    def freeze(value):
+        if isinstance(value, ModuleType):
+            return value.__name__
+        if isinstance(value, (datetime.date, datetime.timedelta)):
+            return str(value)
+        if isinstance(value, pd.DataFrame):
+            return {"columns": list(value.columns),
+                    "rows": [[str(index.date()) if isinstance(index, pd.Timestamp) else str(index),
+                              *[None if pd.isna(item) else str(item.date()) if isinstance(item, pd.Timestamp) else item for item in row]]
+                             for index, row in zip(value.index, value.itertuples(index=False, name=None))]}
+        return value
+
+    def capture(lines, inputs=None):
+        state = dict(inputs or {})
+        initial = dict(values={k: freeze(v) for k,v in state.items()},
+                       types={k: type(v).__name__ for k,v in state.items()})
+        frames = []
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            for line in lines:
+                exec(line, {}, state)
+                frames.append(dict(line=line, values={k: freeze(v) for k,v in state.items()},
+                                   types={k: type(v).__name__ for k,v in state.items()},
+                                   output=output.getvalue().strip()))
+        if inputs:
+            frames[0]["initial"] = initial
+        if inputs or "pd" in state:
+            frames[0]["pandas"] = pd.__version__
+        return frames, state
+
+    dates, state = capture(["import datetime", 'first = datetime.date.fromisoformat("2025-01-02")',
+                            'next_day = datetime.date.fromisoformat("2025-01-04")',
+                            "gap = next_day - first", "print(gap.days)"])
+    assert state["gap"].days == 2
+    table, state = capture(["import pandas as pd",
+                            'days = ["2025-01-04", "2025-01-01", "2025-01-02", "2025-01-04"]',
+                            "values = [8, 0, 4, 8]",
+                            'data = {"day": days, "temp": values}',
+                            "log = pd.DataFrame(data)", "print(log)"])
+    ordered, state = capture(['log["day"] = pd.to_datetime(log["day"])',
+                              "unique = log.drop_duplicates()",
+                              'indexed = unique.set_index("day")',
+                              "ordered = indexed.sort_index()", "print(ordered)"],
+                             {"pd": pd, "log": state["log"]})
+    assert state["ordered"]["temp"].tolist() == [0,4,8]
+    clean, state = capture(['daily = ordered.asfreq("D")', "filled = daily.ffill()",
+                            "print(filled)"], {"ordered": state["ordered"]})
+    assert state["daily"].isna().sum().item() == 1
+    assert state["filled"]["temp"].tolist() == [0,4,4,8]
+    paired, state = capture(['pairs = filled.resample("2D").mean()',
+                             'counts = daily.resample("2D").count()', "print(pairs)"],
+                            {"filled": state["filled"], "daily": state["daily"]})
+    assert state["pairs"]["temp"].tolist() == [2,6]
+    assert state["counts"]["temp"].tolist() == [2,1]
+    return [None, None, None, dates, table, ordered, clean, paired]
+
+
 if __name__ == "__main__":
     examples = [
         ["today = 20", "guess = 21.5", "print(guess)"],
@@ -208,4 +270,5 @@ if __name__ == "__main__":
     traces.extend(window_traces())
     traces.extend(trend_traces())
     traces.extend(error_traces())
+    traces.extend(time_traces())
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

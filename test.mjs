@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 5);
+assert.equal(upgraded.version, 6);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 5);
+assert.equal(v3.version, 6);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 5);
+assert.equal(migrated.version, 6);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 5);
+assert.equal(fifth.version, 6);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -230,4 +230,80 @@ assert.match(
   reviewError("errors=actual-forecast\nmae=np.mean(np.abs(errors))", 2),
   /^Correct/,
 );
-console.log("M1–M5 checks passed");
+import { dailyPrefix, groups, reports, reviewTime } from "./time.js";
+const log = reports();
+for (let cut = 1; cut <= 6; cut++) {
+  for (const fill of [true, false]) {
+    const prefix = dailyPrefix(log, cut, fill);
+    const edited = log.map((r) =>
+      r.date > prefix.at(-1).date ? { ...r, value: 99 } : r,
+    );
+    assert.deepEqual(dailyPrefix(edited, cut, fill), prefix);
+    assert.deepEqual(dailyPrefix([...log].reverse(), cut, fill), prefix);
+    assert.deepEqual(dailyPrefix(log, 6, fill).slice(0, cut), prefix);
+    assert.equal(groups(prefix).length, Math.floor(cut / 2));
+  }
+}
+const raw = dailyPrefix(log, 4, false);
+const filled = dailyPrefix(log, 4, true);
+assert.equal(raw[0].value, 0);
+assert.equal(raw[2].value, null);
+assert.equal(filled[2].observed, null);
+assert.equal(filled[2].value, 4);
+assert.equal(raw[3].count, 2);
+assert.equal(
+  dailyPrefix(
+    log.filter((r) => r.value !== 0),
+    1,
+    true,
+  )[0].value,
+  null,
+);
+assert.throws(() =>
+  dailyPrefix([...log, { date: "2025-01-04", value: 7 }], 4, false),
+);
+assert.throws(() => dailyPrefix([{ date: "2025-02-31", value: 2 }], 4, false));
+assert.throws(() => dailyPrefix(log, 7, true));
+assert.equal(traces[33].at(-1).output, "2");
+assert.deepEqual(
+  raw.map((d) => [d.date, d.value]),
+  traces[36][0].values.daily.rows,
+);
+assert.deepEqual(
+  filled.map((d) => [d.date, d.value]),
+  traces[36][1].values.filled.rows,
+);
+assert.deepEqual(
+  groups(filled).map((p) => p.mean),
+  traces[37][0].values.pairs.rows.map((r) => r[1]),
+);
+assert.deepEqual(
+  groups(filled).map((p) => p.count),
+  traces[37][1].values.counts.rows.map((r) => r[1]),
+);
+assert.deepEqual(
+  groups(raw).map((p) => p.mean),
+  [2, 8],
+);
+assert.match(
+  reviewTime("daily = ordered.asfreq('D')\nfilled = daily.bfill()", 1),
+  /^Line 2/,
+);
+assert.match(
+  reviewTime("daily = ordered.asfreq('D')\nfilled = daily.ffill()", 1),
+  /^Correct/,
+);
+assert.doesNotMatch(
+  reviewTime('pairs = power.resample("2D").mean()', 2),
+  /^Correct/,
+);
+const v5 = start();
+v5.version = 5;
+delete v5.time;
+v5.locked = ticket;
+const sixth = restore(JSON.stringify(v5));
+assert.equal(sixth.version, 6);
+assert.deepEqual(sixth.locked, ticket);
+sixth.time.cut = 7;
+assert.throws(() => restore(JSON.stringify(sixth)));
+console.log("M1–M6 checks passed");

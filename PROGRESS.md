@@ -20,3 +20,6 @@ Lessons 19–25, the sixth competitor, controlled reversal experiment, function 
 
 ## M5 · Prediction errors
 Lessons 26–33 connect manual calculations, scalar Python, controlled comparisons and a recorded NumPy example. Added four metrics to matched completed cohorts and migrated local progress to v5. Reviewed signed direction, cancellation, squared units, rankings, first-error feedback and mobile charts. Labelled both series directly and preserved expanded diagnostics across rotation. Structural checks remain limited to the requested forms. No publication or paid CI. M6 Time Laboratory is next.
+
+## M6 · Time laboratory
+Lessons 34–42 now cover date parsing, DataFrames, indexing, daily gaps, confirmed repeats and two-day resampling. Added a six-day cutoff experiment, arithmetic practice and three writing prompts. Reviewed calendar assumptions, measured versus estimated labels, prefix invariance, recorded state and mobile rendering. Collapsed intermediate tables after phone review. V6 retains legacy forecasts and drafts. No public deployment or paid CI. M7 Seasons is next.

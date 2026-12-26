@@ -17,3 +17,6 @@ Next distinguish a parameter from an argument. Follow the caller into the functi
 
 ## M5 · Suggested sessions
 First compare equal opposite misses by hand and use the two scalar recordings to trace operations and units. Next change only one miss and predict which ranking changes. Switch the signs for rule B without changing distances. Then step through the fixed NumPy example. Finish by repairing cancellation, reconstructing RMSE and transferring MAE to energy demand. Revisit the first mismatched step without advancing automatically.
+
+## M6 · Suggested sessions
+First count missing calendar days and align labels with values. Next inspect a duplicate, a missing date and a legitimate zero. Explain why filling can make a table look complete without adding measurements. Group the readings in pairs manually before resampling. Finally move the cutoff, perturb a later report, repair a frequency string and transfer the rule to a new unit of time. Ask when each group becomes usable.
