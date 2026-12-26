@@ -1,7 +1,7 @@
 # Verification
 Use Python 3.12 and Node 24 from the project root. No CI or deployment is needed.
 
-1. Install the recording dependencies with `python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 scipy==1.17.0` in a development environment. Run `python record.py` then `git diff --exit-code traces.js`. Thirty-three trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
+1. Install the recording dependencies with `python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 scipy==1.17.0` in a development environment. Run `python record.py` and `python supply.py` then `git diff --exit-code traces.js supply-data.js`. Thirty-seven trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
 2. Run `node test.mjs`. Checks five-value ordering, bad inputs, baseline isolation, reproducible reveals across 100 rounds, scoring, import integrity and structural review.
 3. For development only install Playwright for Python (tested 1.62.0) with Chromium and WebKit and their platform dependencies. Run `python browser_test.py` on Linux. It launches temporary loopback HTTP servers, prefers system Chromium, saves screenshots under /tmp, closes each server and reloads through the service worker.
 
@@ -44,3 +44,6 @@ Python 3.12.14 with scikit-learn 1.8.0 recorded the manual line and two real est
 
 ## M10 run
 Node checks cover each of 21 cutoff and feature combinations, truncated and perturbed futures, zero ranges, day alignment, missing inputs, structural review and v9 migration. An independent Python check using calendar dates and exact fractions confirmed validation MAEs of 15/7, 18/7, 8/7 and 5/7 kWh. Chromium and WebKit passed the eight-width reduced-motion suite including the input audit, changed reports, reload, coding tasks, progress import and offline resume. A reload failure exposed a shared button prefix with M5. Restricted that handler to numbered controls and verified that mission actions preserve the M5 value. Reviewed phone and desktop screenshots. Physical iOS and VoiceOver remain untested.
+
+## M11 run
+Regenerated all 37 programs and the nine scikit-learn benchmark fits without differences. supply.py changes future demand after days 28, 35 and 41 and checks training errors and prediction prefixes. Node checks matched origins, baseline arithmetic, overfitting, ranking, migration and the sealed report. Chromium and WebKit passed the eight-width reduced-motion suite including the new lessons, day navigation, depth log, export before and after freezing, reload, progress import and offline resume. Reviewed phone, tablet and desktop screenshots. Physical iOS and VoiceOver remain untested.

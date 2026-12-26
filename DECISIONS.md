@@ -26,3 +26,5 @@ M8 uses fixed contiguous blocks to make leakage visible. Choosing a longer lead 
 M9 uses offline records of actual scikit-learn fits. Keep the four examples fixed so learners can reproduce the line exactly and isolate a later change in behaviour. Use binary win versus no win to make probability column order and scoring inspectable.
 
 Mission Control uses one nearest neighbour so learners can trace the forecast to a specific historical day. Restrict changes to nested feature sets for controlled comparisons. Keep a separate original-archive validation summary so the future perturbation cannot alter selection evidence.
+
+M11 varies one shared depth limit while preserving model seeds and ensemble sizes. This controlled comparison does not individually optimise each model. A local JSON record captures settings and scores. No hosted tracker, optimiser or optional XGBoost installation is required.

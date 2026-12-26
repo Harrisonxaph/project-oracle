@@ -49,3 +49,8 @@ For win classification a draw or loss is 0. Threshold the probability of class 1
 At cutoff t, use reports 1 through t. Build training rows for origins 3 through t−1 with labels from the following day. Each row uses only its own latest reading, trailing three-day mean and the known weekend indicator of its target. The prediction row ends at t. Every selected input has an explicit source in the audit.
 
 Compute each range from training inputs alone. Sum absolute differences divided by their ranges, substituting 1 for a zero range. Copy the target of the closest row. Within 1e−12 retain the earliest match. Compare nested feature sets and a repeat-latest baseline at identical cutoffs 14–20. MAE measures daily use in kWh. Remaining charge equals current charge minus predicted use. The seven validation errors support exploration and selection only. No final generalisation estimate is claimed.
+
+## M11 · Supply Chain protocol
+Days 1–3 supply initial history. Train on targets 4–28. Each target uses the prior day's orders, the mean of the three preceding days and the target's preannounced promotion flag. Estimators remain fixed while lags update daily. Predictions are batched only after independently constructing each chronological row. No fitted transformations or temporal shuffling. Forest bootstrap sampling stays within training.
+
+Compare a single tree, random forest, gradient boosting, previous day and previous week on identical one-day forecasts. Select a shared maximum depth from 1, 3 or 8 using days 29–35 only. Freeze before revealing days 36–42. Rank by MAE in orders. Never pool training, validation and test scores. Replays use seen data. As in M8, the static shell and restored backups cannot enforce secrecy against deliberate inspection.

@@ -41,3 +41,6 @@ record.py executes trusted examples during development. model_trace snapshots fi
 
 ## M10
 telemetry.js owns ordered feature construction, training ranges, nearest-neighbour matching and validation. mission.js renders the chart, audit and lesson content. Progress v10 migrates prior snapshots to a day-14 mission. Save the cutoff, selected feature count, reveal and perturbation flags, and three coding drafts. Regenerate predictions locally. The v10 offline shell caches both modules.
+
+## M11
+supply.py records reproducible scikit-learn forecasts in supply-data.js separately from the introductory examples in record.py. competition.js combines those records with local baseline calculations, ranks by unrounded MAE and exports a versioned report. The v11 shell caches both JavaScript modules. Progress v11 migrates earlier records to depth 1 with a sealed test. Store depth history, freeze state, day index and drafts. The browser never trains on learner input.

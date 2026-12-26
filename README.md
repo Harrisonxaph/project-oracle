@@ -90,3 +90,10 @@ Start at Python studio lesson 65. Stop after three readings and identify tomorro
 Open Mission Control. At the end of day 14 compare lag alone with all three inputs. Expand the nearest match, predict how much of the 89 kWh charge will remain, then reveal day 15. Change future reports and check which quantities stay fixed. Move to a new day and try the three final coding tasks in lessons 70–72.
 
 [Phone timeline](evidence/mission.jpg) · [Changed telemetry](evidence/mission-audit.jpg)
+
+## M11 · Model competition
+Start at Python studio lesson 73. Predict which branch a scheduled sale takes. Average three tree predictions, apply half a correction and watch scikit-learn fit a small tree.
+
+Open Supply Chain. Compare depth 1 with depth 8 on the same seven validation days. Check training error too. Select a depth, freeze it and inspect the first day of the final week. Compare the rankings and export the run JSON. Why might repeating yesterday adapt faster than a frozen model? Lessons 78–80 offer repair, independent coding and cooling-system transfer.
+
+[Phone comparison](evidence/supply.jpg) · [Tree replay](evidence/tree.jpg) · [Final week](evidence/supply-test.jpg)

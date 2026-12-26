@@ -35,3 +35,6 @@ Lessons 58–64 introduce a feature and target, manual fitting, scikit-learn reg
 
 ## M10 · Feature engineering
 Mission Control and lessons 65–72 cover shifted targets, rolling summaries, calendar inputs, training ranges and feature selection. Four new recorded Python programs bring the total to 33. At day 14 the selected three-feature forecast is 7 kWh, leaving 82 kWh. Perturbing later readings preserves both estimates. See TESTING for verification. Next is M11 Model Competition.
+
+## M11 · Model competition
+Supply Chain and lessons 73–80 cover splits, averaging, corrections, depth and fair comparisons. The depth-8 tree achieves zero training MAE and 2 orders of validation MAE versus about 1.25 for depth 1. Repeating the latest day wins after the level shift. See TESTING for verification. Next is M12 Statistical Forecasting.

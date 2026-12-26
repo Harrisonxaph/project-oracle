@@ -288,6 +288,9 @@ def model_trace(lines):
             types[name] = type(value).__name__
             if isinstance(value, type):
                 values[name] = value.__name__
+            elif hasattr(value, "tree_"):
+                values[name] = {"threshold": float(value.tree_.threshold[0]),
+                                "leaves": int(value.tree_.n_leaves)}
             elif isinstance(value, BaseEstimator):
                 values[name] = ({"coefficient": value.coef_.tolist(),
                                  "intercept": value.intercept_.tolist()}
@@ -365,4 +368,19 @@ if __name__ == "__main__":
         "-5", "6.0", "[8, 6.0, True]", "0.25"]
     traces.extend([None]*3 + [lag, rolling, calendar, distance])
     assert len(traces)==68
+    split = trace_trend(["promo = 1", "if promo <= 0.5:", "    prediction = 4",
+                         "else:", "    prediction = 8", "print(prediction)"])
+    forest = record(["trees = [4, 6, 8]", "total = sum(trees)", "count = len(trees)",
+                     "prediction = total / count", "print(prediction)"])
+    boost = record(["prediction = 6", "actual = 10", "miss = actual - prediction",
+                    "rate = 0.5", "prediction = prediction + rate * miss", "print(prediction)"])
+    tree = model_trace(["from sklearn.tree import DecisionTreeRegressor",
+                        "X = [[0], [0], [1], [1]]", "orders = [3, 5, 7, 9]",
+                        "tree = DecisionTreeRegressor(max_depth=1, random_state=42)",
+                        "tree.fit(X, orders)", "forecast = tree.predict([[1]])", "print(forecast)"])
+    assert [f["number"] for f in split] == [1, 2, 5, 6]
+    assert [t[-1]["output"] for t in (split, forest, boost, tree)] == ["8","6.0","8.0","[8.]"]
+    assert tree[4]["values"]["tree"] == {"threshold": 0.5, "leaves": 2}
+    traces.extend([None]*4 + [split, forest, boost, tree])
+    assert len(traces)==76
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

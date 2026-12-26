@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 10);
+assert.equal(upgraded.version, 11);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 10);
+assert.equal(v3.version, 11);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 10);
+assert.equal(migrated.version, 11);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 10);
+assert.equal(fifth.version, 11);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 10);
+assert.equal(sixth.version, 11);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -547,3 +547,67 @@ import { missionReview } from "./mission.js";
   assert.equal(traces[66][2].types.weekend, "bool");
 }
 console.log("M10 feature checks passed");
+import supply from "./supply-data.js";
+import { initialCup, cupReport, compareCup, cupReview } from "./competition.js";
+{
+  const c = initialCup();
+  const preview = cupReport(c);
+  assert.equal(preview.testRun, null);
+  assert.equal(preview.seed, 42);
+  assert.equal(preview.validationRun.rows.at(-1).day, 35);
+  assert.equal(preview.validationRun.scores[0].method, "Random forest");
+  assert.equal(
+    cupReport({ ...c, locked: true }).testRun.scores[0].method,
+    "Last day",
+  );
+  assert.equal(supply.runs[8].train[0], 0);
+  assert.equal(supply.runs[1].leaves, 2);
+  assert.equal(supply.runs[8].leaves, 19);
+  for (const depth of [1, 3, 8]) {
+    const run = supply.runs[depth];
+    assert.equal(run.split, 2);
+    assert.equal(run.threshold, 0.5);
+    for (const final of [false, true]) {
+      const { rows, scores } = compareCup(depth, final);
+      assert.equal(rows.length, 7);
+      assert.equal(scores.length, 5);
+      rows.forEach(({ day, forecasts, actual }, i) => {
+        assert.equal(day, (final ? 36 : 29) + i);
+        assert.equal(actual, supply.orders[day - 1]);
+        assert.equal(forecasts[0], supply.orders[day - 2]);
+        assert.equal(forecasts[1], supply.orders[day - 8]);
+        assert.deepEqual(
+          forecasts.slice(2),
+          run.forecasts.map((a) => a[day - 29]),
+        );
+      });
+      assert.equal(scores.find((r) => r.index === 0).mae, final ? 6 : 25 / 7);
+      assert.equal(
+        scores.find((r) => r.index === 1).mae,
+        final ? 71 / 7 : 13 / 7,
+      );
+      assert.ok(scores.every((row, i) => !i || row.mae >= scores[i - 1].mae));
+    }
+  }
+  assert.equal(compareCup(8).scores.find((r) => r.index === 2).mae, 2);
+  assert.ok(compareCup(1).scores.find((r) => r.index === 2).mae < 2);
+  const old = start();
+  old.version = 10;
+  delete old.cup;
+  const saved = restore(JSON.stringify(old));
+  assert.deepEqual(saved.cup, c);
+  saved.cup.locked = true;
+  saved.station = 5;
+  assert.deepEqual(restore(JSON.stringify(saved)), saved);
+  saved.cup.depth = 3;
+  assert.throws(() => restore(JSON.stringify(saved)));
+  assert.match(cupReview(c.drafts[0], 0), /Divide/);
+  assert.match(cupReview("prediction = rate * miss", 1), /old/);
+  assert.deepEqual(
+    traces[72].map((r) => r.number),
+    [1, 2, 5, 6],
+  );
+  assert.equal(traces[74][4].values.prediction, 8);
+  assert.equal(traces[75][4].values.tree.threshold, 0.5);
+}
+console.log("M11 benchmark checks passed");

@@ -32,3 +32,6 @@ Connect a warm-up tally to a later goal count. Multiply by a chosen slope and ad
 
 ## Lessons 65–72
 Pair an observed lag with its later target. Smooth three days and use remainder arithmetic to derive a known weekday before assembling a feature row. Scale differences by training ranges before comparing several inputs. Audit a match, change future readings and explain the consequences. Repair a leaking slice, reconstruct a row and transfer the calendar calculation to traffic.
+
+## Lessons 73–80
+Predict a sale branch, average three trees and apply one signed training correction. Fit a one-question tree to four examples in recorded Python. Compare depth, training fit and unseen performance in Supply Chain. Repair an average, write the update from memory and transfer it to a cooling controller.
