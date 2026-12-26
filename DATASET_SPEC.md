@@ -8,3 +8,8 @@ The practice thermometer offers whole values from 0 to 30°C. Its default sequen
 
 ## M5 illustrative records
 Two 20°C observations and forecasts of 18 and 22 yield errors +2 and −2. The hand exercise instead uses 10°C and forecasts 7 and 13. The live comparison holds four observations at 20°C. A predicts 20 on the first three days and 20 minus the selected miss (0–12) on the last. B alternates 18 and 22, or stays at 18. These are constructed examples of error patterns, excluded from scored experiments and model fitting.
+
+## M6 daily station fixture
+Fictional January 2025 calendar dates represent one daily report each. The four packets for the first recording arrive in day order 4, 1, 2, 4 with temperatures 8, 0, 4, 8°C. Day 4 is an exact confirmed retransmission. Distinct dates with equal values must remain separate. Day 3 has no report. The live lab adds day 5 at 10°C and day 6 at 14°C, editable to 0 or 30°C. Report date is the availability date in this simplified fixture. A real feed with delayed reporting would need separate arrival timestamps.
+
+Use ISO calendar dates with no local timezone conversions. Compare a daily grid and disjoint two-day intervals anchored on January 1. This small fixture has no daylight-saving transitions, partial-day measurements or multiple stations.

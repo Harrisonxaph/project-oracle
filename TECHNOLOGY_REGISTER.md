@@ -15,3 +15,10 @@ CPython records subtraction, a Boolean comparison, an if/else branch and a two-a
 
 ## M5
 Python abs maps signed numbers to distances. ** 2 squares a value and math.sqrt returns the nonnegative square root. NumPy 2.3.5 is a development dependency for trace generation. np.array turns the aligned numeric lists into one-dimensional ndarrays. Subtraction, np.abs and powers operate element by element. np.mean collapses the array to an arithmetic mean and np.sqrt takes the root. These examples produce float64 summary values. Scalar Python sums and loops are easier to inspect for small samples. Array operations avoid explicit iteration but cannot validate temporal alignment and can broadcast incompatible intended shapes. No NumPy code executes in the browser.
+
+## M6
+Python datetime.date.fromisoformat converts an ISO string into a date. Subtracting dates yields a timedelta. Its days attribute gives elapsed days for these date-only inputs.
+
+Pandas 2.2.3 is used during trace generation. DataFrame converts equal-length columns into a labelled table. to_datetime parses the date column. drop_duplicates removes identical rows. set_index and sort_index label and order the reports. asfreq("D") exposes missing dates. ffill carries the previous value. resample("2D").mean() averages within bins and count() counts nonmissing entries. Grouping by hand is clearer for two pairs. Pandas handles larger calendars, but requires deliberate decisions about frequency, availability, conflicts and missing values.
+
+The live browser uses a JavaScript Map keyed by validated ISO dates, a six-date schedule and ordinary arithmetic. No pandas code executes on the learner’s device.

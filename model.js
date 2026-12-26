@@ -2,7 +2,14 @@ import traces from "./traces.js";
 export const history0 = [12, 14, 16, 18, 20];
 export const valid = (x) => Number.isFinite(x) && Math.abs(x) <= 100;
 export const start = () => ({
-  version: 5,
+  version: 6,
+  time: {
+    cut: 4,
+    fill: true,
+    sixth: 14,
+    answers: [null, null],
+    drafts: ['daily = ordered.asfreq("2D")', "", ""],
+  },
   errors: {
     miss: 6,
     low: false,
@@ -183,11 +190,24 @@ export function restore(raw) {
     s.version = 5;
     s.errors = start().errors;
   }
+  if (s.version === 5) {
+    if (s.lesson >= 33 || s.attempts.some((a) => a.task >= 33)) throw Error();
+    s.version = 6;
+    s.time = start().time;
+  }
   const metrics = s.errors;
   const strings = (a, n) =>
     Array.isArray(a) && a.length === n && a.every((v) => typeof v === "string");
   if (
     typeof metrics.low !== "boolean" ||
+    !inRange(s.time.cut - 1, 6) ||
+    !Number.isInteger(s.time.cut) ||
+    typeof s.time.fill !== "boolean" ||
+    ![0, 14, 30].includes(s.time.sixth) ||
+    !strings(s.time.drafts, 3) ||
+    !Array.isArray(s.time.answers) ||
+    s.time.answers.length !== 2 ||
+    !s.time.answers.every((v) => v === null || Number.isFinite(v)) ||
     !strings(metrics.answers, 4) ||
     !strings(metrics.drafts, 3) ||
     !inRange(metrics.miss, 13)
@@ -227,13 +247,13 @@ export function restore(raw) {
   if (
     !Array.isArray(s.practice) ||
     !s.practice.slice(2, 4).every((x) => /^(?:[0-9]|[12][0-9]|30)$/.test(x)) ||
-    s.version !== 5 ||
+    s.version !== 6 ||
     s.practice.length !== 6 ||
     !s.practice.every((x) => typeof x === "string") ||
     typeof s.shown !== "boolean" ||
     (s.shown && (!s.rounds.length || s.locked)) ||
     !inRange(s.tab, 3) ||
-    !inRange(s.lesson, 33) ||
+    !inRange(s.lesson, 42) ||
     !inRange(s.step, (traces[s.lesson]?.length ?? 0) + 1) ||
     !inRange(s.mode, 2)
   )
@@ -251,7 +271,7 @@ export function restore(raw) {
     !s.drafts.every((x) => typeof x === "string") ||
     !s.attempts.every(
       (a) =>
-        inRange(a.task, 33) &&
+        inRange(a.task, 42) &&
         typeof a.source === "string" &&
         typeof a.note === "string",
     )

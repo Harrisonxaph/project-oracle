@@ -50,3 +50,15 @@ Open **Prediction errors** in Forecast lab or lesson 26 in Python studio. Lesson
 After revealing competition outcomes, open **Compare error metrics** under the leaderboard. The ranking still uses MAE. No library download is required for learners.
 
 [Phone experiment](evidence/errors.jpg) · [NumPy trace](evidence/numpy.jpg) · [Competition metrics](evidence/scorecard.jpg)
+
+## M6 · Time laboratory
+Open **Time laboratory** from Forecast lab or choose lesson 34 in Python studio. Lessons 34–42 follow one short sensor log from date parsing to a forecast.
+
+1. Step through the two dates. Count elapsed days and missing reports separately.
+2. Build the table, identify the retransmission, then set the date index and sort. Expand variables to compare the original, regular daily and forward-filled tables.
+3. Group days in pairs. In lesson 39 keep the cutoff at Jan 4, change the Jan 6 reading and check the forecast. Move the cutoff to Jan 6 and compare again.
+4. Repair the daily frequency, reconstruct the fill operation and transfer resampling to hourly solar power readings.
+
+[Phone calendar](evidence/calendar.jpg) · [DataFrame inspector](evidence/daily.jpg) · [Desktop lab](evidence/time.jpg)
+
+Python and pandas are only needed by developers regenerating recorded examples. See TESTING.md for versions.

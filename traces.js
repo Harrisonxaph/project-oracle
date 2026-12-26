@@ -1777,5 +1777,1276 @@ export default [
       },
       "output": "3.0"
     }
+  ],
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "import datetime",
+      "values": {
+        "datetime": "datetime"
+      },
+      "types": {
+        "datetime": "module"
+      },
+      "output": ""
+    },
+    {
+      "line": "first = datetime.date.fromisoformat(\"2025-01-02\")",
+      "values": {
+        "datetime": "datetime",
+        "first": "2025-01-02"
+      },
+      "types": {
+        "datetime": "module",
+        "first": "date"
+      },
+      "output": ""
+    },
+    {
+      "line": "next_day = datetime.date.fromisoformat(\"2025-01-04\")",
+      "values": {
+        "datetime": "datetime",
+        "first": "2025-01-02",
+        "next_day": "2025-01-04"
+      },
+      "types": {
+        "datetime": "module",
+        "first": "date",
+        "next_day": "date"
+      },
+      "output": ""
+    },
+    {
+      "line": "gap = next_day - first",
+      "values": {
+        "datetime": "datetime",
+        "first": "2025-01-02",
+        "next_day": "2025-01-04",
+        "gap": "2 days, 0:00:00"
+      },
+      "types": {
+        "datetime": "module",
+        "first": "date",
+        "next_day": "date",
+        "gap": "timedelta"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(gap.days)",
+      "values": {
+        "datetime": "datetime",
+        "first": "2025-01-02",
+        "next_day": "2025-01-04",
+        "gap": "2 days, 0:00:00"
+      },
+      "types": {
+        "datetime": "module",
+        "first": "date",
+        "next_day": "date",
+        "gap": "timedelta"
+      },
+      "output": "2"
+    }
+  ],
+  [
+    {
+      "line": "import pandas as pd",
+      "values": {
+        "pd": "pandas"
+      },
+      "types": {
+        "pd": "module"
+      },
+      "output": "",
+      "pandas": "2.2.3"
+    },
+    {
+      "line": "days = [\"2025-01-04\", \"2025-01-01\", \"2025-01-02\", \"2025-01-04\"]",
+      "values": {
+        "pd": "pandas",
+        "days": [
+          "2025-01-04",
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-04"
+        ]
+      },
+      "types": {
+        "pd": "module",
+        "days": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "values = [8, 0, 4, 8]",
+      "values": {
+        "pd": "pandas",
+        "days": [
+          "2025-01-04",
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-04"
+        ],
+        "values": [
+          8,
+          0,
+          4,
+          8
+        ]
+      },
+      "types": {
+        "pd": "module",
+        "days": "list",
+        "values": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "data = {\"day\": days, \"temp\": values}",
+      "values": {
+        "pd": "pandas",
+        "days": [
+          "2025-01-04",
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-04"
+        ],
+        "values": [
+          8,
+          0,
+          4,
+          8
+        ],
+        "data": {
+          "day": [
+            "2025-01-04",
+            "2025-01-01",
+            "2025-01-02",
+            "2025-01-04"
+          ],
+          "temp": [
+            8,
+            0,
+            4,
+            8
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "days": "list",
+        "values": "list",
+        "data": "dict"
+      },
+      "output": ""
+    },
+    {
+      "line": "log = pd.DataFrame(data)",
+      "values": {
+        "pd": "pandas",
+        "days": [
+          "2025-01-04",
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-04"
+        ],
+        "values": [
+          8,
+          0,
+          4,
+          8
+        ],
+        "data": {
+          "day": [
+            "2025-01-04",
+            "2025-01-01",
+            "2025-01-02",
+            "2025-01-04"
+          ],
+          "temp": [
+            8,
+            0,
+            4,
+            8
+          ]
+        },
+        "log": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ],
+            [
+              "3",
+              "2025-01-04",
+              8
+            ]
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "days": "list",
+        "values": "list",
+        "data": "dict",
+        "log": "DataFrame"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(log)",
+      "values": {
+        "pd": "pandas",
+        "days": [
+          "2025-01-04",
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-04"
+        ],
+        "values": [
+          8,
+          0,
+          4,
+          8
+        ],
+        "data": {
+          "day": [
+            "2025-01-04",
+            "2025-01-01",
+            "2025-01-02",
+            "2025-01-04"
+          ],
+          "temp": [
+            8,
+            0,
+            4,
+            8
+          ]
+        },
+        "log": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ],
+            [
+              "3",
+              "2025-01-04",
+              8
+            ]
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "days": "list",
+        "values": "list",
+        "data": "dict",
+        "log": "DataFrame"
+      },
+      "output": "day  temp\n0  2025-01-04     8\n1  2025-01-01     0\n2  2025-01-02     4\n3  2025-01-04     8"
+    }
+  ],
+  [
+    {
+      "line": "log[\"day\"] = pd.to_datetime(log[\"day\"])",
+      "values": {
+        "pd": "pandas",
+        "log": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ],
+            [
+              "3",
+              "2025-01-04",
+              8
+            ]
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "log": "DataFrame"
+      },
+      "output": "",
+      "initial": {
+        "values": {
+          "pd": "pandas",
+          "log": {
+            "columns": [
+              "day",
+              "temp"
+            ],
+            "rows": [
+              [
+                "0",
+                "2025-01-04",
+                8
+              ],
+              [
+                "1",
+                "2025-01-01",
+                0
+              ],
+              [
+                "2",
+                "2025-01-02",
+                4
+              ],
+              [
+                "3",
+                "2025-01-04",
+                8
+              ]
+            ]
+          }
+        },
+        "types": {
+          "pd": "module",
+          "log": "DataFrame"
+        }
+      },
+      "pandas": "2.2.3"
+    },
+    {
+      "line": "unique = log.drop_duplicates()",
+      "values": {
+        "pd": "pandas",
+        "log": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ],
+            [
+              "3",
+              "2025-01-04",
+              8
+            ]
+          ]
+        },
+        "unique": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ]
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "log": "DataFrame",
+        "unique": "DataFrame"
+      },
+      "output": ""
+    },
+    {
+      "line": "indexed = unique.set_index(\"day\")",
+      "values": {
+        "pd": "pandas",
+        "log": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ],
+            [
+              "3",
+              "2025-01-04",
+              8
+            ]
+          ]
+        },
+        "unique": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ]
+          ]
+        },
+        "indexed": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-04",
+              8
+            ],
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ]
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "log": "DataFrame",
+        "unique": "DataFrame",
+        "indexed": "DataFrame"
+      },
+      "output": ""
+    },
+    {
+      "line": "ordered = indexed.sort_index()",
+      "values": {
+        "pd": "pandas",
+        "log": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ],
+            [
+              "3",
+              "2025-01-04",
+              8
+            ]
+          ]
+        },
+        "unique": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ]
+          ]
+        },
+        "indexed": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-04",
+              8
+            ],
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ]
+          ]
+        },
+        "ordered": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ],
+            [
+              "2025-01-04",
+              8
+            ]
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "log": "DataFrame",
+        "unique": "DataFrame",
+        "indexed": "DataFrame",
+        "ordered": "DataFrame"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(ordered)",
+      "values": {
+        "pd": "pandas",
+        "log": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ],
+            [
+              "3",
+              "2025-01-04",
+              8
+            ]
+          ]
+        },
+        "unique": {
+          "columns": [
+            "day",
+            "temp"
+          ],
+          "rows": [
+            [
+              "0",
+              "2025-01-04",
+              8
+            ],
+            [
+              "1",
+              "2025-01-01",
+              0
+            ],
+            [
+              "2",
+              "2025-01-02",
+              4
+            ]
+          ]
+        },
+        "indexed": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-04",
+              8
+            ],
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ]
+          ]
+        },
+        "ordered": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ],
+            [
+              "2025-01-04",
+              8
+            ]
+          ]
+        }
+      },
+      "types": {
+        "pd": "module",
+        "log": "DataFrame",
+        "unique": "DataFrame",
+        "indexed": "DataFrame",
+        "ordered": "DataFrame"
+      },
+      "output": "temp\nday             \n2025-01-01     0\n2025-01-02     4\n2025-01-04     8"
+    }
+  ],
+  [
+    {
+      "line": "daily = ordered.asfreq(\"D\")",
+      "values": {
+        "ordered": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ],
+            [
+              "2025-01-04",
+              8
+            ]
+          ]
+        },
+        "daily": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              null
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        }
+      },
+      "types": {
+        "ordered": "DataFrame",
+        "daily": "DataFrame"
+      },
+      "output": "",
+      "initial": {
+        "values": {
+          "ordered": {
+            "columns": [
+              "temp"
+            ],
+            "rows": [
+              [
+                "2025-01-01",
+                0
+              ],
+              [
+                "2025-01-02",
+                4
+              ],
+              [
+                "2025-01-04",
+                8
+              ]
+            ]
+          }
+        },
+        "types": {
+          "ordered": "DataFrame"
+        }
+      },
+      "pandas": "2.2.3"
+    },
+    {
+      "line": "filled = daily.ffill()",
+      "values": {
+        "ordered": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ],
+            [
+              "2025-01-04",
+              8
+            ]
+          ]
+        },
+        "daily": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              null
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "filled": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              4.0
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        }
+      },
+      "types": {
+        "ordered": "DataFrame",
+        "daily": "DataFrame",
+        "filled": "DataFrame"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(filled)",
+      "values": {
+        "ordered": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0
+            ],
+            [
+              "2025-01-02",
+              4
+            ],
+            [
+              "2025-01-04",
+              8
+            ]
+          ]
+        },
+        "daily": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              null
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "filled": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              4.0
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        }
+      },
+      "types": {
+        "ordered": "DataFrame",
+        "daily": "DataFrame",
+        "filled": "DataFrame"
+      },
+      "output": "temp\nday             \n2025-01-01   0.0\n2025-01-02   4.0\n2025-01-03   4.0\n2025-01-04   8.0"
+    }
+  ],
+  [
+    {
+      "line": "pairs = filled.resample(\"2D\").mean()",
+      "values": {
+        "filled": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              4.0
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "daily": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              null
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "pairs": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              2.0
+            ],
+            [
+              "2025-01-03",
+              6.0
+            ]
+          ]
+        }
+      },
+      "types": {
+        "filled": "DataFrame",
+        "daily": "DataFrame",
+        "pairs": "DataFrame"
+      },
+      "output": "",
+      "initial": {
+        "values": {
+          "filled": {
+            "columns": [
+              "temp"
+            ],
+            "rows": [
+              [
+                "2025-01-01",
+                0.0
+              ],
+              [
+                "2025-01-02",
+                4.0
+              ],
+              [
+                "2025-01-03",
+                4.0
+              ],
+              [
+                "2025-01-04",
+                8.0
+              ]
+            ]
+          },
+          "daily": {
+            "columns": [
+              "temp"
+            ],
+            "rows": [
+              [
+                "2025-01-01",
+                0.0
+              ],
+              [
+                "2025-01-02",
+                4.0
+              ],
+              [
+                "2025-01-03",
+                null
+              ],
+              [
+                "2025-01-04",
+                8.0
+              ]
+            ]
+          }
+        },
+        "types": {
+          "filled": "DataFrame",
+          "daily": "DataFrame"
+        }
+      },
+      "pandas": "2.2.3"
+    },
+    {
+      "line": "counts = daily.resample(\"2D\").count()",
+      "values": {
+        "filled": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              4.0
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "daily": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              null
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "pairs": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              2.0
+            ],
+            [
+              "2025-01-03",
+              6.0
+            ]
+          ]
+        },
+        "counts": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              2
+            ],
+            [
+              "2025-01-03",
+              1
+            ]
+          ]
+        }
+      },
+      "types": {
+        "filled": "DataFrame",
+        "daily": "DataFrame",
+        "pairs": "DataFrame",
+        "counts": "DataFrame"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(pairs)",
+      "values": {
+        "filled": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              4.0
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "daily": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              0.0
+            ],
+            [
+              "2025-01-02",
+              4.0
+            ],
+            [
+              "2025-01-03",
+              null
+            ],
+            [
+              "2025-01-04",
+              8.0
+            ]
+          ]
+        },
+        "pairs": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              2.0
+            ],
+            [
+              "2025-01-03",
+              6.0
+            ]
+          ]
+        },
+        "counts": {
+          "columns": [
+            "temp"
+          ],
+          "rows": [
+            [
+              "2025-01-01",
+              2
+            ],
+            [
+              "2025-01-03",
+              1
+            ]
+          ]
+        }
+      },
+      "types": {
+        "filled": "DataFrame",
+        "daily": "DataFrame",
+        "pairs": "DataFrame",
+        "counts": "DataFrame"
+      },
+      "output": "temp\nday             \n2025-01-01   2.0\n2025-01-03   6.0"
+    }
   ]
 ]
