@@ -30,3 +30,5 @@ Mission Control uses one nearest neighbour so learners can trace the forecast to
 M11 varies one shared depth limit while preserving model seeds and ensemble sizes. This controlled comparison does not individually optimise each model. A local JSON record captures settings and scores. No hosted tracker, optimiser or optional XGBoost installation is required.
 
 M12 uses a single ARIMA order to expose its arithmetic without a parameter search. The smoothing control selects recorded fits. A constant series demonstrates a deliberate pre-fit refusal. Numerical exceptions, nonfinite results and nonconvergence are separate failure cases. Treat this small comparison as practice.
+
+Keep large PyTorch binaries off learner devices. Use a cancellable ten-step scalar exercise for immediate feedback and fixed 40-update CPU runs for comparison. The development trainer checks a cancellation callback at each iteration and writes the artifact only after both runs. The chart slider inspects saved losses without choosing an epoch on test data.

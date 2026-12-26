@@ -59,3 +59,8 @@ Compare a single tree, random forest, gradient boosting, previous day and previo
 At the close of each day 14–21 fit to the complete prefix. Forecast days 15–22 using last value, trailing three-day mean, simple exponential smoothing and ARIMA(1,1,0) without drift. Smoothing starts at the first observation. Weights 0.2, 0.5 and 0.8 are fixed alternatives. No fitting uses the next observation. The ARIMA forecast is already in degrees. Verify it against the latest temperature plus the fitted autoregressive coefficient times the latest change.
 
 Rank nothing across different periods. Compute MAE in °C over shared successful days only. Skip unavailable rows for every competitor. Expose a missing score when no common days remain. Interactive weight comparisons are exploratory validation. The charts use only the displayed prefix. Switching the plot to changes leaves the forecast models unchanged.
+
+## M13 · Neural comparison
+For each target t, inputs are exactly t−3 through t−1. Fit on targets 4–24. Freeze both networks after 40 full-batch Adam updates at rate 0.03. Use seed 42 per model, CPU, one thread and deterministic algorithms. Each example starts with zero state. Divide readings by a fixed 10, apply the recurrent cell, project the final state to one estimate and multiply by 10. Minimise training mean squared error in Wh².
+
+Evaluate targets 25–32 at one-hour horizons. Previously observed test hours may enter later input windows. No test label enters training or parameter selection. Compare unrounded MAE in Wh against the last hour and trailing mean of three. Parameter count measures storage complexity. It does not measure runtime. One sequence and one seed cannot demonstrate reliable superiority.

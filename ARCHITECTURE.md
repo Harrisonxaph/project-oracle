@@ -47,3 +47,6 @@ supply.py records reproducible scikit-learn forecasts in supply-data.js separate
 
 ## M12
 statistical.py records a trusted Statsmodels lesson for record.py and separately generates stat-data.js with expanding-window results. statistics.js plots pairs and computes baseline forecasts, error summaries and input validation locally. The v12 shell caches both JavaScript modules. Progress v12 migrates earlier records to the first forecast with weight 0.5. Persist the day, weight, view, constant-series toggle, reveal and drafts. No browser Python download.
+
+## M13
+neural.py records bounded CPU training in neural-data.js. record.py imports its two trusted PyTorch traces. neural.js supplies the rover view, live single-example arithmetic and evaluation. Progress v13 migrates earlier records to a fresh exercise. Save update count, learning rate, chart position, forecast index and drafts. Reload paused. The v13 shell includes both new JS modules. PyTorch is a development dependency only.

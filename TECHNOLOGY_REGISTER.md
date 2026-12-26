@@ -39,3 +39,6 @@ Scikit-learn DecisionTreeRegressor.fit learns squared-error splits and leaf mean
 
 ## Statsmodels 0.14.6
 SimpleExpSmoothing.fit updates a level using a fixed fraction of each new gap. An ordinary Python assignment reproduces each update. ARIMA.fit estimates the dependence between consecutive changes by likelihood. With order (1,1,0) and no drift, forecast(1) restores the predicted change to a level. Both accept ordered numerical observations and return fitted objects with forecast methods. Forecast arrays contain levels. Compare with simple repeats because a short pattern can change. Patsy is a recording dependency. Neither library runs on learner devices.
+
+## PyTorch 2.8.0 CPU
+torch.tensor converts numeric lists to tensors. unsqueeze adds a singleton dimension. backward computes derivatives through recorded operations. SGD.step subtracts a scaled gradient in the introductory example. Live JavaScript reproduces that scalar update. The separate RNN and LSTM accept batch-first tensors of shape [21, 3, 1] during training. Each returns a state sequence and final memory. Linear projects the last three hidden values to one output. Adam uses moving gradient statistics. LSTM adds learned gates and cell state. Check simple baselines first because short datasets may not justify the extra weights.

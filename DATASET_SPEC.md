@@ -31,3 +31,6 @@ Generate 42 days starting Monday with Python Random seed 42. Add inclusive integ
 
 ## Temperature Patterns
 A fixed synthetic 22-day Celsius record in statistical.py includes drift, reversals and unchanged days. Each observation arrives at day end. A separate constant example uses eight 12°C readings to demonstrate undefined autocorrelation and a pre-fit guard. It contributes no scores.
+
+## Rover Energy
+Thirty-two fictional hourly watt-hour totals in neural.py follow an approximate four-hour operating cycle. Samples arrive in order at hour end. Training uses 21 overlapping windows of length three. Eight later windows test the frozen models. The separate one-weight example uses input 2 and target 4 and contributes no rover metrics.

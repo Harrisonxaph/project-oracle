@@ -41,3 +41,6 @@ Supply Chain and lessons 73–80 cover splits, averaging, corrections, depth and
 
 ## M12 · Statistical forecasting
 Temperature Patterns and lessons 81–88 introduce exponential smoothing, first differences, lag pairs, weak stationarity and ARIMA. Recorded Statsmodels fits and matched one-day validation show that smoothing with weight 0.5 averages 1.19°C absolute error versus 1.25°C for ARIMA on this sample. See TESTING for verification. M13 Neural Forecasting remains next.
+
+## M13 · Neural forecasting
+Rover Energy and lessons 89–97 introduce tensors, windows, weighted sums, gradients, optimisation and recurrence. On eight held-out hours the three-reading mean scores 1.625 Wh MAE. RNN and LSTM score 1.160 and 1.144 Wh with 22 and 76 parameters. The small gap is specific to this run. See TESTING for verification. M14 Uncertainty remains next.

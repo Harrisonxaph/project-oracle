@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 12);
+assert.equal(upgraded.version, 13);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 12);
+assert.equal(v3.version, 13);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 12);
+assert.equal(migrated.version, 13);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 12);
+assert.equal(fifth.version, 13);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 12);
+assert.equal(sixth.version, 13);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -675,3 +675,53 @@ import {
   assert.match(statsReview("prediction = altitude - change", 2), /Add/);
 }
 console.log("M12 statistical checks passed");
+import neuro from "./neural-data.js";
+import {
+  neuron,
+  examples,
+  costs,
+  errors as netErrors,
+  netReview,
+  neuralStart,
+} from "./neural.js";
+{
+  assert.deepEqual(costs, [0, 0, 22, 76]);
+  assert.equal(examples.length, 8);
+  examples.forEach(({ past, actual, forecasts }, j) => {
+    assert.deepEqual(past, neuro.values.slice(j + 21, j + 24));
+    assert.equal(actual, neuro.values[j + 24]);
+    assert.equal(forecasts[0], past[2]);
+    assert.equal(forecasts[1], (past[0] + past[1] + past[2]) / 3);
+  });
+  assert.deepEqual(netErrors.slice(0, 2), [2.125, 1.625]);
+  assert.deepEqual(
+    netErrors.slice(2).map((x) => x.toFixed(3)),
+    ["1.160", "1.144"],
+  );
+  for (const m of neuro.models) assert.equal(m.losses.length, 41);
+  assert.deepEqual(neuron(0, 0.1), {
+    weight: 1,
+    prediction: 2,
+    loss: 4,
+    gradient: -8,
+  });
+  assert.equal(neuron(1, 0.1).weight, 1.8);
+  assert.ok(neuron(10, 0.1).loss < neuron(10, 0.01).loss);
+  assert.equal(traces[91][6].values["weight.grad"], -8);
+  assert.equal(traces[91][6].values.weight, 1);
+  assert.equal(traces[91].at(-1).output, "1.8");
+  assert.deepEqual(traces[89][3].values.batch, [
+    [[4], [6], [8]],
+    [[6], [8], [6]],
+  ]);
+  assert.match(netReview(neuralStart().drafts[0], 0), /Stop/);
+  assert.match(netReview("loss = prediction - actual ** 2", 1), /Group/);
+  const old = start();
+  old.version = 12;
+  delete old.net;
+  const upgraded = restore(JSON.stringify(old));
+  assert.deepEqual(upgraded.net, neuralStart());
+  upgraded.net.step = 11;
+  assert.throws(() => restore(JSON.stringify(upgraded)));
+}
+console.log("M13 neural checks passed");
