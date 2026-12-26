@@ -36,3 +36,6 @@ M10 uses recorded ordinary Python lists, sum, len, abs, comparison and remainder
 
 ## M11 tree estimators
 Scikit-learn DecisionTreeRegressor.fit learns squared-error splits and leaf means from numeric rows and order counts. RandomForestRegressor averages 12 trees trained on bootstrap samples. GradientBoostingRegressor adds 12 stages at rate 0.1 to correct residuals under squared loss. Each predict call returns one numerical estimate per row. Tree depth controls complexity. All can struggle when the level shifts beyond their training examples. Compare with simple daily and weekly repeats. Python runs only during recording.
+
+## Statsmodels 0.14.6
+SimpleExpSmoothing.fit updates a level using a fixed fraction of each new gap. An ordinary Python assignment reproduces each update. ARIMA.fit estimates the dependence between consecutive changes by likelihood. With order (1,1,0) and no drift, forecast(1) restores the predicted change to a level. Both accept ordered numerical observations and return fitted objects with forecast methods. Forecast arrays contain levels. Compare with simple repeats because a short pattern can change. Patsy is a recording dependency. Neither library runs on learner devices.

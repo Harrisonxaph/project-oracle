@@ -1,4 +1,12 @@
 import {
+  statsLab,
+  statsNames,
+  statsNotes,
+  statsRef,
+  statsTask,
+  statsReview,
+} from "./statistics.js";
+import {
   cupLab,
   cupNames,
   cupNotes,
@@ -224,20 +232,22 @@ function chart(h, ticket, result, offset = 0, live, exampleTrend = null) {
  ${h.map((v, i) => btn("pt" + i, "", "point", `style="left:${(100 * x(i)) / W}%;top:${(100 * y(v)) / 292}%" aria-label="Day ${i + 1 + offset}, ${v} degrees, index ${i}" aria-pressed="${selected === i}"`)).join("")}</div>`;
 }
 function lab() {
-  const choose = `<div class="switch stations" aria-label="Environment">${["Weather Station", "Energy Grid", "Prediction Laboratory", "Football Analyst", "Mission Control", "Supply Chain"].map((label, i) => btn("station" + i, label, s.station === i ? "active" : "", `aria-pressed="${s.station === i}"`)).join("")}</div>`;
+  const choose = `<div class="switch stations" aria-label="Environment">${["Weather Station", "Energy Grid", "Prediction Laboratory", "Football Analyst", "Mission Control", "Supply Chain", "Temperature Patterns"].map((label, i) => btn("station" + i, label, s.station === i ? "active" : "", `aria-pressed="${s.station === i}"`)).join("")}</div>`;
   return (
     choose +
-    (s.station === 5
-      ? cupLab(s.cup, btn)
-      : s.station === 4
-        ? missionLab(s.mission, btn)
-        : s.station === 3
-          ? football(s.ball, btn)
-          : s.station === 2
-            ? testing(s.test, btn, !!timer)
-            : s.station
-              ? gridLab(s, btn, feedback)
-              : weatherLab())
+    (s.station === 6
+      ? statsLab(s.stats, btn)
+      : s.station === 5
+        ? cupLab(s.cup, btn)
+        : s.station === 4
+          ? missionLab(s.mission, btn)
+          : s.station === 3
+            ? football(s.ball, btn)
+            : s.station === 2
+              ? testing(s.test, btn, !!timer)
+              : s.station
+                ? gridLab(s, btn, feedback)
+                : weatherLab())
   );
 }
 function weatherLab() {
@@ -343,6 +353,7 @@ const names = [
   ...ballNames,
   ...missionNames,
   ...cupNames,
+  ...statsNames,
 ];
 const lessons = [
   [
@@ -377,6 +388,7 @@ Object.assign(
   ballNotes,
   missionNotes,
   cupNotes,
+  statsNotes,
 );
 function studio() {
   const l = s.lesson,
@@ -398,7 +410,7 @@ function studio() {
   return `<h1>Python studio</h1><label>Choose a lesson <select id="lessons">${names.map((n, k) => `<option value="${k}" ${k === l ? "selected" : ""}>${k + 1}. ${n}</option>`).join("")}</select></label>
  ${
    f
-     ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12${f[0].sklearn ? " + SCIKIT-LEARN " + f[0].sklearn : ""}${f[0].pandas ? " + PANDAS " + f[0].pandas : ""}${f[0].version ? " + NUMPY " + f[0].version : ""} · STEP ${i} / ${f.length}</b><p>${lessons[l][0]}</p>
+     ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12${f[0].statsmodels ? " + STATSMODELS " + f[0].statsmodels : ""}${f[0].sklearn ? " + SCIKIT-LEARN " + f[0].sklearn : ""}${f[0].pandas ? " + PANDAS " + f[0].pandas : ""}${f[0].version ? " + NUMPY " + f[0].version : ""} · STEP ${i} / ${f.length}</b><p>${lessons[l][0]}</p>
  <div class="program">${program.map((u, k) => `<code class="${(a?.number ?? i) === k + 1 ? "on" : ""}">${k + 1}  ${esc(u.line)}</code>`).join("")}</div>
  <div class="row controls">${btn("restart", icon("reset"), "", 'aria-label="Restart"')}${btn("back", "Back", "", i ? "" : "disabled")}${btn("play", timer ? "Pause" : "Play")}${btn("step", "Step →", "primary", i === f.length ? "disabled" : "")}<select id="speed" aria-label="Playback speed">${[2600, 1300, 650].map((v) => `<option value="${v}" ${speed === v ? "selected" : ""}>${1300 / v}×</option>`).join("")}</select></div>
  <p aria-live="polite">${i ? (l === 13 ? loopText(a, i === f.length) : lessons[l][i]) : "Predict what line 1 will store, then press Step."}</p>
@@ -416,38 +428,40 @@ function studio() {
        "</code></div>",
    )
    .join("")}</details></section>
- <section>${l >= 72 ? cupRef(l, i) : l >= 64 ? missionRef(l, i) : l >= 57 ? ballRef(l, i) : l >= 50 ? testRef(l, i) : l >= 42 ? seasonRef(l, i, s, btn) : l >= 33 ? timeRef(l, a, i, s, btn) : l >= 25 ? errorReference(l, i) : l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
-     : l >= 72
-       ? cupTask(s.cup, l, btn, esc, feedback)
-       : l >= 64
-         ? missionTask(s.mission, l, btn, esc, feedback)
-         : l >= 57
-           ? ballTask(s.ball, l, btn, esc, feedback)
-           : l >= 50
-             ? testExercise(s.test, l, btn, esc, feedback)
-             : l >= 42
-               ? seasonTask(s, btn, esc, feedback)
-               : l === 38
-                 ? timeLab(s, btn)
-                 : l >= 39
-                   ? timeExercise(s, btn, esc, feedback)
-                   : l === 25
-                     ? manual(s, btn)
-                     : l === 28
-                       ? experiment(s, btn)
-                       : l >= 30
-                         ? errorChallenge(s, btn, esc, feedback)
-                         : l === 19
-                           ? trendLab(s, btn)
-                           : l >= 22
-                             ? trendChallenge(s, btn, esc, feedback)
-                             : l === 12
-                               ? windowLab(s, chart, btn, feedback, selected)
-                               : l >= 15
-                                 ? challenge(s, btn, esc, feedback)
-                                 : l >= 6
-                                   ? activity(s, btn, esc, feedback)
-                                   : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <section>${l >= 80 ? statsRef(l, i) : l >= 72 ? cupRef(l, i) : l >= 64 ? missionRef(l, i) : l >= 57 ? ballRef(l, i) : l >= 50 ? testRef(l, i) : l >= 42 ? seasonRef(l, i, s, btn) : l >= 33 ? timeRef(l, a, i, s, btn) : l >= 25 ? errorReference(l, i) : l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
+     : l >= 80
+       ? statsTask(s.stats, l, btn, esc, feedback)
+       : l >= 72
+         ? cupTask(s.cup, l, btn, esc, feedback)
+         : l >= 64
+           ? missionTask(s.mission, l, btn, esc, feedback)
+           : l >= 57
+             ? ballTask(s.ball, l, btn, esc, feedback)
+             : l >= 50
+               ? testExercise(s.test, l, btn, esc, feedback)
+               : l >= 42
+                 ? seasonTask(s, btn, esc, feedback)
+                 : l === 38
+                   ? timeLab(s, btn)
+                   : l >= 39
+                     ? timeExercise(s, btn, esc, feedback)
+                     : l === 25
+                       ? manual(s, btn)
+                       : l === 28
+                         ? experiment(s, btn)
+                         : l >= 30
+                           ? errorChallenge(s, btn, esc, feedback)
+                           : l === 19
+                             ? trendLab(s, btn)
+                             : l >= 22
+                               ? trendChallenge(s, btn, esc, feedback)
+                               : l === 12
+                                 ? windowLab(s, chart, btn, feedback, selected)
+                                 : l >= 15
+                                   ? challenge(s, btn, esc, feedback)
+                                   : l >= 6
+                                     ? activity(s, btn, esc, feedback)
+                                     : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
  <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
  <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
  <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
@@ -457,7 +471,7 @@ function studio() {
 }
 function progress() {
   return `<h1>Progress</h1><section><h2>Learning record</h2><p>Resume lesson ${s.lesson + 1} · ${names[s.lesson]}</p>${btn("resume", "Resume Python →", "primary")}
- <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17, 22, 23, 24, 30, 31, 32, 39, 40, 41, 47, 48, 49, 54, 55, 56, 61, 62, 63, 69, 70, 71, 77, 78, 79].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => (a.task === 6 && a.note !== "Viewed") || ([18, 25, 37, 44].includes(a.task) && a.source !== "")).length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
+ <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17, 22, 23, 24, 30, 31, 32, 39, 40, 41, 47, 48, 49, 54, 55, 56, 61, 62, 63, 69, 70, 71, 77, 78, 79, 85, 86, 87].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => (a.task === 6 && a.note !== "Viewed") || ([18, 25, 37, 44].includes(a.task) && a.source !== "")).length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
  <p>All three competency levels remain 0 (unassessed here). Scores and structural checks alone cannot prove independent skill.</p>
  <details><summary>Activity & attempts (${s.attempts.length})</summary>${s.attempts
    .slice()
@@ -659,7 +673,32 @@ document.addEventListener("click", (e) => {
         s.cup.day = 0;
         window.scrollTo(0, 0);
         break;
+      case "statsLesson":
+        s.tab = 1;
+        lesson(80);
+        window.scrollTo(0, 0);
+        break;
+      case "openStats":
+        s.station = 6;
+        s.tab = 0;
+        window.scrollTo(0, 0);
+        break;
+      case "statsPrev":
+      case "statsNext":
+        s.stats.index += id === "statsNext" ? 1 : -1;
+        s.stats.shown = false;
+        break;
+      case "statsDiff":
+        s.stats.diff = !s.stats.diff;
+        break;
+      case "statsFlat":
+        s.stats.flat = !s.stats.flat;
+        break;
+      case "statsShow":
+        s.stats.shown = true;
+        break;
       case "station0":
+      case "station6":
       case "station5":
       case "station4":
       case "station3":
@@ -810,6 +849,13 @@ document.addEventListener("click", (e) => {
         return;
       }
       case "judge": {
+        if (s.lesson >= 85) {
+          const j = s.lesson - 85,
+            source = s.stats.drafts[j];
+          feedback = statsReview(source, j);
+          s.attempts.push({ task: s.lesson, source, note: feedback });
+          break;
+        }
         if (s.lesson >= 77) {
           const j = s.lesson - 77,
             source = s.cup.drafts[j];
@@ -983,7 +1029,7 @@ document.addEventListener("click", (e) => {
             ? "oracle-supply.json"
             : id === "report"
               ? "oracle-experiment.json"
-              : "oracle-v11.json";
+              : "oracle-v12.json";
         link.href = URL.createObjectURL(
           new Blob(
             [
@@ -1062,7 +1108,8 @@ app.oninput = (e) => {
   if (["delta", "estimate"].includes(e.target.id))
     $("[role=status]").textContent = "";
   if (e.target.id === "solution") {
-    if (s.lesson >= 77) s.cup.drafts[s.lesson - 77] = e.target.value;
+    if (s.lesson >= 85) s.stats.drafts[s.lesson - 85] = e.target.value;
+    else if (s.lesson >= 77) s.cup.drafts[s.lesson - 77] = e.target.value;
     else if (s.lesson >= 69) s.mission.drafts[s.lesson - 69] = e.target.value;
     else if (s.lesson >= 61) s.ball.drafts[s.lesson - 61] = e.target.value;
     else if (s.lesson >= 54) s.test.drafts[s.lesson - 54] = e.target.value;
@@ -1135,6 +1182,12 @@ app.onchange = async (e) => {
     s.cup.log.push(s.cup.depth);
     render();
     $("#cupDepth").focus({ preventScroll: true });
+    return;
+  }
+  if (el.id === "statsAlpha") {
+    s.stats.alpha = Number(el.value);
+    render();
+    $("#statsAlpha").focus({ preventScroll: true });
     return;
   }
   if (el.dataset.grid) {
@@ -1221,7 +1274,7 @@ app.onchange = async (e) => {
       }
     } catch {
       $("[role=alert]").textContent =
-        "Cannot read this Oracle v1 through v11 file. Progress unchanged.";
+        "Cannot read this Oracle v1 through v12 file. Progress unchanged.";
     }
   }
 };

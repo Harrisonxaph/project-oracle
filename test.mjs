@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 11);
+assert.equal(upgraded.version, 12);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 11);
+assert.equal(v3.version, 12);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 11);
+assert.equal(migrated.version, 12);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 11);
+assert.equal(fifth.version, 12);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 11);
+assert.equal(sixth.version, 12);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -611,3 +611,67 @@ import { initialCup, cupReport, compareCup, cupReview } from "./competition.js";
   assert.equal(traces[75][4].values.tree.threshold, 0.5);
 }
 console.log("M11 benchmark checks passed");
+import statsData from "./stat-data.js";
+import {
+  initialStats,
+  autocorrelation,
+  changes,
+  predictions,
+  summary,
+  statsReview,
+} from "./statistics.js";
+{
+  assert.deepEqual(changes([10, 12, 11]), [2, -1]);
+  assert.equal(autocorrelation([1, 2, 3]), 0);
+  assert.equal(autocorrelation([5, 5, 5]), null);
+  assert.ok(Math.abs(autocorrelation([2, 4, 2]) + 2 / 3) < 1e-12);
+  const { temps, rows, alphas } = statsData;
+  assert.equal(rows.length, 8);
+  rows.forEach((row, i) => {
+    const stop = i + 14;
+    assert.equal(row.stop, stop);
+    assert.equal(row.actual, temps[stop]);
+    const past = temps.slice(0, stop);
+    assert.ok(
+      Math.abs(
+        past.at(-1) + row.coefficient * changes(past).at(-1) - row.level,
+      ) < 1e-5,
+    );
+    alphas.forEach((alpha, j) => {
+      const values = predictions(row, j);
+      assert.equal(values[0], temps[stop - 1]);
+      assert.equal(
+        values[1],
+        (temps[stop - 3] + temps[stop - 2] + temps[stop - 1]) / 3,
+      );
+      const smooth = past
+        .slice(1)
+        .reduce((level, x) => level + alpha * (x - level), past[0]);
+      assert.ok(Math.abs(values[2] - smooth) < 1e-10);
+      assert.equal(values[3], row.level);
+    });
+  });
+  assert.equal(summary(1).mae[0], 1.5);
+  assert.equal(summary(1).mae[3].toFixed(2), "1.25");
+  assert.equal(predictions(statsData.constant, 0), null);
+  assert.deepEqual(
+    summary(1, [statsData.constant, rows[0]]),
+    summary(1, [rows[0]]),
+  );
+  assert.deepEqual(summary(1, [statsData.constant]), {
+    count: 0,
+    mae: [null, null, null, null],
+  });
+  assert.equal(traces[83].at(-1).values.prediction, rows[0].level);
+  assert.equal(traces[80][4].values.level, 12);
+  const old = start();
+  old.version = 11;
+  delete old.stats;
+  const migrated = restore(JSON.stringify(old));
+  assert.deepEqual(migrated.stats, initialStats());
+  migrated.stats.index = 8;
+  assert.throws(() => restore(JSON.stringify(migrated)));
+  assert.match(statsReview(initialStats().drafts[0], 0), /Subtract/);
+  assert.match(statsReview("prediction = altitude - change", 2), /Add/);
+}
+console.log("M12 statistical checks passed");

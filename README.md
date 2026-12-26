@@ -97,3 +97,10 @@ Start at Python studio lesson 73. Predict which branch a scheduled sale takes. A
 Open Supply Chain. Compare depth 1 with depth 8 on the same seven validation days. Check training error too. Select a depth, freeze it and inspect the first day of the final week. Compare the rankings and export the run JSON. Why might repeating yesterday adapt faster than a frozen model? Lessons 78–80 offer repair, independent coding and cooling-system transfer.
 
 [Phone comparison](evidence/supply.jpg) · [Tree replay](evidence/tree.jpg) · [Final week](evidence/supply-test.jpg)
+
+## M12 · Statistical forecasting
+Start at Python studio lesson 81. Move halfway from 10°C towards 14°C, turn levels into changes and pair neighbours. In lesson 84 trace a real Statsmodels ARIMA fit and check why its forecast is already in degrees.
+
+In Temperature Patterns, compare the lag plots for temperatures and changes. Try a higher smoothing weight, reveal tomorrow and inspect the next forecast. Compare all four methods over the same eight days. Try constant readings to see why some calculations are unavailable. Lessons 86–88 cover repair, independent implementation and altitude transfer.
+
+[Phone station](evidence/stat-lab.jpg) · [ARIMA replay](evidence/arima.jpg) · [Differenced series](evidence/stat-diff.jpg)

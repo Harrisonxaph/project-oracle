@@ -28,3 +28,5 @@ M9 uses offline records of actual scikit-learn fits. Keep the four examples fixe
 Mission Control uses one nearest neighbour so learners can trace the forecast to a specific historical day. Restrict changes to nested feature sets for controlled comparisons. Keep a separate original-archive validation summary so the future perturbation cannot alter selection evidence.
 
 M11 varies one shared depth limit while preserving model seeds and ensemble sizes. This controlled comparison does not individually optimise each model. A local JSON record captures settings and scores. No hosted tracker, optimiser or optional XGBoost installation is required.
+
+M12 uses a single ARIMA order to expose its arithmetic without a parameter search. The smoothing control selects recorded fits. A constant series demonstrates a deliberate pre-fit refusal. Numerical exceptions, nonfinite results and nonconvergence are separate failure cases. Treat this small comparison as practice.

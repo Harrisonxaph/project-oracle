@@ -44,3 +44,6 @@ telemetry.js owns ordered feature construction, training ranges, nearest-neighbo
 
 ## M11
 supply.py records reproducible scikit-learn forecasts in supply-data.js separately from the introductory examples in record.py. competition.js combines those records with local baseline calculations, ranks by unrounded MAE and exports a versioned report. The v11 shell caches both JavaScript modules. Progress v11 migrates earlier records to depth 1 with a sealed test. Store depth history, freeze state, day index and drafts. The browser never trains on learner input.
+
+## M12
+statistical.py records a trusted Statsmodels lesson for record.py and separately generates stat-data.js with expanding-window results. statistics.js plots pairs and computes baseline forecasts, error summaries and input validation locally. The v12 shell caches both JavaScript modules. Progress v12 migrates earlier records to the first forecast with weight 0.5. Persist the day, weight, view, constant-series toggle, reveal and drafts. No browser Python download.

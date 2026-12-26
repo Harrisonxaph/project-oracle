@@ -1,3 +1,4 @@
+import { initialStats, validateStats } from "./statistics.js";
 import { initialCup, validateCup } from "./competition.js";
 import { initialMission, validateMission } from "./telemetry.js";
 import { footballStart, validateFootball } from "./football.js";
@@ -7,7 +8,8 @@ import traces from "./traces.js";
 export const history0 = [12, 14, 16, 18, 20];
 export const valid = (x) => Number.isFinite(x) && Math.abs(x) <= 100;
 export const start = () => ({
-  version: 11,
+  version: 12,
+  stats: initialStats(),
   cup: initialCup(),
   mission: initialMission(),
   ball: footballStart(),
@@ -236,7 +238,13 @@ export function restore(raw) {
     s.cup = initialCup();
   }
   validateCup(s.cup);
-  if (!inRange(s.station, 6)) throw Error();
+  if (s.version === 11) {
+    if (s.lesson >= 80 || s.attempts.some((a) => a.task >= 80)) throw Error();
+    s.version = 12;
+    s.stats = initialStats();
+  }
+  validateStats(s.stats);
+  if (!inRange(s.station, 7)) throw Error();
   validateGrid(s.grid);
   const metrics = s.errors;
   const strings = (a, n) =>
@@ -290,13 +298,13 @@ export function restore(raw) {
   if (
     !Array.isArray(s.practice) ||
     !s.practice.slice(2, 4).every((x) => /^(?:[0-9]|[12][0-9]|30)$/.test(x)) ||
-    s.version !== 11 ||
+    s.version !== 12 ||
     s.practice.length !== 6 ||
     !s.practice.every((x) => typeof x === "string") ||
     typeof s.shown !== "boolean" ||
     (s.shown && (!s.rounds.length || s.locked)) ||
     !inRange(s.tab, 3) ||
-    !inRange(s.lesson, 80) ||
+    !inRange(s.lesson, 88) ||
     !inRange(s.step, (traces[s.lesson]?.length ?? 0) + 1) ||
     !inRange(s.mode, 2)
   )
@@ -314,7 +322,7 @@ export function restore(raw) {
     !s.drafts.every((x) => typeof x === "string") ||
     !s.attempts.every(
       (a) =>
-        inRange(a.task, 80) &&
+        inRange(a.task, 88) &&
         typeof a.source === "string" &&
         typeof a.note === "string",
     )
