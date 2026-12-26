@@ -3858,5 +3858,986 @@ export default [
       },
       "output": "7.0"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "shots = 4",
+      "values": {
+        "shots": 4
+      },
+      "types": {
+        "shots": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "slope = 0.5",
+      "values": {
+        "shots": 4,
+        "slope": 0.5
+      },
+      "types": {
+        "shots": "int",
+        "slope": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "start = 0",
+      "values": {
+        "shots": 4,
+        "slope": 0.5,
+        "start": 0
+      },
+      "types": {
+        "shots": "int",
+        "slope": "float",
+        "start": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "prediction = start + slope * shots",
+      "values": {
+        "shots": 4,
+        "slope": 0.5,
+        "start": 0,
+        "prediction": 2.0
+      },
+      "types": {
+        "shots": "int",
+        "slope": "float",
+        "start": "int",
+        "prediction": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(prediction)",
+      "values": {
+        "shots": 4,
+        "slope": 0.5,
+        "start": 0,
+        "prediction": 2.0
+      },
+      "types": {
+        "shots": "int",
+        "slope": "float",
+        "start": "int",
+        "prediction": "float"
+      },
+      "output": "2.0"
+    }
+  ],
+  null,
+  [
+    {
+      "line": "from sklearn.linear_model import LinearRegression",
+      "values": {
+        "LinearRegression": "LinearRegression"
+      },
+      "types": {
+        "LinearRegression": "ABCMeta"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "X = [[0], [2], [4], [6]]",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "goals = [0, 1, 2, 3]",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "model = LinearRegression()",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "model": "unfitted"
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list",
+        "model": "LinearRegression"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "model.fit(X, goals)",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "model": {
+          "coefficient": [
+            0.5
+          ],
+          "intercept": 0.0
+        }
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list",
+        "model": "LinearRegression"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "slope = model.coef_[0]",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "model": {
+          "coefficient": [
+            0.5
+          ],
+          "intercept": 0.0
+        },
+        "slope": 0.5
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list",
+        "model": "LinearRegression",
+        "slope": "float64"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "start = model.intercept_",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "model": {
+          "coefficient": [
+            0.5
+          ],
+          "intercept": 0.0
+        },
+        "slope": 0.5,
+        "start": 0.0
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list",
+        "model": "LinearRegression",
+        "slope": "float64",
+        "start": "float64"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "next_games = [[2], [4], [6]]",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "model": {
+          "coefficient": [
+            0.5
+          ],
+          "intercept": 0.0
+        },
+        "slope": 0.5,
+        "start": 0.0,
+        "next_games": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list",
+        "model": "LinearRegression",
+        "slope": "float64",
+        "start": "float64",
+        "next_games": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "predictions = model.predict(next_games)",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "model": {
+          "coefficient": [
+            0.5
+          ],
+          "intercept": 0.0
+        },
+        "slope": 0.5,
+        "start": 0.0,
+        "next_games": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "predictions": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list",
+        "model": "LinearRegression",
+        "slope": "float64",
+        "start": "float64",
+        "next_games": "list",
+        "predictions": "ndarray"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "print(predictions)",
+      "values": {
+        "LinearRegression": "LinearRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "goals": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "model": {
+          "coefficient": [
+            0.5
+          ],
+          "intercept": 0.0
+        },
+        "slope": 0.5,
+        "start": 0.0,
+        "next_games": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "predictions": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      "types": {
+        "LinearRegression": "ABCMeta",
+        "X": "list",
+        "goals": "list",
+        "model": "LinearRegression",
+        "slope": "float64",
+        "start": "float64",
+        "next_games": "list",
+        "predictions": "ndarray"
+      },
+      "output": "[1. 2. 3.]",
+      "sklearn": "1.8.0"
+    }
+  ],
+  [
+    {
+      "line": "from sklearn.linear_model import LogisticRegression",
+      "values": {
+        "LogisticRegression": "LogisticRegression"
+      },
+      "types": {
+        "LogisticRegression": "type"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "X = [[0], [2], [4], [6]]",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "wins = [0, 0, 1, 1]",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "model = LogisticRegression()",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "model": "unfitted"
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list",
+        "model": "LogisticRegression"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "model.fit(X, wins)",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "model": {
+          "coefficient": [
+            [
+              0.9230404501515658
+            ]
+          ],
+          "intercept": [
+            -2.7692277419410143
+          ]
+        }
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list",
+        "model": "LogisticRegression"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "classes = model.classes_",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "model": {
+          "coefficient": [
+            [
+              0.9230404501515658
+            ]
+          ],
+          "intercept": [
+            -2.7692277419410143
+          ]
+        },
+        "classes": [
+          0,
+          1
+        ]
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list",
+        "model": "LogisticRegression",
+        "classes": "ndarray"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "next_games = [[2], [4], [6]]",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "model": {
+          "coefficient": [
+            [
+              0.9230404501515658
+            ]
+          ],
+          "intercept": [
+            -2.7692277419410143
+          ]
+        },
+        "classes": [
+          0,
+          1
+        ],
+        "next_games": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list",
+        "model": "LogisticRegression",
+        "classes": "ndarray",
+        "next_games": "list"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "chances = model.predict_proba(next_games)",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "model": {
+          "coefficient": [
+            [
+              0.9230404501515658
+            ]
+          ],
+          "intercept": [
+            -2.7692277419410143
+          ]
+        },
+        "classes": [
+          0,
+          1
+        ],
+        "next_games": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "chances": [
+          [
+            0.7156828622442535,
+            0.28431713775574646
+          ],
+          [
+            0.28436043701414426,
+            0.7156395629858557
+          ],
+          [
+            0.05902169704992233,
+            0.9409783029500777
+          ]
+        ]
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list",
+        "model": "LogisticRegression",
+        "classes": "ndarray",
+        "next_games": "list",
+        "chances": "ndarray"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "first = chances[0][1]",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "model": {
+          "coefficient": [
+            [
+              0.9230404501515658
+            ]
+          ],
+          "intercept": [
+            -2.7692277419410143
+          ]
+        },
+        "classes": [
+          0,
+          1
+        ],
+        "next_games": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "chances": [
+          [
+            0.7156828622442535,
+            0.28431713775574646
+          ],
+          [
+            0.28436043701414426,
+            0.7156395629858557
+          ],
+          [
+            0.05902169704992233,
+            0.9409783029500777
+          ]
+        ],
+        "first": 0.28431713775574646
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list",
+        "model": "LogisticRegression",
+        "classes": "ndarray",
+        "next_games": "list",
+        "chances": "ndarray",
+        "first": "float64"
+      },
+      "output": "",
+      "sklearn": "1.8.0"
+    },
+    {
+      "line": "print(round(first, 2))",
+      "values": {
+        "LogisticRegression": "LogisticRegression",
+        "X": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "wins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "model": {
+          "coefficient": [
+            [
+              0.9230404501515658
+            ]
+          ],
+          "intercept": [
+            -2.7692277419410143
+          ]
+        },
+        "classes": [
+          0,
+          1
+        ],
+        "next_games": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "chances": [
+          [
+            0.7156828622442535,
+            0.28431713775574646
+          ],
+          [
+            0.28436043701414426,
+            0.7156395629858557
+          ],
+          [
+            0.05902169704992233,
+            0.9409783029500777
+          ]
+        ],
+        "first": 0.28431713775574646
+      },
+      "types": {
+        "LogisticRegression": "type",
+        "X": "list",
+        "wins": "list",
+        "model": "LogisticRegression",
+        "classes": "ndarray",
+        "next_games": "list",
+        "chances": "ndarray",
+        "first": "float64"
+      },
+      "output": "0.28",
+      "sklearn": "1.8.0"
+    }
   ]
 ]

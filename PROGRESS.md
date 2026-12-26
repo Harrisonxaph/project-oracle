@@ -29,3 +29,6 @@ Implemented lessons 43–50 and Energy Grid practice. Verified four CPython reco
 
 ## M8 · Forecast testing
 Prediction Laboratory and lessons 51–57 delivered with ordered splits, two histories, three horizons, playback, frozen final selection, replay and export. Three recorded CPython examples cover a safe slice, target indexing and rolling mean. Browser and numerical checks passed as recorded in TESTING. Next is M9 Machine Learning.
+
+## M9 · Machine learning
+Lessons 58–64 introduce a feature and target, manual fitting, scikit-learn regression and binary classification, debugging and transfer. Football Analyst compares frozen predictions on two sets of later results. The fitted line wins the continuation 0 to 1 in goal MAE. The baseline wins the reversal by the same margin. See TESTING for verification. M10 Feature Engineering remains next.

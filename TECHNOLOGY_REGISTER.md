@@ -26,3 +26,8 @@ The live browser uses a JavaScript Map keyed by validated ISO dates, a six-date 
 M7 uses plain Python lists, len and a conditional in four recorded examples. Live JavaScript uses array indexing for fixed intervals and SVG for paired week profiles. Use a date index for irregular reports. No model fitting or new runtime dependency is involved.
 
 M8 uses Python list slices, sum, len and abs in trusted recordings. The browser uses JavaScript array slices and reductions for live scoring, CSS bars for the ordered timeline and local JSON downloads. No trained estimator, external service or additional runtime dependency.
+
+## scikit-learn 1.8.0
+Development-only CPython recordings. LinearRegression.fit takes a two-dimensional feature table and a matching target vector. It learns a slope and intercept by minimising squared residuals. predict returns an array of numerical estimates. For one feature, ordinary multiplication and addition reproduce inference. A straight line is easy to inspect but can extrapolate impossible counts.
+
+LogisticRegression.fit uses binary labels, a logistic transformation and regularised log loss. predict_proba returns an array with one column per class in classes_ order. A threshold gives a decision. Probability quality requires separate evaluation. Prefer a simple baseline if added complexity fails on later events. Learner devices download the recorded data without Python packages.

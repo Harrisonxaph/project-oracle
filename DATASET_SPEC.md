@@ -19,3 +19,6 @@ Index 0 starts Monday at midnight. Each of 336 consecutive slots represents one 
 
 ## Depot orders
 Twenty-four fictional daily counts use seed 17. For zero-based position i, start at 10, add one per completed three days, then add the remainder of (17 + 11i + i²) divided by seven. Subtract five from day 19 onward. This deliberate shift challenges validation choices. No gaps, timestamps, learned preprocessing or outside inputs.
+
+## Northport
+Fictional chronological games. For each of six pre-match shots record whether it was on target, then count hits. Training hit counts 0, 2, 4, 6 pair with goals 0, 1, 2, 3 and win labels 0, 0, 1, 1. Later games have hits 2, 4, 6 and opposition scores 1, 1, 2. Northport scores 1, 2, 3 in the continuation or 3, 3, 3 in the reversal. Both examples are deliberately constructed. No live data or random seed is needed.
