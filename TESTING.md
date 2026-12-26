@@ -1,7 +1,7 @@
 # Verification
 Use Python 3.12 and Node 24 from the project root. No CI or deployment is needed.
 
-1. Run `python record.py` then `git diff --exit-code traces.js`. Eleven trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
+1. Install the recording dependency with `python -m pip install numpy==2.3.5` in a development environment. Run `python record.py` then `git diff --exit-code traces.js`. Fourteen trusted CPython programs must reproduce every line, namespace, type and printed output. The generator also asserts final outputs 21.5, 12, 20, 16.0 and 3 for the first five examples. M3 adds a slice, loop and weighted forecast.
 2. Run `node test.mjs`. Checks five-value ordering, bad inputs, baseline isolation, reproducible reveals across 100 rounds, scoring, import integrity and structural review.
 3. For development only install Playwright for Python (tested 1.62.0) with Chromium and WebKit and their platform dependencies. Run `python browser_test.py` on Linux. It launches temporary loopback HTTP servers, prefers system Chromium, saves screenshots under /tmp, closes each server and reloads through the service worker.
 
@@ -22,3 +22,8 @@ Chromium and WebKit passed the expanded browser suite including all existing wid
 ## M4 run
 CPython assertions check the signed change forecast, skipped branch, call order, bound arguments and returned 22. Node checks cover rising, falling, flat, negative and single readings, rejected inputs, unclipped extrapolation, v3 ticket migration, tampering, function scope and targeted feedback.
 Chromium and WebKit passed the expanded suite including the previous viewport matrix, correct and incorrect manual arithmetic, reversal and continuation, one-day fallback, Boolean replay, reload at return, repair, reconstruction, rover transfer, export/import and offline resume. Inspected phone, tablet and desktop renders. Physical iOS and assistive technology remain unverified.
+
+## M5 run
+CPython 3.12 and NumPy 2.3.5 regenerated all 14 programs. Matched scalar and vector summaries on opposite signs, zeros, an isolated outlier and unequal errors. Node verified unrounded MAE agreement with each competitor, cancellation, units via expected squared and root values, ties, rank reversal, rejection of empty and nonfinite errors, assessment feedback and v4 migration.
+
+Chromium and WebKit passed the expanded suite across the existing viewport matrix. Checks included a visible expanded six-row scorecard after resize, wrong and corrected arithmetic, scalar and NumPy output, keyboard outlier adjustment, bias switching, reload, three coding prompts, JSON restoration and offline resume. Inspected phone experiment and diagnostic rows, tablet NumPy replay and desktop comparisons. Browser emulation only. Physical iOS and VoiceOver remain outstanding.

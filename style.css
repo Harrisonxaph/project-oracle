@@ -840,3 +840,150 @@ table {
   display: block;
   width: 100%;
 }
+.metricInput {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.metricInput input {
+  width: 45%;
+}
+.metrics table,
+.breakdown {
+  font-size: clamp(12px, 1.3vw, 15px);
+  font-variant-numeric: tabular-nums;
+  border-spacing: 0;
+}
+.metrics td,
+.metrics th,
+.breakdown td,
+.breakdown th {
+  padding: 10px 1px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.metrics p {
+  font-size: 14px;
+}
+.missplot,
+.errorSeries {
+  background: #0b1322;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 18px 0;
+}
+.missplot > div,
+.pair {
+  display: grid;
+  grid-template-columns: 52px 1fr 54px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+}
+.missplot > div:last-child {
+  color: var(--muted);
+  text-align: center;
+}
+.missplot strong {
+  text-align: right;
+}
+.axis {
+  position: relative;
+  height: 28px;
+  background: linear-gradient(
+    to right,
+    transparent 49.6%,
+    #78859e 49.6% 50.4%,
+    transparent 50.4%
+  );
+}
+.axis span {
+  position: absolute;
+  top: 6px;
+  height: 16px;
+  border-radius: 4px;
+}
+.positive {
+  left: 50%;
+  background: var(--cyan);
+}
+.negative {
+  right: 50%;
+  background: #ffbf78;
+}
+.pair {
+  grid-template-columns: 48px 1fr 74px;
+  font-size: 14px;
+  min-height: 60px;
+}
+.pair > div {
+  border-left: 1px solid #63769a;
+}
+.pair > div div {
+  height: 10px;
+  border-radius: 0 6px 6px 0;
+  background: var(--cyan);
+  margin: 4px 0;
+}
+.pair > div div + div {
+  background: var(--violet);
+  width: 16.66667%;
+}
+.pair code {
+  font-size: 13px;
+  text-align: right;
+}
+.errorSeries small {
+  color: var(--muted);
+}
+.sliderLabel input {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--cyan);
+  display: block;
+}
+.verdict p {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #1a2942;
+  border-radius: 10px;
+}
+.verdict strong {
+  color: var(--cyan);
+}
+.pair {
+  grid-template-columns: 46px 12px 1fr 72px;
+  gap: 6px;
+}
+.barLabels {
+  font-size: 11px;
+  line-height: 14px;
+}
+.keyA {
+  color: var(--cyan);
+}
+.keyB {
+  color: var(--violet);
+}
+.biasToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.biasToggle input {
+  width: 20px;
+  accent-color: var(--violet);
+}
+.scoreDetail {
+  padding: 8px;
+}
+.scoreDetail .metrics table {
+  font-size: clamp(11px, 3.2vw, 15px);
+}
+.scoreDetail th:first-child {
+  width: 24%;
+}

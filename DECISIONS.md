@@ -12,3 +12,6 @@ Compare five entrants at identical forecast origins. Fix competition weights to 
 
 ## M4
 Use the last observed change to teach extrapolation. This keeps the arithmetic reproducible by hand. Distinguish missing change from a measured zero. Compare reversal and continuation under controlled conditions. Keep the one-day fallback outside scored rounds.
+
+## M5
+Keep the established MAE ranking. Add diagnostics for the same completed forecasts. Isolate the adjustable demonstration from competition. Use NumPy during trusted trace generation only, with ordinary Python checks for each metric. This preserves static offline use and avoids shipping a heavy numerical runtime.

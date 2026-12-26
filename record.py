@@ -138,6 +138,60 @@ def trend_traces():
     return [None, None, None, change, None, condition, function]
 
 
+def error_record(lines):
+    """Run trusted scalar or NumPy lines. Freeze arrays and module names as JSON."""
+    from types import ModuleType
+    import numpy as np
+
+    def freeze(value):
+        if isinstance(value, ModuleType):
+            return value.__name__
+        if isinstance(value, np.ndarray):
+            return value.tolist()
+        if isinstance(value, np.generic):
+            return value.item()
+        return value
+
+    frames, state = [], {}
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        for line in lines:
+            exec(line, {}, state)
+            frames.append(dict(line=line, values={k: freeze(v) for k,v in state.items()},
+                               types={k: type(v).__name__ for k,v in state.items()},
+                               output=output.getvalue().strip()))
+    return frames
+
+
+def error_traces():
+    import math
+    import numpy as np
+    distance = error_record(["errors = [2, -2]", "bias = sum(errors) / len(errors)",
+                             "first = abs(errors[0])", "second = abs(errors[1])",
+                             "mae = (first + second) / len(errors)", "print(mae)"])
+    squares = error_record(["import math", "errors = [2, -2]",
+                            "first = errors[0] ** 2", "second = errors[1] ** 2",
+                            "mse = (first + second) / len(errors)",
+                            "rmse = math.sqrt(mse)", "print(rmse)"])
+    vector = error_record(["import numpy as np", "actual = np.array([20, 20, 20, 20])",
+                           "forecast = np.array([20, 20, 20, 14])",
+                           "errors = actual - forecast", "bias = np.mean(errors)",
+                           "mae = np.mean(np.abs(errors))", "mse = np.mean(errors ** 2)",
+                           "rmse = np.sqrt(mse)", "print(rmse)"])
+    vector[0]["version"] = np.__version__
+    assert distance[-1]["values"]["bias"] == 0 and distance[-1]["output"] == "2.0"
+    assert squares[-1]["values"]["mse"] == 4 and squares[-1]["output"] == "2.0"
+    for errors in ([2,-2], [0,0,0,6], [2,-2,2,-2], [-3,1,7], [0]):
+        a = np.array(errors)
+        mse = sum(e**2 for e in errors)/len(errors)
+        scalar = [sum(errors)/len(errors), sum(abs(e) for e in errors)/len(errors),
+                  mse, math.sqrt(mse)]
+        np.testing.assert_allclose(scalar, [np.mean(a), np.mean(np.abs(a)),
+                                           np.mean(a**2), np.sqrt(np.mean(a**2))])
+    assert [vector[-1]["values"][k] for k in ("bias","mae","mse","rmse")] == [1.5,1.5,9,3]
+    return [None, None, None, None, distance, squares, None, vector]
+
+
 if __name__ == "__main__":
     examples = [
         ["today = 20", "guess = 21.5", "print(guess)"],
@@ -153,4 +207,5 @@ if __name__ == "__main__":
     traces[3:3] = [None] * 4
     traces.extend(window_traces())
     traces.extend(trend_traces())
+    traces.extend(error_traces())
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

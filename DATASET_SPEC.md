@@ -5,3 +5,6 @@ Explore accepts five finite numbers including zero and negatives within those bo
 
 ## M4 examples
 The practice thermometer offers whole values from 0 to 30°C. Its default sequence of 18, 20 and 17 illustrates a reversal. The third value is used only for comparison. The forecast function receives just the selected history. With one day it receives only today. The fictional rover exercise uses evenly spaced charge measurements in arbitrary units.
+
+## M5 illustrative records
+Two 20°C observations and forecasts of 18 and 22 yield errors +2 and −2. The hand exercise instead uses 10°C and forecasts 7 and 13. The live comparison holds four observations at 20°C. A predicts 20 on the first three days and 20 minus the selected miss (0–12) on the last. B alternates 18 and 22, or stays at 18. These are constructed examples of error patterns, excluded from scored experiments and model fitting.

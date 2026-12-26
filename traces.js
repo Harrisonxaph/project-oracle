@@ -1266,5 +1266,516 @@ export default [
       "result": null,
       "output": "22"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "errors = [2, -2]",
+      "values": {
+        "errors": [
+          2,
+          -2
+        ]
+      },
+      "types": {
+        "errors": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "bias = sum(errors) / len(errors)",
+      "values": {
+        "errors": [
+          2,
+          -2
+        ],
+        "bias": 0.0
+      },
+      "types": {
+        "errors": "list",
+        "bias": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "first = abs(errors[0])",
+      "values": {
+        "errors": [
+          2,
+          -2
+        ],
+        "bias": 0.0,
+        "first": 2
+      },
+      "types": {
+        "errors": "list",
+        "bias": "float",
+        "first": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "second = abs(errors[1])",
+      "values": {
+        "errors": [
+          2,
+          -2
+        ],
+        "bias": 0.0,
+        "first": 2,
+        "second": 2
+      },
+      "types": {
+        "errors": "list",
+        "bias": "float",
+        "first": "int",
+        "second": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "mae = (first + second) / len(errors)",
+      "values": {
+        "errors": [
+          2,
+          -2
+        ],
+        "bias": 0.0,
+        "first": 2,
+        "second": 2,
+        "mae": 2.0
+      },
+      "types": {
+        "errors": "list",
+        "bias": "float",
+        "first": "int",
+        "second": "int",
+        "mae": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(mae)",
+      "values": {
+        "errors": [
+          2,
+          -2
+        ],
+        "bias": 0.0,
+        "first": 2,
+        "second": 2,
+        "mae": 2.0
+      },
+      "types": {
+        "errors": "list",
+        "bias": "float",
+        "first": "int",
+        "second": "int",
+        "mae": "float"
+      },
+      "output": "2.0"
+    }
+  ],
+  [
+    {
+      "line": "import math",
+      "values": {
+        "math": "math"
+      },
+      "types": {
+        "math": "module"
+      },
+      "output": ""
+    },
+    {
+      "line": "errors = [2, -2]",
+      "values": {
+        "math": "math",
+        "errors": [
+          2,
+          -2
+        ]
+      },
+      "types": {
+        "math": "module",
+        "errors": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "first = errors[0] ** 2",
+      "values": {
+        "math": "math",
+        "errors": [
+          2,
+          -2
+        ],
+        "first": 4
+      },
+      "types": {
+        "math": "module",
+        "errors": "list",
+        "first": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "second = errors[1] ** 2",
+      "values": {
+        "math": "math",
+        "errors": [
+          2,
+          -2
+        ],
+        "first": 4,
+        "second": 4
+      },
+      "types": {
+        "math": "module",
+        "errors": "list",
+        "first": "int",
+        "second": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "mse = (first + second) / len(errors)",
+      "values": {
+        "math": "math",
+        "errors": [
+          2,
+          -2
+        ],
+        "first": 4,
+        "second": 4,
+        "mse": 4.0
+      },
+      "types": {
+        "math": "module",
+        "errors": "list",
+        "first": "int",
+        "second": "int",
+        "mse": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "rmse = math.sqrt(mse)",
+      "values": {
+        "math": "math",
+        "errors": [
+          2,
+          -2
+        ],
+        "first": 4,
+        "second": 4,
+        "mse": 4.0,
+        "rmse": 2.0
+      },
+      "types": {
+        "math": "module",
+        "errors": "list",
+        "first": "int",
+        "second": "int",
+        "mse": "float",
+        "rmse": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(rmse)",
+      "values": {
+        "math": "math",
+        "errors": [
+          2,
+          -2
+        ],
+        "first": 4,
+        "second": 4,
+        "mse": 4.0,
+        "rmse": 2.0
+      },
+      "types": {
+        "math": "module",
+        "errors": "list",
+        "first": "int",
+        "second": "int",
+        "mse": "float",
+        "rmse": "float"
+      },
+      "output": "2.0"
+    }
+  ],
+  null,
+  [
+    {
+      "line": "import numpy as np",
+      "values": {
+        "np": "numpy"
+      },
+      "types": {
+        "np": "module"
+      },
+      "output": "",
+      "version": "2.3.5"
+    },
+    {
+      "line": "actual = np.array([20, 20, 20, 20])",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray"
+      },
+      "output": ""
+    },
+    {
+      "line": "forecast = np.array([20, 20, 20, 14])",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "forecast": [
+          20,
+          20,
+          20,
+          14
+        ]
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray",
+        "forecast": "ndarray"
+      },
+      "output": ""
+    },
+    {
+      "line": "errors = actual - forecast",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "forecast": [
+          20,
+          20,
+          20,
+          14
+        ],
+        "errors": [
+          0,
+          0,
+          0,
+          6
+        ]
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray",
+        "forecast": "ndarray",
+        "errors": "ndarray"
+      },
+      "output": ""
+    },
+    {
+      "line": "bias = np.mean(errors)",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "forecast": [
+          20,
+          20,
+          20,
+          14
+        ],
+        "errors": [
+          0,
+          0,
+          0,
+          6
+        ],
+        "bias": 1.5
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray",
+        "forecast": "ndarray",
+        "errors": "ndarray",
+        "bias": "float64"
+      },
+      "output": ""
+    },
+    {
+      "line": "mae = np.mean(np.abs(errors))",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "forecast": [
+          20,
+          20,
+          20,
+          14
+        ],
+        "errors": [
+          0,
+          0,
+          0,
+          6
+        ],
+        "bias": 1.5,
+        "mae": 1.5
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray",
+        "forecast": "ndarray",
+        "errors": "ndarray",
+        "bias": "float64",
+        "mae": "float64"
+      },
+      "output": ""
+    },
+    {
+      "line": "mse = np.mean(errors ** 2)",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "forecast": [
+          20,
+          20,
+          20,
+          14
+        ],
+        "errors": [
+          0,
+          0,
+          0,
+          6
+        ],
+        "bias": 1.5,
+        "mae": 1.5,
+        "mse": 9.0
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray",
+        "forecast": "ndarray",
+        "errors": "ndarray",
+        "bias": "float64",
+        "mae": "float64",
+        "mse": "float64"
+      },
+      "output": ""
+    },
+    {
+      "line": "rmse = np.sqrt(mse)",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "forecast": [
+          20,
+          20,
+          20,
+          14
+        ],
+        "errors": [
+          0,
+          0,
+          0,
+          6
+        ],
+        "bias": 1.5,
+        "mae": 1.5,
+        "mse": 9.0,
+        "rmse": 3.0
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray",
+        "forecast": "ndarray",
+        "errors": "ndarray",
+        "bias": "float64",
+        "mae": "float64",
+        "mse": "float64",
+        "rmse": "float64"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(rmse)",
+      "values": {
+        "np": "numpy",
+        "actual": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "forecast": [
+          20,
+          20,
+          20,
+          14
+        ],
+        "errors": [
+          0,
+          0,
+          0,
+          6
+        ],
+        "bias": 1.5,
+        "mae": 1.5,
+        "mse": 9.0,
+        "rmse": 3.0
+      },
+      "types": {
+        "np": "module",
+        "actual": "ndarray",
+        "forecast": "ndarray",
+        "errors": "ndarray",
+        "bias": "float64",
+        "mae": "float64",
+        "mse": "float64",
+        "rmse": "float64"
+      },
+      "output": "3.0"
+    }
   ]
 ]

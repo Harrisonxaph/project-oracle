@@ -19,3 +19,8 @@ record.py uses CPython line events and the module return event to capture the st
 trend.js supplies the live reversal diagram, lesson explanations and narrow structural rubric. model.js owns extrapolation, ticket formation and v4 migration. The shell cache includes trend.js. Keep the existing storage key so v1–v3 records can be upgraded with default practice state. Older builds cannot read v4 backups.
 
 The CPython recorder tracks pending source positions per frame. A call event captures bound arguments, a return event captures the result before the caller stores it, and the next caller snapshot captures assignment. The source listing includes skipped branches. Only executed positions appear in history. Function objects are represented by name and type for JSON. No user text enters the recorder.
+
+## M5
+errors.js holds pure error summaries, teaching content, controlled comparisons and structural review. Live diagnostics use completed tickets only. Progress v5 migrates v4 after prior upgrades and adds practice answers, drafts, miss size and bias control. Existing forecasts and ranking are unchanged. Cache v5 includes errors.js. Keep an export before downgrading.
+
+record.py imports NumPy only in the developer recording process. The trusted examples freeze arrays as lists, modules by name and scalars by value while retaining their actual type names and NumPy version in traces.js. Browsers receive data and never need a Python runtime.

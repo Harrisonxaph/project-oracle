@@ -17,3 +17,8 @@ Practice permits lengths 1–5 with integer votes 0–9 per observation. Reject 
 Difference means newer value minus older value. From the common five-day prefix, subtract the penultimate reading from the last and add that signed change to the last. Store this one-step trend forecast before generating the outcome. It is an unfitted rule. Report six-way mean absolute distances only on matched M4 rounds. M1–M3 tickets retain their original forecast sets, even across a pending reveal.
 
 For a single observation the practice lab repeats that value with an unknown change. Reject empty, nonfinite and invalid histories. Keep extrapolated values unclipped even if they exceed the permitted input range. Otherwise the forecast would no longer match the lesson. Reversal examples are unscored and independent of the scored weather generator.
+
+## M5 evaluation
+Every metric uses the same completed rows within each existing competitor group. For each day subtract forecast from actual. Bias here means the sample mean of those signed residuals. Positive means predictions ran low. Opposite signs can cancel. MAE averages absolute values, MSE averages squared values and RMSE takes the nonnegative square root of MSE. Report MSE in °C² and the other measures in °C. Only MAE sets the competition order. Live calculations retain unrounded values.
+
+The separate four-day illustration varies a single outlier or the sign pattern of B. The relative penalty for large misses can reverse rankings between MAE and RMSE. MSE and RMSE have identical ordering. Choose a cost measure before evaluating, and avoid inferring systematic bias from a short run. Percentage errors are undefined at zero and unstable near zero. Ratios of Celsius readings also depend on an arbitrary origin.

@@ -1,4 +1,15 @@
 import {
+  errorNames,
+  errorNotes,
+  errorReference,
+  manual,
+  experiment,
+  checkMath,
+  errorChallenge,
+  reviewError,
+  scorecard,
+} from "./errors.js";
+import {
   trendNames,
   trendNotes,
   trendReference,
@@ -192,6 +203,7 @@ function lab() {
  <p class="hint">${free ? "Explore without changing your score." : "Lock your guess before the reveal."}</p>`
  }
  <div class="rule"><strong>■ &nbsp;Last-value baseline</strong><p>A simple rule repeats the latest reading (${num(h[4])}°C). No model is trained.</p>${!t || t.mean != null ? `<strong class="pink">▲ Historical mean</strong><p>Add all five readings and divide by five. That gives ${num(mean(h))}°C.</p>` : ""}${btn("average", "Average laboratory →")}</div><div role="alert"></div></section></div>
+ <section class="lesson row spread"><div><b class="eyebrow">M5 · EVALUATION</b><h2>How far off were the forecasts?</h2></div>${btn("errors", "Prediction errors →")}</section>
  <section class="lesson row spread"><div class="row">${icon("book")}<div><b class="eyebrow">PYTHON LESSON ${s.lesson + 1} / ${names.length}</b><h2>${names[s.lesson]}</h2></div></div>${btn("resume", s.step || s.lesson ? "Resume lesson →" : "Start lesson →")}</section>
  <details><summary>How to play · ${mode}</summary><p>A forecast is a guess about a future measurement. Live browser calculation with fictional data. Read left to right, oldest to newest. Tap a dot to see its list positions. In competition, you and the rules see the same five days. The question mark conceals tomorrow. Reset replays the same fictional weather, so remembered answers give you an advantage. Explore uses a separate, fixed cooling example.</p></details>
  ${!free && n ? results(rs) : ""}`;
@@ -219,7 +231,8 @@ function results(rs) {
       const keys = competitors(rows[0]).sort(
         (a, b) => score(rows, a) - score(rows, b),
       );
-      return `<details open><summary>${title} · ${rows.length} scored</summary><p>Average distance in °C, lowest first. Add each miss and divide by rounds. Equal distances tie. Scores use unrounded values.</p>${keys.map((k) => `<div class="row spread">${labels[k]}<strong>${num(score(rows, k))}°C</strong></div>`).join("")}
+      return `<details open><summary>${title === "M4" ? "Six competitors" : title} · ${rows.length} scored</summary><p>Average distance in °C, lowest first. Add each miss and divide by rounds. Equal distances tie. Scores use unrounded values.</p>${keys.map((k) => `<div class="row spread">${labels[k]}<strong>${num(score(rows, k))}°C</strong></div>`).join("")}
+ ${scorecard(rows, keys, labels)}
  ${rows
    .map(
      (r) =>
@@ -246,6 +259,7 @@ const names = [
   ...topics,
   ...titles,
   ...trendNames,
+  ...errorNames,
 ];
 const lessons = [
   [
@@ -269,7 +283,7 @@ const lessons = [
 ];
 lessons[7] = explanations[0];
 lessons[8] = explanations[1];
-Object.assign(lessons, guidance, trendNotes);
+Object.assign(lessons, guidance, trendNotes, errorNotes);
 function studio() {
   const l = s.lesson,
     i = s.step,
@@ -283,13 +297,13 @@ function studio() {
     Object.entries(frame?.values || {})
       .map(
         ([k, v]) =>
-          `<div>${k} · ${frame.types[k]} <code>${frame.types[k] === "bool" ? (v ? "True" : "False") : frame.types[k] === "float" && Number.isInteger(v) ? v.toFixed(1) : JSON.stringify(v)}</code></div>`,
+          `<div>${k} · ${frame.types[k]} <code>${frame.types[k] === "bool" ? (v ? "True" : "False") : ["float", "float64"].includes(frame.types[k]) && Number.isInteger(v) ? v.toFixed(1) : JSON.stringify(v)}</code></div>`,
       )
       .join("") || "Empty";
   return `<h1>Python studio</h1><label>Choose a lesson <select id="lessons">${names.map((n, k) => `<option value="${k}" ${k === l ? "selected" : ""}>${k + 1}. ${n}</option>`).join("")}</select></label>
  ${
    f
-     ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12 · STEP ${i} / ${f.length}</b><p>${lessons[l][0]}</p>
+     ? `<div class="grid"><section><b class="eyebrow">RECORDED CPYTHON 3.12${f[0].version ? " + NUMPY " + f[0].version : ""} · STEP ${i} / ${f.length}</b><p>${lessons[l][0]}</p>
  <div class="program">${program.map((u, k) => `<code class="${(a?.number ?? i) === k + 1 ? "on" : ""}">${k + 1}  ${esc(u.line)}</code>`).join("")}</div>
  <div class="row controls">${btn("restart", icon("reset"), "", 'aria-label="Restart"')}${btn("back", "Back", "", i ? "" : "disabled")}${btn("play", timer ? "Pause" : "Play")}${btn("step", "Step →", "primary", i === f.length ? "disabled" : "")}<select id="speed" aria-label="Playback speed">${[2600, 1300, 650].map((v) => `<option value="${v}" ${speed === v ? "selected" : ""}>${1300 / v}×</option>`).join("")}</select></div>
  <p aria-live="polite">${i ? (l === 13 ? loopText(a, i === f.length) : lessons[l][i]) : "Predict what line 1 will store, then press Step."}</p>
@@ -306,18 +320,24 @@ function studio() {
        "</p>",
    )
    .join("")}</details></section>
- <section>${l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
-     : l === 19
-       ? trendLab(s, btn)
-       : l >= 22
-         ? trendChallenge(s, btn, esc, feedback)
-         : l === 12
-           ? windowLab(s, chart, btn, feedback, selected)
-           : l >= 15
-             ? challenge(s, btn, esc, feedback)
-             : l >= 6
-               ? activity(s, btn, esc, feedback)
-               : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
+ <section>${l >= 25 ? errorReference(l, i) : l >= 18 ? trendReference(l, a, i, chart, history0, btn, feedback) : l === 8 ? `<div id="thermo">${thermometer(s)}</div>` : `<h2>Reference weather</h2>${chart(history0)}${l >= 11 ? windowCells(highlighted()) : ""}${l === 13 && i >= 2 ? `<p>After day ${rollingOrigin() + 1} · predicting day ${rollingOrigin() + 2}. Dimmed observations are outside this forecast. The violet square appears when the average is ready.</p>` : ""}<p>Day ${selected + 1} · ${history0[selected]}°C</p><code>temperatures[${selected}] → ${history0[selected]}</code><p>Same position from the end · <code>[${selected - 5}]</code></p><p>This chart always uses the original five days.</p>${l === 7 && i >= 4 ? "<p>Mean forecast · 16°C. Compare that with the last reading of 20°C.</p>" : ""}`}</section></div>`
+     : l === 25
+       ? manual(s, btn)
+       : l === 28
+         ? experiment(s, btn)
+         : l >= 30
+           ? errorChallenge(s, btn, esc, feedback)
+           : l === 19
+             ? trendLab(s, btn)
+             : l >= 22
+               ? trendChallenge(s, btn, esc, feedback)
+               : l === 12
+                 ? windowLab(s, chart, btn, feedback, selected)
+                 : l >= 15
+                   ? challenge(s, btn, esc, feedback)
+                   : l >= 6
+                     ? activity(s, btn, esc, feedback)
+                     : `<section class="exercise"><h2>${names[l]}</h2><p>${["Someone used the day number as an index. Five positions run from 0 to 4. Repair the line so it still selects the latest reading when the list grows.", "From memory, assign the newest temperature to prediction. Make it work even if the list grows.", "A robot records speed each second in metres per second. Repeat its newest speed as prediction, even when the list grows."][j]}</p>
  <code>${["temperatures = [12, 14, 16, 18, 20]", "temperatures = [9, 8, 6, 3]", "speeds = [7, 3, 5]"][j]}</code>
  <p>Write one simple assignment using a negative integer index. Try a wrong position and repair it.</p>
  <textarea autocapitalize="off" spellcheck="false" aria-label="Python assignment">${esc(s.drafts[j])}</textarea>
@@ -327,7 +347,7 @@ function studio() {
 }
 function progress() {
   return `<h1>Progress</h1><section><h2>Learning record</h2><p>Resume lesson ${s.lesson + 1} · ${names[s.lesson]}</p>${btn("resume", "Resume Python →", "primary")}
- <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17, 22, 23, 24].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => (a.task === 6 && a.note !== "Viewed") || (a.task === 18 && a.source !== "")).length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
+ <p>Python · ${s.attempts.filter((a) => [3, 4, 5, 9, 10, 15, 16, 17, 22, 23, 24, 30, 31, 32].includes(a.task) && a.note !== "Viewed").length} code checks<br>Maths · ${s.attempts.filter((a) => (a.task === 6 && a.note !== "Viewed") || ([18, 25].includes(a.task) && a.source !== "")).length} calculation checks<br>AI engineering · ${[s.rounds, ...s.archive].flat().length} rounds observed</p>
  <p>All three competency levels remain 0 (unassessed here). Scores and structural checks alone cannot prove independent skill.</p>
  <details><summary>Activity & attempts (${s.attempts.length})</summary>${s.attempts
    .slice()
@@ -427,7 +447,21 @@ document.addEventListener("click", (e) => {
         feedback = e.message;
       }
     }
+    if (id.startsWith("miss")) s.errors.miss = Number(id.slice(4));
     switch (id) {
+      case "errors":
+        s.tab = 1;
+        lesson(25);
+        window.scrollTo(0, 0);
+        break;
+      case "checkErrors": {
+        const source = s.errors.answers.join(", "),
+          note = checkMath(s.errors.answers);
+        s.attempts.push({ task: 25, source, note });
+        $("[role=status]").textContent = note;
+        save();
+        return;
+      }
       case "trend":
         s.tab = 1;
         lesson(18);
@@ -486,6 +520,13 @@ document.addEventListener("click", (e) => {
         return;
       }
       case "judge": {
+        if (s.lesson >= 30) {
+          const j = s.lesson - 30,
+            source = s.errors.drafts[j];
+          feedback = reviewError(source, j);
+          s.attempts.push({ task: s.lesson, source, note: feedback });
+          break;
+        }
         const trendTask = s.lesson >= 22,
           j = s.lesson - (trendTask ? 22 : 15),
           source = (trendTask ? s.trendLab : s.windows).drafts[j];
@@ -603,7 +644,7 @@ document.addEventListener("click", (e) => {
       }
       case "export": {
         const link = document.createElement("a");
-        link.download = "oracle-v4.json";
+        link.download = "oracle-v5.json";
         link.href = URL.createObjectURL(
           new Blob([JSON.stringify(s)], { type: "application/json" }),
         );
@@ -620,10 +661,37 @@ document.addEventListener("click", (e) => {
   }
 });
 app.oninput = (e) => {
+  if (/^answer[0-3]$/.test(e.target.id)) {
+    s.errors.answers[Number(e.target.id.at(-1))] = e.target.value;
+    $("[role=status]").textContent = "";
+    save();
+    return;
+  }
+  if (e.target.id === "outlier") {
+    s.errors.miss = Number(e.target.value);
+    const tmp = document.createElement("div");
+    tmp.innerHTML = experiment(s, btn);
+    const host = $(".errorSeries").parentElement;
+    host
+      .querySelector(".errorSeries")
+      .replaceWith(tmp.querySelector(".errorSeries"));
+    host.querySelector(".sliderLabel").firstChild.data =
+      tmp.querySelector(".sliderLabel").firstChild.data;
+    host.querySelector(".presets").replaceWith(tmp.querySelector(".presets"));
+    host.querySelector("p:last-child").textContent = tmp.querySelector(
+      "section:first-child p:last-child",
+    ).textContent;
+    host.nextElementSibling.replaceWith(
+      tmp.querySelector("section:last-child"),
+    );
+    save();
+    return;
+  }
   if (["delta", "estimate"].includes(e.target.id))
     $("[role=status]").textContent = "";
   if (e.target.id === "solution") {
-    if (s.lesson >= 22) s.trendLab.drafts[s.lesson - 22] = e.target.value;
+    if (s.lesson >= 30) s.errors.drafts[s.lesson - 30] = e.target.value;
+    else if (s.lesson >= 22) s.trendLab.drafts[s.lesson - 22] = e.target.value;
     else s.windows.drafts[s.lesson - 15] = e.target.value;
     $("[role=status]").textContent = "";
     save();
@@ -660,6 +728,12 @@ app.oninput = (e) => {
 };
 app.onchange = async (e) => {
   const el = e.target;
+  if (el.id === "biasMode") {
+    s.errors.low = el.checked;
+    render();
+    $("#biasMode").focus({ preventScroll: true });
+    return;
+  }
   if (["previous", "latest", "actual"].includes(el.id)) {
     s.trendLab[el.id] = Number(el.value);
     if (el.id !== "actual") s.trendLab.revealed = false;
@@ -701,16 +775,18 @@ app.onchange = async (e) => {
       }
     } catch {
       $("[role=alert]").textContent =
-        "Cannot read this Oracle v1, v2, v3 or v4 file. Progress unchanged.";
+        "Cannot read this Oracle v1 through v5 file. Progress unchanged.";
     }
   }
 };
 function refreshChart() {
+  const open = [...app.querySelectorAll("details")].map((el) => el.open);
   const drafts = [...app.querySelectorAll("input[type=number]")].map((el) => [
     el.id,
     el.value,
   ]);
   render();
+  app.querySelectorAll("details").forEach((el, i) => (el.open = open[i]));
   for (const [id, value] of drafts) $("#" + id).value = value;
 }
 let small = innerWidth < 600;

@@ -14,3 +14,6 @@ Record replay completions, repair checks, loop reconstruction and football trans
 
 ## M4
 Manual sign and forecast checks count as maths. Repair, reconstruction and transfer each store separate Python attempts. Function replays remain guided activity. Reversal comparisons support engineering discussion without automatic competency credit.
+
+## M5
+Record manual attempts in bias, MAE, MSE and RMSE order with feedback on the first mismatch. Store separate Python attempts for repair, reconstruction and transfer. Slider exploration, recorded playback and competitor rankings grant no independent competency.

@@ -14,3 +14,6 @@ First slice a list, count backwards, redistribute votes and compare response to 
 ## M4 · Two short sessions
 First count signed steps on a thermometer. Compare continuing a rise with repeating the newest observation. Change only the example outcome, then ask what the rule assumed. Trace the Boolean decision and predict what happens at zero.
 Next distinguish a parameter from an argument. Follow the caller into the function and back. Predict the first moment when output appears. Repair the sign, recreate the rule and transfer it to falling rover charge. Ask why projecting past zero would be unrealistic.
+
+## M5 · Suggested sessions
+First compare equal opposite misses by hand and use the two scalar recordings to trace operations and units. Next change only one miss and predict which ranking changes. Switch the signs for rule B without changing distances. Then step through the fixed NumPy example. Finish by repairing cancellation, reconstructing RMSE and transferring MAE to energy demand. Revisit the first mismatched step without advancing automatically.
