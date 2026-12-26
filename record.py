@@ -11,7 +11,7 @@ def record(lines):
     frames = []
     with contextlib.redirect_stdout(output):
         for line in lines:
-            exec(line, {"__builtins__": {"print": print, "sum": sum, "len": len, "abs": abs}}, state)
+            exec(line, {"__builtins__": {"print": print, "sum": sum, "len": len, "abs": abs, "sorted": sorted}}, state)
             frames.append(dict(line=line, values=state.copy(),
                                types={k: type(v).__name__ for k,v in state.items()},
                                output=output.getvalue().strip()))
@@ -406,4 +406,20 @@ if __name__ == "__main__":
     assert [t[-1]["output"] for t in (window, weighted, recurrent)] == ["6", "5.0", "12.0"]
     traces.extend([None]*4 + [window, shape, weighted, update, recurrent])
     assert len(traces)==93
+    median = record(["prices = [8, 2, 4]", "ordered = sorted(prices)",
+                     "middle = ordered[1]", "spread = ordered[-1] - ordered[0]", "print(middle)"])
+    variance = record(["values = [2, 6]", "mean = sum(values) / len(values)",
+                       "left = values[0] - mean", "right = values[1] - mean",
+                       "variance = (left ** 2 + right ** 2) / 2",
+                       "deviation = variance ** 0.5", "print(deviation)"])
+    residual = record(["prediction = 10", "actual = 8", "residual = actual - prediction",
+                       "next_guess = 12", "scenario = next_guess + residual", "print(scenario)"])
+    interval = record(["errors = [-4, -2, 0, 2, 4]", "guess = 10", "low = guess + errors[1]",
+                       "high = guess + errors[3]", "width = high - low", "print(width)"])
+    coverage = record(["low = 8", "high = 12", "actual = 12", "inside = low <= actual <= high",
+                       "hits = 3", "total = 4", "coverage = hits / total", "print(coverage)"])
+    assert [t[-1]["output"] for t in (median,variance,residual,interval,coverage)] == [
+        "4", "2.0", "10", "4", "0.75"]
+    traces.extend([None]*4 + [median,variance,residual,interval,coverage])
+    assert len(traces)==102
     Path("traces.js").write_text("export default " + json.dumps(traces,indent=2)+"\n")

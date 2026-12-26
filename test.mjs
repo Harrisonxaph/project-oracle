@@ -73,7 +73,7 @@ delete old.locked.simple;
 delete old.locked.weighted;
 delete old.locked.trend;
 const upgraded = restore(JSON.stringify(old));
-assert.equal(upgraded.version, 13);
+assert.equal(upgraded.version, 14);
 assert.deepEqual(upgraded.rounds, [first]);
 assert.equal(upgraded.locked.mean, undefined);
 upgraded.rounds.push(reveal(upgraded.locked, 1));
@@ -122,7 +122,7 @@ delete legacy.locked.weighted;
 delete legacy.locked.trend;
 const v3 = restore(JSON.stringify(legacy));
 assert.deepEqual(v3.locked, legacy.locked);
-assert.equal(v3.version, 13);
+assert.equal(v3.version, 14);
 v3.rounds.push(reveal(v3.locked, 0));
 v3.locked = lock(past(v3), 19);
 assert.deepEqual(restore(JSON.stringify(v3)), v3);
@@ -167,7 +167,7 @@ v3save.rounds = [round];
 v3save.locked = lock(past(v3save), 20);
 delete v3save.locked.trend;
 const migrated = restore(JSON.stringify(v3save));
-assert.equal(migrated.version, 13);
+assert.equal(migrated.version, 14);
 assert.deepEqual(migrated.rounds, v3save.rounds);
 assert.deepEqual(migrated.locked, v3save.locked);
 migrated.locked.trend = 0;
@@ -216,7 +216,7 @@ delete v4.errors;
 v4.locked = ticket;
 const fifth = restore(JSON.stringify(v4));
 assert.deepEqual(fifth.locked, ticket);
-assert.equal(fifth.version, 13);
+assert.equal(fifth.version, 14);
 fifth.errors.miss = 13;
 assert.throws(() => restore(JSON.stringify(fifth)));
 assert.match(checkMath(["0", "3", "9", "3"]), /^Correct/);
@@ -302,7 +302,7 @@ v5.version = 5;
 delete v5.time;
 v5.locked = ticket;
 const sixth = restore(JSON.stringify(v5));
-assert.equal(sixth.version, 13);
+assert.equal(sixth.version, 14);
 assert.deepEqual(sixth.locked, ticket);
 sixth.time.cut = 7;
 assert.throws(() => restore(JSON.stringify(sixth)));
@@ -725,3 +725,94 @@ import {
   assert.throws(() => restore(JSON.stringify(upgraded)));
 }
 console.log("M13 neural checks passed");
+import {
+  initialRisk,
+  market,
+  quantile,
+  describe,
+  calibrate,
+  paths,
+  evaluateRisk,
+} from "./uncertainty.js";
+import { riskReview } from "./market.js";
+{
+  const r = initialRisk(),
+    sample = market(r),
+    shifted = market({ ...r, shift: true });
+  assert.deepEqual(sample, market(r));
+  assert.deepEqual(shifted.slice(0, 41), sample.slice(0, 41));
+  assert.equal(quantile([9, 2, 4, 8], 0.5), 6);
+  assert.equal(quantile([2, 4, 6], 0.25), 3);
+  assert.throws(() => quantile([], 0));
+  assert.throws(() => quantile([1, null], 0.5));
+  assert.throws(() => quantile([1], 2));
+  assert.deepEqual(describe([2, 6]), {
+    median: 4,
+    range: 4,
+    variance: 4,
+    sd: 2,
+    correlation: null,
+  });
+  assert.equal(describe([2, 4, 2]).correlation, -1);
+  assert.equal(describe([1, 2, 3]).correlation, 1);
+  assert.throws(() => calibrate([1, 2], 80));
+  assert.throws(() => calibrate(sample, 80));
+  const misses = calibrate(sample.slice(0, 41), 80).residuals;
+  assert.equal(misses.length, 40);
+  const simulated = paths(98, misses, 42);
+  assert.equal(simulated.length, 200);
+  assert.deepEqual(simulated, paths(98, misses, 42));
+  assert.notDeepEqual(simulated, paths(98, misses, 17));
+  for (const path of simulated) {
+    assert.equal(path.length, 6);
+    assert.equal(path[0], 98);
+    for (let i = 1; i < 6; i++)
+      assert.ok(misses.includes(path[i] - path[i - 1]));
+  }
+  for (const seed of [17, 42, 91])
+    for (const shift of [true, false]) {
+      const series = market({ seed, shift });
+      for (let step = 0; step < 20; step++) {
+        let previous = [0, 0];
+        for (const level of [50, 80, 90]) {
+          const output = evaluateRisk(series, level, step);
+          assert.deepEqual(
+            output,
+            evaluateRisk(series.slice(0, 41 + step), level, step),
+          );
+          assert.equal(output.next.actual, null);
+          assert.equal(output.next.day, 42 + step);
+          assert.equal(output.closed.length, step);
+          output.next.bands.forEach(([low, high], j) => {
+            assert.ok(high - low >= previous[j]);
+            previous[j] = high - low;
+          });
+        }
+      }
+    }
+  assert.deepEqual(
+    evaluateRisk(sample, 80, 20).scores.map((s) => s.hits),
+    [18, 16],
+  );
+  assert.deepEqual(
+    evaluateRisk(shifted, 80, 20).scores.map((s) => s.hits),
+    [17, 8],
+  );
+  const flat = evaluateRisk(Array(61).fill(10), 90, 20);
+  assert.equal(flat.next, null);
+  assert.deepEqual(flat.scores, [
+    { hits: 20, width: 0 },
+    { hits: 20, width: 0 },
+  ]);
+  assert.equal(traces[101][3].values.inside, true);
+  assert.equal(traces[98][5].values.deviation, 2);
+  assert.match(riskReview(r.drafts[0], 0), /actual/);
+  const old = start();
+  old.version = 13;
+  delete old.risk;
+  const migrated = restore(JSON.stringify(old));
+  assert.deepEqual(migrated.risk, r);
+  migrated.risk.step = 21;
+  assert.throws(() => restore(JSON.stringify(migrated)));
+}
+console.log("M14 uncertainty checks passed");

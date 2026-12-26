@@ -34,3 +34,5 @@ M11 records three code tasks separately from validation depth history. A winning
 M12 records three structural tasks and four guided traces. Ask learners to explain the sign of a negative change and why adding a level twice is wrong. Choosing a low-error weight does not establish Python competency.
 
 M13 stores guided replays and three structural task histories separately from optimisation controls. Ask the learner to draw the final training window, explain each tensor axis and justify the update sign. A small loss alone provides no evidence of coding proficiency.
+
+M14 records five guided replays and three code task histories. Ask why the residual sign matters and how a very wide interval could achieve perfect coverage while giving limited guidance. Coverage results do not grade coding ability.

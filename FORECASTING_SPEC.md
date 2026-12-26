@@ -64,3 +64,10 @@ Rank nothing across different periods. Compute MAE in °C over shared successful
 For each target t, inputs are exactly t−3 through t−1. Fit on targets 4–24. Freeze both networks after 40 full-batch Adam updates at rate 0.03. Use seed 42 per model, CPU, one thread and deterministic algorithms. Each example starts with zero state. Divide readings by a fixed 10, apply the recurrent cell, project the final state to one estimate and multiply by 10. Minimise training mean squared error in Wh².
 
 Evaluate targets 25–32 at one-hour horizons. Previously observed test hours may enter later input windows. No test label enters training or parameter selection. Compare unrounded MAE in Wh against the last hour and trailing mean of three. Parameter count measures storage complexity. It does not measure runtime. One sequence and one seed cannot demonstrate reliable superiority.
+
+## M14 · Interval evaluation
+Use days 1–41 for calibration. Freeze the 40 signed misses from predicting days 2–41 with the previous day and the 40 observed levels on those same days. For nominal coverage c use lower and upper quantiles (1−c)/2 and (1+c)/2. Sort ascending and interpolate at zero-based position p times (n−1). Add the residual bounds to the latest known level. Direct bounds remain fixed.
+
+For targets 42–61 score the same revealed days for both methods. Endpoints count as inside. Report empirical coverage and mean upper-minus-lower width in points. Prior test levels become available after reveal. They never enter calibration. Replays and settings changes are exploration. No finite-sample coverage guarantee.
+
+Separately simulate 200 five-step paths from the latest visible observation. Sample calibration residuals with replacement and add each to the preceding simulated level. Report empirical endpoint quantiles. Independent increments can be misleading for differenced noise or changing behaviour. Keep these exploratory paths out of one-step scores.

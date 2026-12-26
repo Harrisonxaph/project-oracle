@@ -111,3 +111,10 @@ Begin at Python studio lesson 89. Turn three hourly rover readings into one trai
 Open Rover Energy. Step once at learning rate 0.1. Try 0.01 and cancel or reset the ten-step exercise. Move the recorded training slider and inspect the first held-out forecast. Does the small change in average error justify the extra parameters? Lessons 95–97 cover window repair, independent loss calculation and sensor transfer.
 
 [Phone lab](evidence/rover.jpg) · [Gradient replay](evidence/gradient.jpg) · [Held-out comparison](evidence/rover-test.jpg)
+
+## M14 · Uncertainty
+Start at Python studio lesson 98. Calculate the median, spread and a signed miss. Build a prediction interval from quartiles and check whether an outcome on its edge counts.
+
+Open Market Simulator. Keep seed 42 and the 80% target. Reveal one day, then all 20. Compare coverage with mean width. Add upward drift and repeat. Which method misses more often? Inspect a five-day Monte Carlo path and explain why it might be misleading. Lessons 104–106 offer repair, independent implementation and weather transfer. The fictional index is disconnected from trading and uses no real prices.
+
+[Phone simulator](evidence/market.jpg) · [Quartiles](evidence/interval.jpg) · [Drift experiment](evidence/drift.jpg)

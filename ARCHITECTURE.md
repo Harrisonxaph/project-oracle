@@ -50,3 +50,6 @@ statistical.py records a trusted Statsmodels lesson for record.py and separately
 
 ## M13
 neural.py records bounded CPU training in neural-data.js. record.py imports its two trusted PyTorch traces. neural.js supplies the rover view, live single-example arithmetic and evaluation. Progress v13 migrates earlier records to a fresh exercise. Save update count, learning rate, chart position, forecast index and drafts. Reload paused. The v13 shell includes both new JS modules. PyTorch is a development dependency only.
+
+## M14
+uncertainty.js implements synthetic data, frozen calibration, quantiles, descriptive statistics, one-day scoring and simulation. market.js renders accessible SVG charts, exact timeline values, references and exercises. Progress v14 migrates v13 and stores the seed, drift setting, target, reveal count and drafts. The v14 offline shell includes both modules. No network source or new dependency.

@@ -41,3 +41,6 @@ Smooth one reading, calculate adjacent differences and align two shifted slices.
 
 ## Lessons 89–97
 Build a window, add a feature axis, weight two readings and trace an optimiser update. Explain finite tensor precision. Carry one linear state through three inputs before contrasting tanh recurrence and LSTM gates. Compare costs and held-out errors. Repair a leaking window, independently square a miss and transfer the update rule to a sensor.
+
+## Lessons 98–106
+Find the centre and spread before reusing a signed residual. Build quartile limits by hand and test inclusive coverage. Contrast nominal and measured coverage in a changing fictional market. Connect repeated trials to Project Probability without requiring it. Repair a sign, independently write interval width and transfer coverage to weather.
