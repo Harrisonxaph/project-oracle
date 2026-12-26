@@ -4839,5 +4839,396 @@ export default [
       "output": "0.28",
       "sklearn": "1.8.0"
     }
+  ],
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "use = [4, 6, 8, 3]",
+      "values": {
+        "use": [
+          4,
+          6,
+          8,
+          3
+        ]
+      },
+      "types": {
+        "use": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "stop = 3",
+      "values": {
+        "use": [
+          4,
+          6,
+          8,
+          3
+        ],
+        "stop": 3
+      },
+      "types": {
+        "use": "list",
+        "stop": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "past = use[:stop]",
+      "values": {
+        "use": [
+          4,
+          6,
+          8,
+          3
+        ],
+        "stop": 3,
+        "past": [
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "use": "list",
+        "stop": "int",
+        "past": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "lag = past[-1]",
+      "values": {
+        "use": [
+          4,
+          6,
+          8,
+          3
+        ],
+        "stop": 3,
+        "past": [
+          4,
+          6,
+          8
+        ],
+        "lag": 8
+      },
+      "types": {
+        "use": "list",
+        "stop": "int",
+        "past": "list",
+        "lag": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "target = use[stop]",
+      "values": {
+        "use": [
+          4,
+          6,
+          8,
+          3
+        ],
+        "stop": 3,
+        "past": [
+          4,
+          6,
+          8
+        ],
+        "lag": 8,
+        "target": 3
+      },
+      "types": {
+        "use": "list",
+        "stop": "int",
+        "past": "list",
+        "lag": "int",
+        "target": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(target - lag)",
+      "values": {
+        "use": [
+          4,
+          6,
+          8,
+          3
+        ],
+        "stop": 3,
+        "past": [
+          4,
+          6,
+          8
+        ],
+        "lag": 8,
+        "target": 3
+      },
+      "types": {
+        "use": "list",
+        "stop": "int",
+        "past": "list",
+        "lag": "int",
+        "target": "int"
+      },
+      "output": "-5"
+    }
+  ],
+  [
+    {
+      "line": "past = [2, 4, 6, 8]",
+      "values": {
+        "past": [
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "past": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "recent = past[-3:]",
+      "values": {
+        "past": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "recent": [
+          4,
+          6,
+          8
+        ]
+      },
+      "types": {
+        "past": "list",
+        "recent": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "average = sum(recent) / len(recent)",
+      "values": {
+        "past": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "recent": [
+          4,
+          6,
+          8
+        ],
+        "average": 6.0
+      },
+      "types": {
+        "past": "list",
+        "recent": "list",
+        "average": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(average)",
+      "values": {
+        "past": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "recent": [
+          4,
+          6,
+          8
+        ],
+        "average": 6.0
+      },
+      "types": {
+        "past": "list",
+        "recent": "list",
+        "average": "float"
+      },
+      "output": "6.0"
+    }
+  ],
+  [
+    {
+      "line": "stop = 5",
+      "values": {
+        "stop": 5
+      },
+      "types": {
+        "stop": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "weekday = stop % 7",
+      "values": {
+        "stop": 5,
+        "weekday": 5
+      },
+      "types": {
+        "stop": "int",
+        "weekday": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "weekend = weekday >= 5",
+      "values": {
+        "stop": 5,
+        "weekday": 5,
+        "weekend": true
+      },
+      "types": {
+        "stop": "int",
+        "weekday": "int",
+        "weekend": "bool"
+      },
+      "output": ""
+    },
+    {
+      "line": "row = [8, 6.0, weekend]",
+      "values": {
+        "stop": 5,
+        "weekday": 5,
+        "weekend": true,
+        "row": [
+          8,
+          6.0,
+          true
+        ]
+      },
+      "types": {
+        "stop": "int",
+        "weekday": "int",
+        "weekend": "bool",
+        "row": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(row)",
+      "values": {
+        "stop": 5,
+        "weekday": 5,
+        "weekend": true,
+        "row": [
+          8,
+          6.0,
+          true
+        ]
+      },
+      "types": {
+        "stop": "int",
+        "weekday": "int",
+        "weekend": "bool",
+        "row": "list"
+      },
+      "output": "[8, 6.0, True]"
+    }
+  ],
+  [
+    {
+      "line": "today = 8",
+      "values": {
+        "today": 8
+      },
+      "types": {
+        "today": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "earlier = 6",
+      "values": {
+        "today": 8,
+        "earlier": 6
+      },
+      "types": {
+        "today": "int",
+        "earlier": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "gap = abs(today - earlier)",
+      "values": {
+        "today": 8,
+        "earlier": 6,
+        "gap": 2
+      },
+      "types": {
+        "today": "int",
+        "earlier": "int",
+        "gap": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "spread = 10 - 2",
+      "values": {
+        "today": 8,
+        "earlier": 6,
+        "gap": 2,
+        "spread": 8
+      },
+      "types": {
+        "today": "int",
+        "earlier": "int",
+        "gap": "int",
+        "spread": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "scaled = gap / spread",
+      "values": {
+        "today": 8,
+        "earlier": 6,
+        "gap": 2,
+        "spread": 8,
+        "scaled": 0.25
+      },
+      "types": {
+        "today": "int",
+        "earlier": "int",
+        "gap": "int",
+        "spread": "int",
+        "scaled": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(scaled)",
+      "values": {
+        "today": 8,
+        "earlier": 6,
+        "gap": 2,
+        "spread": 8,
+        "scaled": 0.25
+      },
+      "types": {
+        "today": "int",
+        "earlier": "int",
+        "gap": "int",
+        "spread": "int",
+        "scaled": "float"
+      },
+      "output": "0.25"
+    }
   ]
 ]

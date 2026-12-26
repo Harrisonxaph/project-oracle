@@ -414,6 +414,40 @@ with sync_playwright() as p:
    click('judge')
    assert 'Correct structure' in page.inner_text('body')
    click('later')
+  for steps,expected in [(6,'-5'),(4,'6.0'),(5,'[8, 6.0, True]'),(6,'0.25')]:
+   for _ in range(steps): click('step')
+   assert 'Output · '+expected in page.inner_text('body')
+   click('later')
+  saved_miss=page.evaluate("JSON.parse(localStorage.getItem('oracle.1')).errors.miss")
+  click('openMission')
+  widths('mission')
+  assert 'Actual use' not in page.inner_text('body')
+  page.select_option('#missionCount','1')
+  assert page.locator('.sourceUse').count()==1
+  page.select_option('#missionCount','3')
+  assert page.locator('.sourceUse').count()==3
+  page.locator('summary').first.click()
+  click('missionShow')
+  assert page.locator('.futureUse b').inner_text()=='8'
+  click('missionChange')
+  assert page.evaluate("JSON.parse(localStorage.getItem('oracle.1')).errors.miss")==saved_miss
+  page.reload()
+  assert page.locator('.futureUse b').inner_text()=='13'
+  page.locator("summary").first.click()
+  assert page.locator('.big').inner_text()=='7 kWh'
+  widths('missionAudit')
+  click('missionNext')
+  assert 'Actual use' not in page.inner_text('body')
+  click('missionPrev')
+  click('tab1')
+  click('later')
+  click('judge')
+  assert 'End before stop' in page.inner_text('body')
+  for code in ['recent = use[stop - 3:stop]','row = [lag, average, weekend]','weekday = stop % 7']:
+   page.fill('#solution',code)
+   click('judge')
+   assert 'Correct structure' in page.inner_text('body')
+   click('later')
   widths('progress')
   with page.expect_download() as download:
    click('export')
@@ -423,15 +457,15 @@ with sync_playwright() as p:
   click('tab2')
   page.set_input_files('#import',path)
   page.get_by_text('Activity & attempts',exact=False).wait_for()
-  page.wait_for_function("document.body.innerText.includes('35 code checks')")
+  page.wait_for_function("document.body.innerText.includes('39 code checks')")
   page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
   print(engine.name,page.evaluate('Boolean(navigator.serviceWorker.controller)'),flush=True)
   server.shutdown()
   server.server_close()
   page.reload()
   click('tab1')
-  assert 'Transfer to robotics' in page.inner_text('body')
-  assert 'energy = robot' in page.input_value('textarea')
+  assert 'Transfer to traffic' in page.inner_text('body')
+  assert 'weekday = stop' in page.input_value('textarea')
   assert not errors, errors
   print(engine.name,"passed",flush=True)
   browser.close()

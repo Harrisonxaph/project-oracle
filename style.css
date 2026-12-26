@@ -1244,3 +1244,34 @@ table {
   display: block;
   width: 100%;
 }
+.telemetry {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 18px 0;
+}
+.telemetry div {
+  display: grid;
+  grid-template-rows: 24px 160px 24px;
+  text-align: center;
+  align-items: end;
+  color: #b8c5de;
+}
+.telemetry b {
+  padding: 5px 0;
+  border-radius: 6px 6px 0 0;
+  background: #344563;
+  color: white;
+}
+.telemetry .sourceUse b {
+  background: #61dff2;
+  color: #051628;
+}
+.telemetry .futureUse b {
+  border: 2px dashed #bb98ff;
+  background: #352859;
+}
+#missionCount {
+  max-width: 100%;
+  display: block;
+}
