@@ -44,3 +44,6 @@ Temperature Patterns and lessons 81–88 introduce exponential smoothing, first 
 
 ## M13 · Neural forecasting
 Rover Energy and lessons 89–97 introduce tensors, windows, weighted sums, gradients, optimisation and recurrence. On eight held-out hours the three-reading mean scores 1.625 Wh MAE. RNN and LSTM score 1.160 and 1.144 Wh with 22 and 76 parameters. The small gap is specific to this run. See TESTING for verification. M14 Uncertainty remains next.
+
+## M14 · Uncertainty
+Market Simulator and lessons 98–106 introduce descriptive statistics, quantiles, residuals, Monte Carlo paths and empirical coverage. For seed 42 and an 80% target, direct intervals cover 16 of 20 outcomes under noise and 8 under drift. Residual intervals cover 18 and 17 respectively but are wider. See TESTING for verification. M15 Independent Forecasting Engineer remains next.

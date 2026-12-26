@@ -34,3 +34,6 @@ A fixed synthetic 22-day Celsius record in statistical.py includes drift, revers
 
 ## Rover Energy
 Thirty-two fictional hourly watt-hour totals in neural.py follow an approximate four-hour operating cycle. Samples arrive in order at hour end. Training uses 21 overlapping windows of length three. Eight later windows test the frozen models. The separate one-weight example uses input 2 and target 4 and contributes no rover metrics.
+
+## Market Simulator
+A fictional index starts from a level of 100 plus a fresh integer noise draw between −6 and +6 each day. Xorshift32 seeds 42, 17 and 91 give 61 reproducible readings. The drift scenario adds one point on days 42–43, two on days 44–45 and so on. The first 41 observations and all noise draws remain paired. Monte Carlo sampling uses a separate deterministic stream. No external feed, assets, recommendations or trading connection.

@@ -6912,5 +6912,600 @@ export default [
       },
       "output": "12.0"
     }
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    {
+      "line": "prices = [8, 2, 4]",
+      "values": {
+        "prices": [
+          8,
+          2,
+          4
+        ]
+      },
+      "types": {
+        "prices": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "ordered = sorted(prices)",
+      "values": {
+        "prices": [
+          8,
+          2,
+          4
+        ],
+        "ordered": [
+          2,
+          4,
+          8
+        ]
+      },
+      "types": {
+        "prices": "list",
+        "ordered": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "middle = ordered[1]",
+      "values": {
+        "prices": [
+          8,
+          2,
+          4
+        ],
+        "ordered": [
+          2,
+          4,
+          8
+        ],
+        "middle": 4
+      },
+      "types": {
+        "prices": "list",
+        "ordered": "list",
+        "middle": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "spread = ordered[-1] - ordered[0]",
+      "values": {
+        "prices": [
+          8,
+          2,
+          4
+        ],
+        "ordered": [
+          2,
+          4,
+          8
+        ],
+        "middle": 4,
+        "spread": 6
+      },
+      "types": {
+        "prices": "list",
+        "ordered": "list",
+        "middle": "int",
+        "spread": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(middle)",
+      "values": {
+        "prices": [
+          8,
+          2,
+          4
+        ],
+        "ordered": [
+          2,
+          4,
+          8
+        ],
+        "middle": 4,
+        "spread": 6
+      },
+      "types": {
+        "prices": "list",
+        "ordered": "list",
+        "middle": "int",
+        "spread": "int"
+      },
+      "output": "4"
+    }
+  ],
+  [
+    {
+      "line": "values = [2, 6]",
+      "values": {
+        "values": [
+          2,
+          6
+        ]
+      },
+      "types": {
+        "values": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "mean = sum(values) / len(values)",
+      "values": {
+        "values": [
+          2,
+          6
+        ],
+        "mean": 4.0
+      },
+      "types": {
+        "values": "list",
+        "mean": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "left = values[0] - mean",
+      "values": {
+        "values": [
+          2,
+          6
+        ],
+        "mean": 4.0,
+        "left": -2.0
+      },
+      "types": {
+        "values": "list",
+        "mean": "float",
+        "left": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "right = values[1] - mean",
+      "values": {
+        "values": [
+          2,
+          6
+        ],
+        "mean": 4.0,
+        "left": -2.0,
+        "right": 2.0
+      },
+      "types": {
+        "values": "list",
+        "mean": "float",
+        "left": "float",
+        "right": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "variance = (left ** 2 + right ** 2) / 2",
+      "values": {
+        "values": [
+          2,
+          6
+        ],
+        "mean": 4.0,
+        "left": -2.0,
+        "right": 2.0,
+        "variance": 4.0
+      },
+      "types": {
+        "values": "list",
+        "mean": "float",
+        "left": "float",
+        "right": "float",
+        "variance": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "deviation = variance ** 0.5",
+      "values": {
+        "values": [
+          2,
+          6
+        ],
+        "mean": 4.0,
+        "left": -2.0,
+        "right": 2.0,
+        "variance": 4.0,
+        "deviation": 2.0
+      },
+      "types": {
+        "values": "list",
+        "mean": "float",
+        "left": "float",
+        "right": "float",
+        "variance": "float",
+        "deviation": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(deviation)",
+      "values": {
+        "values": [
+          2,
+          6
+        ],
+        "mean": 4.0,
+        "left": -2.0,
+        "right": 2.0,
+        "variance": 4.0,
+        "deviation": 2.0
+      },
+      "types": {
+        "values": "list",
+        "mean": "float",
+        "left": "float",
+        "right": "float",
+        "variance": "float",
+        "deviation": "float"
+      },
+      "output": "2.0"
+    }
+  ],
+  [
+    {
+      "line": "prediction = 10",
+      "values": {
+        "prediction": 10
+      },
+      "types": {
+        "prediction": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "actual = 8",
+      "values": {
+        "prediction": 10,
+        "actual": 8
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "residual = actual - prediction",
+      "values": {
+        "prediction": 10,
+        "actual": 8,
+        "residual": -2
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int",
+        "residual": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "next_guess = 12",
+      "values": {
+        "prediction": 10,
+        "actual": 8,
+        "residual": -2,
+        "next_guess": 12
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int",
+        "residual": "int",
+        "next_guess": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "scenario = next_guess + residual",
+      "values": {
+        "prediction": 10,
+        "actual": 8,
+        "residual": -2,
+        "next_guess": 12,
+        "scenario": 10
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int",
+        "residual": "int",
+        "next_guess": "int",
+        "scenario": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(scenario)",
+      "values": {
+        "prediction": 10,
+        "actual": 8,
+        "residual": -2,
+        "next_guess": 12,
+        "scenario": 10
+      },
+      "types": {
+        "prediction": "int",
+        "actual": "int",
+        "residual": "int",
+        "next_guess": "int",
+        "scenario": "int"
+      },
+      "output": "10"
+    }
+  ],
+  [
+    {
+      "line": "errors = [-4, -2, 0, 2, 4]",
+      "values": {
+        "errors": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ]
+      },
+      "types": {
+        "errors": "list"
+      },
+      "output": ""
+    },
+    {
+      "line": "guess = 10",
+      "values": {
+        "errors": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "guess": 10
+      },
+      "types": {
+        "errors": "list",
+        "guess": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "low = guess + errors[1]",
+      "values": {
+        "errors": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "guess": 10,
+        "low": 8
+      },
+      "types": {
+        "errors": "list",
+        "guess": "int",
+        "low": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "high = guess + errors[3]",
+      "values": {
+        "errors": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "guess": 10,
+        "low": 8,
+        "high": 12
+      },
+      "types": {
+        "errors": "list",
+        "guess": "int",
+        "low": "int",
+        "high": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "width = high - low",
+      "values": {
+        "errors": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "guess": 10,
+        "low": 8,
+        "high": 12,
+        "width": 4
+      },
+      "types": {
+        "errors": "list",
+        "guess": "int",
+        "low": "int",
+        "high": "int",
+        "width": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(width)",
+      "values": {
+        "errors": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "guess": 10,
+        "low": 8,
+        "high": 12,
+        "width": 4
+      },
+      "types": {
+        "errors": "list",
+        "guess": "int",
+        "low": "int",
+        "high": "int",
+        "width": "int"
+      },
+      "output": "4"
+    }
+  ],
+  [
+    {
+      "line": "low = 8",
+      "values": {
+        "low": 8
+      },
+      "types": {
+        "low": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "high = 12",
+      "values": {
+        "low": 8,
+        "high": 12
+      },
+      "types": {
+        "low": "int",
+        "high": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "actual = 12",
+      "values": {
+        "low": 8,
+        "high": 12,
+        "actual": 12
+      },
+      "types": {
+        "low": "int",
+        "high": "int",
+        "actual": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "inside = low <= actual <= high",
+      "values": {
+        "low": 8,
+        "high": 12,
+        "actual": 12,
+        "inside": true
+      },
+      "types": {
+        "low": "int",
+        "high": "int",
+        "actual": "int",
+        "inside": "bool"
+      },
+      "output": ""
+    },
+    {
+      "line": "hits = 3",
+      "values": {
+        "low": 8,
+        "high": 12,
+        "actual": 12,
+        "inside": true,
+        "hits": 3
+      },
+      "types": {
+        "low": "int",
+        "high": "int",
+        "actual": "int",
+        "inside": "bool",
+        "hits": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "total = 4",
+      "values": {
+        "low": 8,
+        "high": 12,
+        "actual": 12,
+        "inside": true,
+        "hits": 3,
+        "total": 4
+      },
+      "types": {
+        "low": "int",
+        "high": "int",
+        "actual": "int",
+        "inside": "bool",
+        "hits": "int",
+        "total": "int"
+      },
+      "output": ""
+    },
+    {
+      "line": "coverage = hits / total",
+      "values": {
+        "low": 8,
+        "high": 12,
+        "actual": 12,
+        "inside": true,
+        "hits": 3,
+        "total": 4,
+        "coverage": 0.75
+      },
+      "types": {
+        "low": "int",
+        "high": "int",
+        "actual": "int",
+        "inside": "bool",
+        "hits": "int",
+        "total": "int",
+        "coverage": "float"
+      },
+      "output": ""
+    },
+    {
+      "line": "print(coverage)",
+      "values": {
+        "low": 8,
+        "high": 12,
+        "actual": 12,
+        "inside": true,
+        "hits": 3,
+        "total": 4,
+        "coverage": 0.75
+      },
+      "types": {
+        "low": "int",
+        "high": "int",
+        "actual": "int",
+        "inside": "bool",
+        "hits": "int",
+        "total": "int",
+        "coverage": "float"
+      },
+      "output": "0.75"
+    }
   ]
 ]

@@ -32,3 +32,5 @@ M11 varies one shared depth limit while preserving model seeds and ensemble size
 M12 uses a single ARIMA order to expose its arithmetic without a parameter search. The smoothing control selects recorded fits. A constant series demonstrates a deliberate pre-fit refusal. Numerical exceptions, nonfinite results and nonconvergence are separate failure cases. Treat this small comparison as practice.
 
 Keep large PyTorch binaries off learner devices. Use a cancellable ten-step scalar exercise for immediate feedback and fixed 40-update CPU runs for comparison. The development trainer checks a cancellation callback at each iteration and writes the artifact only after both runs. The chart slider inspects saved losses without choosing an epoch on test data.
+
+Compare two fixed empirical constructions at a common horizon. Keep calibration separate from evaluation so drift exposes a limitation instead of being silently incorporated into the historical distribution. Use the same path draws when changing nominal coverage.
