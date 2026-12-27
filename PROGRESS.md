@@ -50,3 +50,6 @@ Market Simulator and lessons 98–106 introduce descriptive statistics, quantile
 
 ## M15 · Independent Forecasting Engineer
 Added Independent Project, lessons 107–108, version 15 progress, CSV validation, paired validation charts, frozen final evaluation, replay warnings and downloadable reports. Release checks and remaining device work appear in RELEASE_REVIEW.md. No deployment.
+
+## Post-merge release
+Published snapshot 9e54658 from M15 on GitHub Pages. See RELEASE_REVIEW.md for the repeated checks and remaining physical device review.
